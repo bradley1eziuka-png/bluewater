@@ -154,6 +154,6 @@
     "provider": "demo",
     "formspreeId": "",
     "webhookUrl": "",
-    "showDemoNotice": true
+    "showDemoNotice": false
   }
 }

@@ -98,10 +98,10 @@ export function EstimateFormCard({ id, className }: { id?: string; className?: s
             <Info className="size-8" />
           </span>
           <h3 className="mt-5 font-display text-2xl font-semibold tracking-tight text-primary">
-            Online Form Not Yet Active
+            Please Call or Email Us
           </h3>
           <p className="mt-3 max-w-sm text-[0.95rem] leading-relaxed text-muted-foreground">
-            Your request was not sent. Please call{" "}
+            Your request was not sent through the website. Please call{" "}
             <a href={BUSINESS_PHONE_TEL} className="font-semibold text-primary hover:text-link">
               {BUSINESS_PHONE}
             </a>
