@@ -1,0 +1,703 @@
+// ───────────────────────────────────────────────────────────────────────────
+// Service content for Blue Water Handyman LLC.
+//
+// Every service page is generated from this single source of truth so all
+// pages share one voice, layout, and visual system. Copy sticks to what the
+// owner confirmed: no invented guarantees, certifications, or statistics, and
+// no regulated electrical or plumbing work.
+//
+// Photos (`photo`): authentic client photos, or AI-generated illustrations
+// flagged `illustrative: true` (labelled on the site, never used in galleries).
+// Services without one render an icon panel instead of unrelated imagery.
+//
+// To hide a service, remove its key from site.config.json → services.enabled.
+// Its page then returns 404 and it disappears from the nav, footer, homepage,
+// and form dropdown.
+// ───────────────────────────────────────────────────────────────────────────
+
+import {
+  AppWindow,
+  Bath,
+  BrickWall,
+  CookingPot,
+  Fence,
+  Hammer,
+  House,
+  HousePlus,
+  Layers,
+  Ruler,
+  Warehouse,
+  Wrench,
+  type LucideIcon,
+} from "lucide-react";
+
+import { siteConfig, type ServiceKey } from "@/config";
+import { IMAGES } from "./site-images";
+
+export type ServiceStep = { number: string; title: string; description: string };
+export type ServiceBenefit = { title: string; description: string };
+export type ServiceFaq = { q: string; a: string };
+export type GalleryItem = { src: string; alt: string; label: string; position?: string };
+export type ServicePhoto = {
+  src: string;
+  // 800px-wide variant for cards (srcSet); falls back to src.
+  srcSmall?: string;
+  alt: string;
+  position?: string;
+  // true = AI-generated illustration (labelled on the site), false/absent = authentic client photo.
+  illustrative?: boolean;
+};
+
+export interface ServiceConfig {
+  key: ServiceKey;
+  slug: string;
+  path: string;
+  title: string;
+  eyebrow: string;
+  shortDescription: string;
+  icon: LucideIcon;
+  explanation: { title: string; body: string };
+  // Typical work, shown when the service has no authentic photo.
+  includes: string[];
+  benefits: ServiceBenefit[];
+  process: ServiceStep[];
+  gallery: GalleryItem[];
+  faqs: ServiceFaq[];
+  // Card / explanation image: authentic client photo or labelled illustration (optional).
+  photo?: ServicePhoto;
+  // Wide image for the page hero background (optional; navy gradient without it).
+  heroImage?: string;
+  heroAlt: string;
+}
+
+const SHARED_PROCESS: ServiceStep[] = [
+  {
+    number: "01",
+    title: "Tell Us About the Job",
+    description: "Call or send the form with what you need done and where the property is.",
+  },
+  {
+    number: "02",
+    title: "Talk Through the Details",
+    description: "We go over the scope, timing, and any questions so the plan is clear.",
+  },
+  {
+    number: "03",
+    title: "Get the Work Done",
+    description: "Prompt, friendly service and dependable workmanship from start to finish.",
+  },
+];
+
+// AI-generated, illustrative service imagery. NOT photos of Blue Water Handyman LLC projects.
+const illustration = (base: string, alt: string, position?: string): ServicePhoto => ({
+  src: `/images/${base}-illustrative.webp`,
+  srcSmall: `/images/${base}-illustrative-800.webp`,
+  alt: `Illustrative AI-generated image: ${alt}`,
+  illustrative: true,
+  ...(position ? { position } : {}),
+});
+
+const FRAMING_ALT =
+  "Exposed roof rafters and new wall framing during an interior renovation in progress";
+const FLOORING_ROOM_ALT =
+  "Plank flooring being installed in a bedroom, with a circular saw and flooring boxes on the floor — work in progress";
+const FLOORING_CORNER_ALT =
+  "Partially installed plank flooring in an empty room, with tools and flooring boxes — work in progress";
+
+type Base = Omit<ServiceConfig, "key" | "path" | "process" | "gallery"> & {
+  gallery?: GalleryItem[];
+};
+
+const BASE: Record<ServiceKey, Base> = {
+  kitchen: {
+    slug: "kitchen-remodeling",
+    title: "Kitchen Remodeling",
+    eyebrow: "Kitchen Remodeling in St. Clair County",
+    shortDescription:
+      "Kitchen renovations, layout improvements, flooring, finish carpentry, and general kitchen updates from an experienced local contractor.",
+    icon: CookingPot,
+    explanation: {
+      title: "A Kitchen That Works the Way You Do",
+      body: "The kitchen is the room most households use every day, so even small changes are noticeable. Whether you're updating a tired space or rethinking the layout, Leonard draws on decades of construction and remodeling experience to handle the carpentry, flooring, and finish work that make a kitchen feel complete. Larger projects and smaller updates are both welcome.",
+    },
+    includes: [
+      "Layout improvements",
+      "Kitchen flooring",
+      "Finish carpentry and trim",
+      "General kitchen updates",
+    ],
+    benefits: [
+      {
+        title: "Hands-On Experience",
+        description:
+          "Thirty-five years in construction and remodeling means the details of a kitchen build are familiar territory.",
+      },
+      {
+        title: "One Contractor for the Work",
+        description:
+          "Carpentry, flooring, and finishing can be handled together instead of coordinating several crews yourself.",
+      },
+      {
+        title: "Projects of Any Size",
+        description:
+          "From a few targeted updates to a larger renovation, you can talk through the scope that fits your home.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Can you handle a full kitchen renovation?",
+        a: "Kitchen renovations and layout improvements are part of the work. Call to describe what you have in mind and we'll talk through how to approach it.",
+      },
+      {
+        q: "Do you also install the flooring?",
+        a: "Yes. Flooring and finish carpentry can be part of the same kitchen project.",
+      },
+    ],
+    photo: illustration(
+      "kitchen-remodeling",
+      "a bright kitchen with white cabinets, a blue-gray island, and a tile backsplash",
+    ),
+    heroAlt: "",
+  },
+  bathroom: {
+    slug: "bathroom-remodeling",
+    title: "Bathroom Remodeling",
+    eyebrow: "Bathroom Remodeling in St. Clair County",
+    shortDescription:
+      "Bathroom renovations, tile installation, fixture updates, and functional bathroom improvements for homes and rental properties.",
+    icon: Bath,
+    explanation: {
+      title: "Practical Bathroom Updates, Done Carefully",
+      body: "A bathroom has to handle moisture, tight spaces, and daily use, which is why careful workmanship matters here. Blue Water Handyman LLC handles bathroom renovations including tile installation, fixture updates, and the carpentry and finish work that tie the room together, for both homeowners and property owners.",
+    },
+    includes: [
+      "Bathroom renovations",
+      "Tile installation",
+      "Fixture updates",
+      "Functional layout improvements",
+    ],
+    benefits: [
+      {
+        title: "Tile and Finish Work",
+        description:
+          "Clean tile installation and finish detailing that holds up to everyday moisture and use.",
+      },
+      {
+        title: "Updates That Make Sense",
+        description:
+          "Improvements are focused on how the bathroom is actually used, not just how it looks.",
+      },
+      {
+        title: "Experience Behind the Work",
+        description: "Decades of remodeling experience across homes and commercial buildings.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Do you install tile?",
+        a: "Yes. Tile installation is part of the bathroom remodeling work, along with fixture updates and finish carpentry.",
+      },
+      {
+        q: "Can you work on rental or commercial bathrooms?",
+        a: "Yes. Residential and commercial properties are both part of the work.",
+      },
+    ],
+    photo: illustration(
+      "bathroom-remodeling",
+      "a bathroom with a gray tiled walk-in shower, vanity, and window",
+      "center 45%",
+    ),
+    heroAlt: "",
+  },
+  windows: {
+    slug: "window-replacement",
+    title: "Window Replacement",
+    eyebrow: "Window Replacement in St. Clair County",
+    shortDescription:
+      "Window replacement and related home improvement work, including the trim and finish carpentry around the new windows.",
+    icon: AppWindow,
+    explanation: {
+      title: "New Windows, Properly Finished",
+      body: "Replacing windows is about more than swapping the glass. The opening, the surrounding framing, and the interior and exterior trim all affect how the finished window looks and performs. Blue Water Handyman LLC handles window replacement along with the related carpentry and repair work so the job is finished cleanly.",
+    },
+    includes: [
+      "Window replacement",
+      "Opening and framing repairs",
+      "Interior trim and casing",
+      "Related exterior repairs",
+    ],
+    benefits: [
+      {
+        title: "Carpentry Know-How",
+        description:
+          "Window work often turns up framing or trim issues. Construction experience helps deal with them on the spot.",
+      },
+      {
+        title: "Clean Finish Work",
+        description: "Trim and surrounding repairs are handled as part of the project.",
+      },
+      {
+        title: "Homes and Businesses",
+        description: "Residential and commercial buildings are both part of the work.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Can you repair the trim around the windows too?",
+        a: "Yes. Interior trim and related carpentry repairs are a normal part of window projects.",
+      },
+      {
+        q: "Do you replace windows in commercial buildings?",
+        a: "Yes, residential and commercial properties are both welcome.",
+      },
+    ],
+    photo: illustration(
+      "window-replacement",
+      "a white double-hung window with trim overlooking a green yard",
+      "center 40%",
+    ),
+    heroAlt: "",
+  },
+  siding: {
+    slug: "siding",
+    title: "Siding",
+    eyebrow: "Siding in St. Clair County",
+    shortDescription:
+      "Siding installation, replacement, and repairs to protect your property and refresh how it looks from the street.",
+    icon: House,
+    explanation: {
+      title: "Siding Installation, Replacement, and Repair",
+      body: "Siding is a property's first line of defense against Michigan weather, and damaged sections can let moisture in. Whether you need a few damaged areas repaired or a complete replacement, Blue Water Handyman LLC brings construction experience to the job so the work is solid behind the surface as well as on it.",
+    },
+    includes: [
+      "Siding installation",
+      "Full or partial replacement",
+      "Damaged siding repairs",
+      "Trim and related exterior carpentry",
+    ],
+    benefits: [
+      {
+        title: "Repairs or Replacement",
+        description:
+          "Fix a damaged section or redo the whole exterior, depending on what the property needs.",
+      },
+      {
+        title: "Construction Background",
+        description:
+          "Experience building houses and commercial buildings helps spot problems under the surface.",
+      },
+      {
+        title: "Curb Appeal",
+        description: "Fresh, well-installed siding changes how a property looks from the street.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Do you do small siding repairs?",
+        a: "Yes. Repairs to damaged sections are part of the work, as well as full installations and replacements.",
+      },
+      {
+        q: "Can you handle siding on a commercial building?",
+        a: "Yes. Residential and commercial properties are both welcome.",
+      },
+    ],
+    photo: illustration(
+      "siding",
+      "a home with blue-gray vinyl siding, white trim, and a stone foundation",
+      "center 40%",
+    ),
+    heroAlt: "",
+  },
+  drywallTrim: {
+    slug: "drywall-trim",
+    title: "Drywall & Trim",
+    eyebrow: "Drywall & Trim in St. Clair County",
+    shortDescription:
+      "Drywall installation and repairs, interior trim, molding, and finish carpentry for a clean, finished look inside.",
+    icon: Ruler,
+    explanation: {
+      title: "Clean Walls and Finished Edges",
+      body: "Smooth drywall and well-fitted trim are what make a room look finished. Blue Water Handyman LLC handles drywall installation and repair along with baseboards, casings, molding, and other finish carpentry, whether it's one patched wall or a full interior project.",
+    },
+    includes: [
+      "Drywall installation",
+      "Drywall repairs and patching",
+      "Interior trim and molding",
+      "Finish carpentry",
+    ],
+    benefits: [
+      {
+        title: "Repairs and New Work",
+        description: "Patching damaged walls and hanging new drywall are both part of the job.",
+      },
+      {
+        title: "Finish Carpentry Skills",
+        description:
+          "Trim and molding are fitted with the care that comes from decades of carpentry.",
+      },
+      {
+        title: "Fits Into Bigger Projects",
+        description: "Pairs naturally with kitchen, bathroom, flooring, and addition projects.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Can you repair a damaged wall?",
+        a: "Yes. Drywall repairs are a regular part of the work, from small patches to larger sections.",
+      },
+      {
+        q: "Do you install baseboards and molding?",
+        a: "Yes. Interior trim, molding, and finish carpentry are all included.",
+      },
+    ],
+    photo: illustration(
+      "drywall-trim",
+      "a room with smooth gray walls, white crown molding, and wide door and window trim",
+      "center 40%",
+    ),
+    heroAlt: "",
+  },
+  decksFences: {
+    slug: "decks-fences",
+    title: "Decks & Fences",
+    eyebrow: "Decks & Fences in St. Clair County",
+    shortDescription:
+      "Deck and fence construction, repairs, and improvements to make better use of your outdoor space.",
+    icon: Fence,
+    explanation: {
+      title: "Outdoor Projects Built to Last",
+      body: "A good deck or fence adds usable space, privacy, and value to a property. Blue Water Handyman LLC builds new decks and fences and repairs or improves existing ones, with the practical carpentry experience needed to build things that stand up to Michigan weather.",
+    },
+    includes: [
+      "New deck construction",
+      "Fence construction",
+      "Deck and fence repairs",
+      "Improvements to existing structures",
+    ],
+    benefits: [
+      {
+        title: "Build or Repair",
+        description: "New construction, repairs, and upgrades to what you already have.",
+      },
+      {
+        title: "Carpentry Experience",
+        description: "Solid framing and careful fastening come from years of building.",
+      },
+      {
+        title: "Homes and Businesses",
+        description: "Backyard projects and commercial property fencing are both welcome.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Can you repair an existing deck?",
+        a: "Yes. Repairs and improvements to existing decks and fences are part of the work.",
+      },
+      {
+        q: "Do you build fences for businesses?",
+        a: "Yes. Residential and commercial properties are both part of the work.",
+      },
+    ],
+    photo: illustration(
+      "decks-fences",
+      "a wood deck with railing beside a wood privacy fence",
+      "center 55%",
+    ),
+    heroAlt: "",
+  },
+  roofing: {
+    slug: "roofing",
+    title: "Roofing",
+    eyebrow: "Roofing in St. Clair County",
+    shortDescription:
+      "Roof replacement, roof repairs, and roof leak repairs for homes and commercial buildings.",
+    icon: Warehouse,
+    explanation: {
+      title: "Roof Repairs and Replacement",
+      body: "A leaking or worn roof should not wait. Blue Water Handyman LLC handles roof replacement, general roof repairs, and leak repairs, backed by decades of experience building and maintaining houses, stores, and schools.",
+    },
+    includes: ["Roof replacement", "Roof repairs", "Roof leak repairs"],
+    benefits: [
+      {
+        title: "Leak Repairs",
+        description: "Track down and fix leaks before they cause more damage inside.",
+      },
+      {
+        title: "Replacement When Needed",
+        description: "Full roof replacement for residential and commercial properties.",
+      },
+      {
+        title: "Construction Experience",
+        description: "Years of building experience, including framing, inform the roofing work.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Do you repair roof leaks?",
+        a: "Yes. Roof leak repairs are part of the work, along with general roof repairs and full replacements.",
+      },
+      {
+        q: "Can you re-roof a commercial building?",
+        a: "Residential and commercial properties are both part of the work. Call to describe the building and the job.",
+      },
+    ],
+    heroAlt: "",
+  },
+  flooring: {
+    slug: "flooring",
+    title: "Flooring",
+    eyebrow: "Flooring in St. Clair County",
+    shortDescription:
+      "Hardwood flooring, laminate flooring, and ceramic tile installation for rooms throughout your home or business.",
+    icon: Layers,
+    explanation: {
+      title: "Floors Installed With Care",
+      body: "New flooring changes how a room looks and feels, and the quality of the installation shows for years. Blue Water Handyman LLC installs hardwood, laminate, and ceramic tile flooring, handling the details around doorways, walls, and trim so the finished floor looks right.",
+    },
+    includes: ["Hardwood flooring", "Laminate flooring", "Ceramic tile installation"],
+    benefits: [
+      {
+        title: "Several Materials",
+        description: "Hardwood, laminate, and ceramic tile installation.",
+      },
+      {
+        title: "Attention to Edges",
+        description: "Careful fitting around walls, doorways, and trim.",
+      },
+      {
+        title: "Rooms or Whole Buildings",
+        description: "A single room or multiple rooms in a home or business.",
+      },
+    ],
+    gallery: [
+      {
+        src: IMAGES.flooringRoom,
+        alt: FLOORING_ROOM_ALT,
+        label: "Flooring installation in progress",
+      },
+      {
+        src: IMAGES.flooringCorner,
+        alt: FLOORING_CORNER_ALT,
+        label: "Flooring installation in progress",
+      },
+    ],
+    faqs: [
+      {
+        q: "What types of flooring do you install?",
+        a: "Hardwood flooring, laminate flooring, and ceramic tile installation.",
+      },
+      {
+        q: "Can you install flooring in a commercial space?",
+        a: "Yes. Residential and commercial properties are both part of the work.",
+      },
+    ],
+    photo: {
+      src: "/images/flooring-project.webp",
+      alt: "Plank flooring being installed in a bedroom, with a circular saw and flooring boxes on the floor — work in progress",
+    },
+    heroAlt: "",
+  },
+  additions: {
+    slug: "additions-construction",
+    title: "Additions & Construction",
+    eyebrow: "Additions & Construction in St. Clair County",
+    shortDescription:
+      "Home additions, garages, pole barns, and general construction projects built by someone with decades of building experience.",
+    icon: HousePlus,
+    explanation: {
+      title: "Building Experience From the Ground Up",
+      body: "Leonard has built houses, stores, and schools over a 35-year career, and that experience carries over to additions, garages, pole barns, and other construction projects. Whether you need more living space or a new building on your property, you can work with one experienced contractor from framing through finish.",
+    },
+    includes: ["Home additions", "Garages", "Pole barns", "General construction projects"],
+    benefits: [
+      {
+        title: "Built Houses, Stores, and Schools",
+        description: "Construction experience across residential and commercial buildings.",
+      },
+      {
+        title: "Framing to Finish",
+        description: "Framing, carpentry, and finish work handled by one experienced contractor.",
+      },
+      {
+        title: "Room to Grow",
+        description: "Add space to your home or a new building to your property.",
+      },
+    ],
+    gallery: [
+      {
+        src: IMAGES.framing,
+        alt: FRAMING_ALT,
+        label: "Framing in progress",
+        position: "center 25%",
+      },
+    ],
+    faqs: [
+      {
+        q: "What kinds of construction projects do you take on?",
+        a: "Home additions, garages, pole barns, and general construction. Call to describe your project.",
+      },
+      {
+        q: "Is the project in the photos finished?",
+        a: "No. The photos on this site show work in progress, such as framing during a renovation.",
+      },
+    ],
+    photo: {
+      src: "/images/construction-framing-project.webp",
+      srcSmall: "/images/construction-framing-project-800.webp",
+      alt: FRAMING_ALT,
+    },
+    heroImage: IMAGES.hero,
+    heroAlt: FRAMING_ALT,
+  },
+  handyman: {
+    slug: "general-handyman-services",
+    title: "General Handyman Services",
+    eyebrow: "Handyman Services in St. Clair County",
+    shortDescription:
+      "Everyday household repairs, carpentry, maintenance, and honey-do lists handled by one experienced, friendly contractor.",
+    icon: Wrench,
+    explanation: {
+      title: "Small Jobs, Done Right",
+      body: "Every property has a list of things that need fixing. Blue Water Handyman LLC takes on everyday household repairs, carpentry, and maintenance tasks, and is happy to work through an entire honey-do list in one visit. Small jobs get the same prompt, friendly service as larger projects.",
+    },
+    includes: ["Everyday household repairs", "Carpentry", "Maintenance tasks", "Honey-do lists"],
+    benefits: [
+      {
+        title: "One Call for the List",
+        description: "Bundle several small jobs into one visit instead of hiring several people.",
+      },
+      {
+        title: "Prompt and Friendly",
+        description: "Respectful, on-time service is part of how the business works.",
+      },
+      {
+        title: "Experience Behind Every Fix",
+        description: "35 years of hands-on work means most repairs are familiar ground.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Do you do small jobs?",
+        a: "Yes. Small repairs, carpentry, and honey-do lists are a regular part of the work.",
+      },
+      {
+        q: "Can I combine several tasks into one visit?",
+        a: "Yes. Tell us everything on your list when you call or submit the form.",
+      },
+    ],
+    heroAlt: "",
+  },
+  propertyMaintenance: {
+    slug: "property-maintenance",
+    title: "Property Maintenance",
+    eyebrow: "Property Maintenance in St. Clair County",
+    shortDescription:
+      "Residential and commercial property maintenance, maintenance inspections, winterization, and ongoing building upkeep.",
+    icon: Hammer,
+    explanation: {
+      title: "Ongoing Upkeep for Homes and Businesses",
+      body: "Regular maintenance keeps small problems from turning into expensive ones. Blue Water Handyman LLC provides ongoing upkeep for residential and commercial properties, including property inspections for maintenance needs and winterization. Leonard currently handles maintenance for five motels, and welcomes property managers and owners looking for a dependable local contractor.",
+    },
+    includes: [
+      "Residential and commercial upkeep",
+      "Property inspections for maintenance needs",
+      "Winterization",
+      "Ongoing building maintenance",
+    ],
+    benefits: [
+      {
+        title: "Commercial Experience",
+        description: "Currently maintaining five motels, along with residential properties.",
+      },
+      {
+        title: "Catch Problems Early",
+        description: "Inspections for maintenance needs help address issues before they grow.",
+      },
+      {
+        title: "Seasonal Preparation",
+        description: "Winterization to get a property ready for Michigan winters.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Do you work with property managers?",
+        a: "Yes. Property managers and business owners are welcome to call about one-time repairs or ongoing maintenance.",
+      },
+      {
+        q: "Do you offer winterization?",
+        a: "Yes. Winterization is part of the property maintenance work.",
+      },
+    ],
+    heroAlt: "",
+  },
+  concreteMasonry: {
+    slug: "concrete-masonry",
+    title: "Concrete & Masonry",
+    eyebrow: "Concrete & Masonry in St. Clair County",
+    shortDescription:
+      "Concrete flatwork, brickwork, and block work for walkways, patios, foundations, and repairs.",
+    icon: BrickWall,
+    explanation: {
+      title: "Concrete, Brick, and Block",
+      body: "Concrete and masonry work forms the base of a lot of construction, and the quality shows in how long it lasts. Blue Water Handyman LLC handles concrete flatwork, brickwork, and block work for residential and commercial properties.",
+    },
+    includes: ["Concrete flatwork", "Brickwork", "Block work"],
+    benefits: [
+      {
+        title: "Flatwork",
+        description: "Concrete flatwork for the surfaces your property needs.",
+      },
+      {
+        title: "Brick and Block",
+        description: "Brickwork and block work for new construction and repairs.",
+      },
+      {
+        title: "Part of a Bigger Project",
+        description: "Works alongside additions, garages, and other construction.",
+      },
+    ],
+    faqs: [
+      {
+        q: "What kinds of concrete work do you do?",
+        a: "Concrete flatwork, along with brickwork and block work.",
+      },
+      {
+        q: "Can masonry be part of a larger project?",
+        a: "Yes. It often goes hand in hand with additions, garages, and other construction.",
+      },
+    ],
+    heroAlt: "",
+  },
+};
+
+export const SERVICE_PATHS: Record<ServiceKey, string> = Object.fromEntries(
+  Object.entries(BASE).map(([k, v]) => [k, `/services/${v.slug}`]),
+) as Record<ServiceKey, string>;
+
+// Apply per-client title/description overrides from site.config.json.
+export const SERVICES = Object.fromEntries(
+  Object.entries(BASE).map(([key, base]) => {
+    const k = key as ServiceKey;
+    const o = siteConfig.services.overrides[k] ?? {};
+    return [
+      key,
+      {
+        ...base,
+        key: k,
+        path: SERVICE_PATHS[k],
+        process: SHARED_PROCESS,
+        gallery: base.gallery ?? [],
+        ...(o.title ? { title: o.title } : {}),
+        ...(o.shortDescription ? { shortDescription: o.shortDescription } : {}),
+      },
+    ];
+  }),
+) as Record<ServiceKey, ServiceConfig>;
+
+export function isServiceEnabled(key: ServiceKey) {
+  return siteConfig.services.enabled.includes(key);
+}
+
+// Ordered list for the header dropdown, footer links, and the home services grid.
+// Only services enabled in site.config.json appear.
+export const SERVICE_LIST: ServiceConfig[] = siteConfig.services.enabled.map((k) => SERVICES[k]);

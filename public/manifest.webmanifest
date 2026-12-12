@@ -1,0 +1,13 @@
+{
+  "name": "Blue Water Handyman LLC",
+  "short_name": "Blue Water Handyman",
+  "description": "Handyman, remodeling, and property maintenance in St. Clair County, MI.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#061222",
+  "theme_color": "#061222",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
