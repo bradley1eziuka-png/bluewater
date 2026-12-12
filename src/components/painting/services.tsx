@@ -14,8 +14,8 @@ export function Services() {
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading
           eyebrow="What We Do"
-          title="Handyman, Remodeling, and Construction Services"
-          description="From everyday repairs to full remodels, hire one experienced contractor for a wide range of property improvement needs."
+          title="Handyman, Home Remodeling & Property Improvement Services"
+          description="From small household repairs to larger remodeling and construction projects, Blue Water Handyman LLC provides residential and commercial property improvement services throughout Port Huron and the surrounding Blue Water area. Work with one experienced local contractor for a wide range of repair, renovation, and maintenance needs."
         />
 
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
@@ -71,6 +71,7 @@ export function Services() {
                   className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-link transition-all hover:gap-2.5"
                 >
                   Learn More
+                  <span className="sr-only"> about {service.title}</span>
                   <ArrowRight className="size-4" />
                 </a>
               </div>

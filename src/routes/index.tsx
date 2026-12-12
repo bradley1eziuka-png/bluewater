@@ -11,6 +11,7 @@ import { Faq } from "@/components/painting/faq";
 import { FinalCta } from "@/components/painting/final-cta";
 import { ContactSection } from "@/components/painting/contact-section";
 import { GoogleReviews } from "@/components/painting/google-reviews";
+import { ServiceArea } from "@/components/painting/service-area";
 import { Testimonials } from "@/components/painting/testimonials";
 import { HOME_DESCRIPTION, HOME_TITLE, pageHead } from "@/lib/seo";
 
@@ -30,6 +31,7 @@ function Index() {
       <Process />
       <Trust />
       <Testimonials />
+      <ServiceArea />
       <Faq />
       <FinalCta />
       <ContactSection />

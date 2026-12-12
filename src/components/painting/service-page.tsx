@@ -7,7 +7,7 @@ import {
 } from "@/components/ui/accordion";
 
 import { BUSINESS_PHONE, BUSINESS_PHONE_TEL } from "@/lib/site-config";
-import type { ServiceConfig } from "@/lib/services-data";
+import { SERVICES, type ServiceConfig } from "@/lib/services-data";
 import { SectionHeading } from "./section-heading";
 import { ctaButton } from "./buttons";
 
@@ -44,8 +44,8 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
             <span className="h-1.5 w-1.5 rounded-full bg-accent" />
             {service.eyebrow}
           </p>
-          <h1 className="font-display text-balance text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
-            {service.title}
+          <h1 className="font-display text-balance text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[3.25rem]">
+            {service.h1}
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/85 sm:text-xl">
             {service.shortDescription}
@@ -111,9 +111,8 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
               </div>
               {service.photo.illustrative && (
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  Illustrative image, AI-generated to represent this type of service. It is not a
-                  photo of a Blue Water Handyman LLC project. Actual project photos are featured in
-                  our work gallery.
+                  {service.photo.caption ??
+                    "Illustrative image, AI-generated to represent this type of service. It is not a photo of a Blue Water Handyman LLC project. Actual project photos are featured in our work gallery."}
                 </p>
               )}
             </div>
@@ -141,8 +140,8 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
         <div className="mx-auto max-w-6xl px-6">
           <SectionHeading
             eyebrow="Why Blue Water"
-            title={`${service.title} You Can Count On`}
-            description="Experienced, hands-on work with prompt, friendly service."
+            title={`${service.title} With Blue Water Handyman`}
+            description="35 years of hands-on experience, applied to homes and commercial properties across St. Clair County."
           />
           <div className="mt-14 grid gap-6 sm:grid-cols-3 lg:gap-8">
             {service.benefits.map((benefit) => (
@@ -170,8 +169,8 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
         <div className="mx-auto max-w-6xl px-6">
           <SectionHeading
             eyebrow="How It Works"
-            title="A Simple Path From Call to Completed Work"
-            description="Three straightforward steps from first conversation to finished project."
+            title="Getting Started With Your Project"
+            description="Three steps from your first call to completed work."
           />
           <div className="relative mt-16">
             <div
@@ -239,7 +238,7 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
         <div className="mx-auto max-w-3xl px-6">
           <SectionHeading
             eyebrow="Questions & Answers"
-            title={`${service.title} FAQ`}
+            title={`${service.title} Questions`}
             description="Straightforward answers to help you feel ready to start your project."
           />
           <Accordion type="single" collapsible className="mt-12 space-y-4">
@@ -252,7 +251,10 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
                 <AccordionTrigger className="py-5 text-left font-display text-base font-semibold tracking-tight text-primary hover:no-underline">
                   {faq.q}
                 </AccordionTrigger>
-                <AccordionContent className="pb-5 text-[0.95rem] leading-relaxed text-muted-foreground">
+                <AccordionContent
+                  forceMount
+                  className="pb-5 text-[0.95rem] leading-relaxed text-muted-foreground"
+                >
                   {faq.a}
                 </AccordionContent>
               </AccordionItem>
@@ -260,6 +262,33 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
           </Accordion>
         </div>
       </section>
+
+      {/* ── Related services ─────────────────────────────────────────── */}
+      {service.related.length > 0 && (
+        <section className="bg-secondary/40 pb-16 pt-4">
+          <div className="mx-auto max-w-3xl px-6 text-center">
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+              Related Services
+            </p>
+            <ul className="mt-5 flex flex-wrap justify-center gap-3">
+              {service.related.map((key) => {
+                const rel = SERVICES[key];
+                return (
+                  <li key={key}>
+                    <a
+                      href={rel.path}
+                      className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-2.5 text-sm font-semibold text-primary transition-colors hover:border-accent hover:text-link"
+                    >
+                      <rel.icon className="size-4 text-link" />
+                      {rel.title}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </section>
+      )}
 
       {/* ── Final CTA ────────────────────────────────────────────────── */}
       <section
@@ -282,7 +311,7 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
         </div>
         <div className="mx-auto max-w-4xl px-6 py-20 text-center sm:py-24 lg:py-28">
           <h2 className="font-display text-balance text-3xl font-semibold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
-            Ready to Talk About Your Project?
+            Tell Us About Your Project
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-white/75">
             Tell us what you need done. Whether it's a quick repair or a full remodel, the first

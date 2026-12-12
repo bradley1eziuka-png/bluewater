@@ -2,13 +2,13 @@
   "business": {
     "name": "Blue Water Handyman LLC",
     "shortName": "Blue Water Handyman",
-    "locationLabel": "St. Clair County, MI",
+    "locationLabel": "Port Huron, MI",
     "phone": "(810) 525-1526",
     "email": "wblue0969@gmail.com",
     "address": {
       "street": "",
-      "city": "",
-      "state": "",
+      "city": "Port Huron",
+      "state": "MI",
       "zip": ""
     },
     "serviceAreas": [
@@ -64,45 +64,57 @@
   },
   "content": {
     "hero": {
-      "eyebrow": "Professional Handyman & Remodeling Services",
-      "headline": "Reliable Handyman & Remodeling Services in St. Clair County, MI",
-      "tagline": "Experienced Craftsmanship. Dependable Service.",
-      "subheadline": "From kitchen and bathroom remodels to everyday repairs and commercial property maintenance, Blue Water Handyman LLC brings 35 years of hands-on experience to every project. We deliver prompt, friendly service and dependable workmanship for homes and businesses throughout the Blue Water area."
+      "eyebrow": "Licensed & Insured · 35 Years of Experience",
+      "headline": "Handyman & Remodeling Services in Port Huron, MI",
+      "tagline": "Serving St. Clair County and the Surrounding Blue Water Area",
+      "subheadline": "Blue Water Handyman LLC provides professional home repairs, kitchen and bathroom remodeling, window replacement, siding, carpentry, and commercial property maintenance. With 35 years of hands-on experience, we help homeowners and businesses throughout Port Huron, Marysville, Fort Gratiot, and surrounding communities improve and maintain their properties."
     },
     "about": {
       "eyebrow": "About Us",
-      "title": "35 Years of Hands-On Experience, Owner-Led",
-      "body": "Blue Water Handyman LLC is owned by Leonard Davis, who brings 35 years of hands-on experience in construction, remodeling, carpentry, and property maintenance. After decades working on residential and commercial buildings, including houses, stores, and schools, Leonard started Blue Water Handyman LLC about six years ago.\n\nToday the company serves homeowners, business owners, and property managers throughout St. Clair County and surrounding communities. The work ranges from everyday household repairs to kitchen and bathroom remodeling, exterior improvements, construction projects, and ongoing commercial property maintenance. Leonard currently handles maintenance for five motels.\n\nThe approach is simple: show up promptly, be friendly, and do the work dependably.",
+      "title": "Meet Leonard Davis, Your Local Handyman & Remodeling Contractor",
+      "body": "Blue Water Handyman LLC is an owner-operated handyman and remodeling business based in Port Huron, Michigan. Owner Leonard Davis brings 35 years of hands-on experience in construction, carpentry, remodeling, and property maintenance.\n\nThroughout his career, Leonard has worked on residential and commercial buildings, including houses, stores, and schools. He established Blue Water Handyman LLC approximately six years ago to provide dependable property improvement services to homeowners, businesses, and property managers throughout the Blue Water area.\n\nToday, the company handles everything from everyday home repairs and kitchen and bathroom renovations to exterior improvements, construction projects, and ongoing commercial property maintenance. Leonard currently maintains five motels alongside his residential work.\n\nWhether you need help completing a household repair list or planning a larger renovation, Blue Water Handyman LLC brings decades of practical experience and a straightforward, friendly approach to your project.",
       "badgeTitle": "35 Years",
       "badgeText": "of hands-on experience"
     },
     "faqs": [
       {
-        "q": "What kinds of projects does Blue Water Handyman LLC take on?",
-        "a": "Everything from small household repairs and honey-do lists to kitchen and bathroom remodels, siding, windows, roofing, decks, flooring, additions, and ongoing commercial property maintenance. If you're not sure whether something fits, just call and ask."
+        "q": "What handyman services do you offer in Port Huron, MI?",
+        "a": "Blue Water Handyman LLC handles everyday home repairs, carpentry, drywall and trim, flooring, window replacement, siding, roofing, decks and fences, concrete and masonry, additions, and ongoing property maintenance. If you're not sure your job fits, call and describe it."
       },
       {
-        "q": "How do I request an estimate?",
-        "a": "Use the form at the top of the page or call (810) 525-1526. Tell us what you need done and where the property is, and we'll follow up to talk through the project."
+        "q": "Do you handle both small repairs and larger remodeling projects?",
+        "a": "Yes. The work ranges from a short honey-do list to kitchen and bathroom remodels, exterior improvements, and construction projects. You can bring one contractor in for both the small fixes and the bigger plans."
       },
       {
-        "q": "Do you work on commercial properties as well as homes?",
-        "a": "Yes. Leonard has built and worked on houses, stores, and schools, and currently provides maintenance for five motels. Property managers and business owners are welcome to get in touch about one-time repairs or ongoing upkeep."
+        "q": "Do you provide kitchen and bathroom remodeling?",
+        "a": "Yes. Kitchen and bathroom remodeling includes layout improvements, tile, flooring, fixture updates, and finish carpentry. We don't advertise electrical wiring or regulated plumbing work, so mention any needs like that when you call and we'll be clear about what we can take on."
       },
       {
-        "q": "Which areas do you serve?",
-        "a": "We serve St. Clair County, Michigan, including Port Huron, Marysville, Fort Gratiot, Lexington, St. Clair, Marine City, and Algonac."
+        "q": "Do you work with commercial properties and property managers?",
+        "a": "Yes. Leonard has worked on houses, stores, and schools, and currently maintains five motels. Business owners and property managers can call about one-time repairs or ongoing maintenance."
       },
       {
-        "q": "Are you licensed and insured?",
+        "q": "What areas does Blue Water Handyman LLC serve?",
+        "a": "We're based in Port Huron and serve St. Clair County, including Marysville, Fort Gratiot, Lexington, St. Clair, Marine City, and Algonac. If you're in a nearby community, call to confirm availability."
+      },
+      {
+        "q": "Is Blue Water Handyman LLC licensed and insured?",
         "a": "Yes. Blue Water Handyman LLC is licensed and insured."
       },
       {
-        "q": "What are your hours?",
+        "q": "How much does a handyman or remodeling project cost?",
+        "a": "It depends on the scope of the work, the materials, and the condition of the space. Small repairs and full remodels are priced very differently, so we don't post flat rates. Request an estimate with a description of the project and we'll go over it with you."
+      },
+      {
+        "q": "How do I request an estimate?",
+        "a": "Fill out the estimate form on this page or call (810) 525-1526. Tell us what you need done and where the property is, and we'll follow up to talk through the project."
+      },
+      {
+        "q": "What are your business hours?",
         "a": "Monday through Saturday, 8:00 AM to 5:30 PM."
       }
     ],
-    "footerBlurb": "Handyman, remodeling, and property maintenance for homes and businesses in St. Clair County, Michigan. Owner-operated, with 35 years of hands-on experience.",
+    "footerBlurb": "Handyman, remodeling, and property maintenance for homes and businesses in Port Huron and St. Clair County, Michigan. Owner-operated, with 35 years of hands-on experience.",
     "finalCta": {
       "title": "Have a Project in Mind?",
       "body": "Whether it's a quick repair or a full remodel, the first step is a conversation. Tell us what you need and we'll take it from there."
@@ -133,8 +145,8 @@
   },
   "seo": {
     "siteUrl": "",
-    "title": "Handyman & Remodeling in St. Clair County, MI | Blue Water Handyman LLC",
-    "description": "Blue Water Handyman LLC provides handyman services, kitchen and bathroom remodeling, roofing, siding, flooring and property maintenance in St. Clair County, MI. 35 years of experience.",
+    "title": "Handyman & Remodeling in Port Huron, MI | Blue Water",
+    "description": "Blue Water Handyman LLC provides home repairs, remodeling and property maintenance in Port Huron and St. Clair County, MI. 35 years of experience.",
     "ogImage": "/images/og-image.jpg",
     "locale": "en_US"
   },

@@ -81,7 +81,7 @@ export function EstimateFormCard({ id, className }: { id?: string; className?: s
           Estimate Request
         </span>
         <h2 className="mt-4 font-display text-3xl font-semibold tracking-tight text-primary">
-          Get An Estimate
+          Tell Us About Your Project
         </h2>
         <p className="mt-2 text-[0.95rem] leading-relaxed text-muted-foreground">
           Tell us what you need done and where the property is. We'll follow up to talk through the

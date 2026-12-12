@@ -33,8 +33,8 @@ export function Gallery() {
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading
           eyebrow="Our Work"
-          title="On the Job in St. Clair County"
-          description="A look at recent work in progress, from framing to flooring installation."
+          title="Recent Handyman & Construction Projects"
+          description="Explore actual work from Blue Water Handyman LLC, including framing, flooring installation, and property improvement projects."
         />
 
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">

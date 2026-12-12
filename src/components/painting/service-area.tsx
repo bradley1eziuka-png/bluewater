@@ -1,0 +1,53 @@
+import { ArrowRight, MapPin, Phone } from "lucide-react";
+
+import { siteConfig } from "@/config";
+import { BUSINESS_PHONE, BUSINESS_PHONE_TEL } from "@/lib/site-config";
+import { ctaButton } from "./buttons";
+import { SectionHeading } from "./section-heading";
+
+// Compact homepage service-area overview, driven by business.serviceAreas.
+// No per-city pages exist yet, so communities are listed, not linked.
+export function ServiceArea() {
+  const areas = siteConfig.business.serviceAreas.map((a) => a.replace(/,\s*MI$/, ""));
+  if (areas.length === 0) return null;
+
+  return (
+    <section id="service-area" className="section-pad scroll-mt-24 bg-background">
+      <div className="mx-auto max-w-4xl px-6">
+        <SectionHeading
+          eyebrow="Service Area"
+          title="Handyman & Remodeling Services Throughout the Blue Water Area"
+          description="Based in Port Huron, Michigan, Blue Water Handyman LLC serves homeowners, businesses, and property managers throughout St. Clair County and nearby communities. From household repairs in Marysville to remodeling projects in Fort Gratiot and commercial property maintenance throughout the region, we provide a wide range of property improvement services."
+        />
+
+        <ul className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {areas.map((area) => (
+            <li
+              key={area}
+              className="flex items-center gap-2.5 rounded-xl border border-border bg-card px-4 py-3.5 text-[0.95rem] font-semibold text-primary shadow-[0_2px_16px_-12px_rgba(0,0,0,0.14)]"
+            >
+              <MapPin className="size-4 shrink-0 text-link" />
+              {area}
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-10 text-center">
+          <p className="mx-auto max-w-xl text-[0.95rem] leading-relaxed text-muted-foreground">
+            Located in a nearby community? Contact us to confirm availability for your project.
+          </p>
+          <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <a href="/#estimate" className={ctaButton({ variant: "gold", size: "md" })}>
+              Request an Estimate
+              <ArrowRight className="size-4" />
+            </a>
+            <a href={BUSINESS_PHONE_TEL} className={ctaButton({ variant: "solid", size: "md" })}>
+              <Phone className="size-4" />
+              Call {BUSINESS_PHONE}
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

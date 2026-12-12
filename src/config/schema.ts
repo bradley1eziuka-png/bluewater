@@ -157,7 +157,17 @@ export const siteConfigSchema = z.object({
   seo: z
     .object({
       // Production URL with no trailing slash, e.g. "https://example.com"
-      siteUrl: optionalText,
+      // Must be the real production domain: https, no localhost, and no preview/staging hosts
+      // (so a preview URL can never reach canonical tags, the sitemap, or structured data).
+      siteUrl: optionalText.refine(
+        (v) =>
+          v === "" ||
+          (/^https:\/\/[^/\s]+\.[^/\s]+\/?$/i.test(v) &&
+            !/(localhost|127\.0\.0\.1|\.local\b|\.vercel\.app|\.netlify\.app|\.pages\.dev|\.onrender\.com|\.workers\.dev)/i.test(
+              v,
+            )),
+        "Use the production origin, e.g. https://example.com (https only; no localhost or preview hosts)",
+      ),
       title: optionalText,
       description: optionalText,
       ogImage: optionalText,

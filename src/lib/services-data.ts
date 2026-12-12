@@ -33,6 +33,7 @@ import {
 
 import { siteConfig, type ServiceKey } from "@/config";
 import { IMAGES } from "./site-images";
+import { SERVICE_SEO } from "./services-seo";
 
 export type ServiceStep = { number: string; title: string; description: string };
 export type ServiceBenefit = { title: string; description: string };
@@ -46,6 +47,8 @@ export type ServicePhoto = {
   position?: string;
   // true = AI-generated illustration (labelled on the site), false/absent = authentic client photo.
   illustrative?: boolean;
+  // Overrides the default caption shown under illustrative images on service pages.
+  caption?: string;
 };
 
 export interface ServiceConfig {
@@ -55,6 +58,11 @@ export interface ServiceConfig {
   title: string;
   eyebrow: string;
   shortDescription: string;
+  // SEO / search-intent fields (see services-seo.ts)
+  h1: string;
+  seoTitle: string;
+  metaDescription: string;
+  related: ServiceKey[];
   icon: LucideIcon;
   explanation: { title: string; body: string };
   // Typical work, shown when the service has no authentic photo.
@@ -73,18 +81,21 @@ export interface ServiceConfig {
 const SHARED_PROCESS: ServiceStep[] = [
   {
     number: "01",
-    title: "Tell Us About the Job",
-    description: "Call or send the form with what you need done and where the property is.",
+    title: "Request an Estimate",
+    description:
+      "Call (810) 525-1526 or send the estimate form with what you need done and where the property is.",
   },
   {
     number: "02",
-    title: "Talk Through the Details",
-    description: "We go over the scope, timing, and any questions so the plan is clear.",
+    title: "Discuss Your Project",
+    description:
+      "We follow up to go over the scope of the work, your questions, and what to expect before anything starts.",
   },
   {
     number: "03",
     title: "Get the Work Done",
-    description: "Prompt, friendly service and dependable workmanship from start to finish.",
+    description:
+      "Once the plan is clear, the work gets done with dependable workmanship from start to finish.",
   },
 ];
 
@@ -104,7 +115,10 @@ const FLOORING_ROOM_ALT =
 const FLOORING_CORNER_ALT =
   "Partially installed plank flooring in an empty room, with tools and flooring boxes — work in progress";
 
-type Base = Omit<ServiceConfig, "key" | "path" | "process" | "gallery"> & {
+type Base = Omit<
+  ServiceConfig,
+  "key" | "path" | "process" | "gallery" | "h1" | "seoTitle" | "metaDescription" | "related"
+> & {
   gallery?: GalleryItem[];
 };
 
@@ -112,7 +126,7 @@ const BASE: Record<ServiceKey, Base> = {
   kitchen: {
     slug: "kitchen-remodeling",
     title: "Kitchen Remodeling",
-    eyebrow: "Kitchen Remodeling in St. Clair County",
+    eyebrow: "Serving Port Huron & St. Clair County",
     shortDescription:
       "Kitchen renovations, layout improvements, flooring, finish carpentry, and general kitchen updates from an experienced local contractor.",
     icon: CookingPot,
@@ -153,16 +167,22 @@ const BASE: Record<ServiceKey, Base> = {
         a: "Yes. Flooring and finish carpentry can be part of the same kitchen project.",
       },
     ],
-    photo: illustration(
-      "kitchen-remodeling",
-      "a bright kitchen with white cabinets, a blue-gray island, and a tile backsplash",
-    ),
+    // Client-supplied image; origin as a completed project is unconfirmed, so it stays labelled
+    // "Illustrative image" and out of the Our Work gallery.
+    photo: {
+      src: "/images/kitchen-remodeling-client-illustrative.webp",
+      srcSmall: "/images/kitchen-remodeling-client-illustrative-800.webp",
+      alt: "Illustrative image of a kitchen with gray cabinets, a mosaic tile backsplash, and wood-look flooring",
+      illustrative: true,
+      caption:
+        "Illustrative image of a kitchen. It is not confirmed as a Blue Water Handyman LLC project. Actual project photos are featured in our work gallery.",
+    },
     heroAlt: "",
   },
   bathroom: {
     slug: "bathroom-remodeling",
     title: "Bathroom Remodeling",
-    eyebrow: "Bathroom Remodeling in St. Clair County",
+    eyebrow: "Serving Port Huron & St. Clair County",
     shortDescription:
       "Bathroom renovations, tile installation, fixture updates, and functional bathroom improvements for homes and rental properties.",
     icon: Bath,
@@ -212,7 +232,7 @@ const BASE: Record<ServiceKey, Base> = {
   windows: {
     slug: "window-replacement",
     title: "Window Replacement",
-    eyebrow: "Window Replacement in St. Clair County",
+    eyebrow: "Serving Port Huron & St. Clair County",
     shortDescription:
       "Window replacement and related home improvement work, including the trim and finish carpentry around the new windows.",
     icon: AppWindow,
@@ -261,7 +281,7 @@ const BASE: Record<ServiceKey, Base> = {
   siding: {
     slug: "siding",
     title: "Siding",
-    eyebrow: "Siding in St. Clair County",
+    eyebrow: "Serving Port Huron & St. Clair County",
     shortDescription:
       "Siding installation, replacement, and repairs to protect your property and refresh how it looks from the street.",
     icon: House,
@@ -311,7 +331,7 @@ const BASE: Record<ServiceKey, Base> = {
   drywallTrim: {
     slug: "drywall-trim",
     title: "Drywall & Trim",
-    eyebrow: "Drywall & Trim in St. Clair County",
+    eyebrow: "Serving Port Huron & St. Clair County",
     shortDescription:
       "Drywall installation and repairs, interior trim, molding, and finish carpentry for a clean, finished look inside.",
     icon: Ruler,
@@ -360,7 +380,7 @@ const BASE: Record<ServiceKey, Base> = {
   decksFences: {
     slug: "decks-fences",
     title: "Decks & Fences",
-    eyebrow: "Decks & Fences in St. Clair County",
+    eyebrow: "Serving Port Huron & St. Clair County",
     shortDescription:
       "Deck and fence construction, repairs, and improvements to make better use of your outdoor space.",
     icon: Fence,
@@ -408,7 +428,7 @@ const BASE: Record<ServiceKey, Base> = {
   roofing: {
     slug: "roofing",
     title: "Roofing",
-    eyebrow: "Roofing in St. Clair County",
+    eyebrow: "Serving Port Huron & St. Clair County",
     shortDescription:
       "Roof replacement, roof repairs, and roof leak repairs for homes and commercial buildings.",
     icon: Warehouse,
@@ -446,7 +466,7 @@ const BASE: Record<ServiceKey, Base> = {
   flooring: {
     slug: "flooring",
     title: "Flooring",
-    eyebrow: "Flooring in St. Clair County",
+    eyebrow: "Serving Port Huron & St. Clair County",
     shortDescription:
       "Hardwood flooring, laminate flooring, and ceramic tile installation for rooms throughout your home or business.",
     icon: Layers,
@@ -500,7 +520,7 @@ const BASE: Record<ServiceKey, Base> = {
   additions: {
     slug: "additions-construction",
     title: "Additions & Construction",
-    eyebrow: "Additions & Construction in St. Clair County",
+    eyebrow: "Serving Port Huron & St. Clair County",
     shortDescription:
       "Home additions, garages, pole barns, and general construction projects built by someone with decades of building experience.",
     icon: HousePlus,
@@ -552,7 +572,7 @@ const BASE: Record<ServiceKey, Base> = {
   handyman: {
     slug: "general-handyman-services",
     title: "General Handyman Services",
-    eyebrow: "Handyman Services in St. Clair County",
+    eyebrow: "Serving Port Huron & St. Clair County",
     shortDescription:
       "Everyday household repairs, carpentry, maintenance, and honey-do lists handled by one experienced, friendly contractor.",
     icon: Wrench,
@@ -590,7 +610,7 @@ const BASE: Record<ServiceKey, Base> = {
   propertyMaintenance: {
     slug: "property-maintenance",
     title: "Property Maintenance",
-    eyebrow: "Property Maintenance in St. Clair County",
+    eyebrow: "Serving Port Huron & St. Clair County",
     shortDescription:
       "Residential and commercial property maintenance, maintenance inspections, winterization, and ongoing building upkeep.",
     icon: Hammer,
@@ -633,7 +653,7 @@ const BASE: Record<ServiceKey, Base> = {
   concreteMasonry: {
     slug: "concrete-masonry",
     title: "Concrete & Masonry",
-    eyebrow: "Concrete & Masonry in St. Clair County",
+    eyebrow: "Serving Port Huron & St. Clair County",
     shortDescription:
       "Concrete flatwork, brickwork, and block work for walkways, patios, foundations, and repairs.",
     icon: BrickWall,
@@ -679,11 +699,19 @@ export const SERVICES = Object.fromEntries(
   Object.entries(BASE).map(([key, base]) => {
     const k = key as ServiceKey;
     const o = siteConfig.services.overrides[k] ?? {};
+    const seo = SERVICE_SEO[k];
     return [
       key,
       {
         ...base,
         key: k,
+        h1: seo.h1,
+        seoTitle: seo.seoTitle,
+        metaDescription: seo.metaDescription,
+        related: seo.related,
+        shortDescription: seo.shortDescription ?? base.shortDescription,
+        explanation: { ...base.explanation, body: seo.introBody },
+        faqs: [...base.faqs, ...seo.extraFaqs],
         path: SERVICE_PATHS[k],
         process: SHARED_PROCESS,
         gallery: base.gallery ?? [],

@@ -3,19 +3,21 @@ import { SectionHeading } from "./section-heading";
 const STEPS = [
   {
     number: "01",
-    title: "Tell Us About the Job",
+    title: "Request an Estimate",
     description:
-      "Call or send the estimate form with what you need done and where the property is.",
+      "Call (810) 525-1526 or send the estimate form with what you need done and where the property is.",
   },
   {
     number: "02",
-    title: "Talk Through the Details",
-    description: "We go over the scope, timing, and your questions so the plan is clear.",
+    title: "Discuss Your Project",
+    description:
+      "We follow up to go over the scope of the work, your questions, and what to expect before anything starts.",
   },
   {
     number: "03",
     title: "Get the Work Done",
-    description: "Prompt, friendly service and dependable workmanship from start to finish.",
+    description:
+      "Once the plan is clear, the work gets done with dependable workmanship from start to finish.",
   },
 ];
 
@@ -25,8 +27,8 @@ export function Process() {
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading
           eyebrow="How It Works"
-          title="A Simple Path From Call to Completed Work"
-          description="Three straightforward steps from first conversation to finished project."
+          title="Getting Started With Your Handyman or Remodeling Project"
+          description="Three steps from your first call to completed work."
         />
 
         <div className="relative mt-16">

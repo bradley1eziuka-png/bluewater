@@ -65,7 +65,7 @@ export function GoogleReviews() {
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading
           eyebrow="Customer Reviews"
-          title="What Our Customers Are Saying"
+          title="What Customers Say About Blue Water Handyman LLC"
           description="See what customers have to say about their experience with Blue Water Handyman LLC."
         />
 

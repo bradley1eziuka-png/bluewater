@@ -1,31 +1,31 @@
-import { Building2, BadgeCheck, Hammer, Smile } from "lucide-react";
+import { Building2, BadgeCheck, Hammer, ShieldCheck } from "lucide-react";
 
 import { SectionHeading } from "./section-heading";
 
 const REASONS = [
   {
     icon: BadgeCheck,
-    title: "35 Years of Experience",
+    title: "35 Years of Hands-On Experience",
     description:
-      "Decades of hands-on work in construction, remodeling, carpentry, and property maintenance, across houses, stores, and schools.",
+      "Decades of construction, carpentry, remodeling, and property maintenance work across houses, stores, and schools.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Owner-Operated, Licensed & Insured",
+    description:
+      "You deal directly with Leonard Davis from the first call, with a straightforward, friendly approach to every job.",
   },
   {
     icon: Hammer,
-    title: "Small Repairs to Big Renovations",
+    title: "Small Repairs to Larger Renovations",
     description:
-      "Hire one experienced contractor for a leaky roof, a honey-do list, a bathroom remodel, or an addition.",
+      "One contractor for the honey-do list, the kitchen or bathroom remodel, and the exterior or construction project that follows.",
   },
   {
     icon: Building2,
     title: "Residential & Commercial",
     description:
-      "Homes, businesses, and property managers. Leonard currently maintains five motels alongside residential work.",
-  },
-  {
-    icon: Smile,
-    title: "Prompt, Friendly Service",
-    description:
-      "Respectful, on-time service and dependable workmanship are the foundation of how Blue Water Handyman LLC works.",
+      "Homes, businesses, and property managers. Leonard currently maintains five motels alongside his residential work.",
   },
 ];
 
@@ -35,8 +35,8 @@ export function WhyChooseUs() {
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeading
           eyebrow="Why Choose Us"
-          title="One Experienced Contractor for the Whole To-Do List"
-          description="Blue Water Handyman LLC is owner-operated, licensed and insured, and serves St. Clair County, Michigan."
+          title="Your Local Handyman & Remodeling Contractor in the Blue Water Area"
+          description="Working with one experienced contractor for repairs, remodeling, and maintenance keeps your property projects simple."
         />
 
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">

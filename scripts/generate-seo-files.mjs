@@ -9,10 +9,23 @@ const config = JSON.parse(readFileSync(join(root, "src/config/site.config.json")
 const siteUrl = (config.seo?.siteUrl ?? "").replace(/\/+$/, "");
 
 const robotsPath = join(root, "public/robots.txt");
-if (!siteUrl) {
+const isPreviewBuild =
+  process.env.VERCEL_ENV === "preview" ||
+  process.env.VERCEL_ENV === "development" ||
+  process.env.CONTEXT === "deploy-preview" ||
+  process.env.CONTEXT === "branch-deploy";
+const PREVIEW_HOST =
+  /(localhost|127\.0\.0\.1|\.local\b|\.vercel\.app|\.netlify\.app|\.pages\.dev|\.onrender\.com|\.workers\.dev)/i;
+if (siteUrl && (PREVIEW_HOST.test(siteUrl) || !/^https:\/\/[^/\s]+\.[^/\s]+$/i.test(siteUrl))) {
+  console.error(`[seo] seo.siteUrl "${siteUrl}" is not a valid https origin.`);
+  process.exit(1);
+}
+if (!siteUrl || isPreviewBuild) {
   // No production domain yet → block indexing of previews/staging.
   writeFileSync(robotsPath, "User-agent: *\nDisallow: /\n");
-  console.log("[seo] seo.siteUrl is empty — robots.txt blocks all crawlers, no sitemap.xml.");
+  console.log(
+    `[seo] ${siteUrl ? "preview build" : "seo.siteUrl is empty"} — robots.txt blocks all crawlers, no sitemap.xml.`,
+  );
   process.exit(0);
 }
 

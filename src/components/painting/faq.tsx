@@ -27,7 +27,10 @@ export function Faq() {
               <AccordionTrigger className="py-5 text-left font-display text-base font-semibold tracking-tight text-primary hover:no-underline">
                 {faq.q}
               </AccordionTrigger>
-              <AccordionContent className="pb-5 text-[0.95rem] leading-relaxed text-muted-foreground">
+              <AccordionContent
+                forceMount
+                className="pb-5 text-[0.95rem] leading-relaxed text-muted-foreground"
+              >
                 {faq.a}
               </AccordionContent>
             </AccordionItem>

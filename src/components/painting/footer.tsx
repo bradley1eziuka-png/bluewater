@@ -16,6 +16,7 @@ const EXPLORE_LINKS = [
   { label: "Home", href: "/#top" },
   { label: "Our Work", href: "/#our-work" },
   { label: "Why Choose Us", href: "/#why-choose-us" },
+  { label: "Service Area", href: "/#service-area" },
   { label: "Contact", href: "/#contact" },
 ];
 
