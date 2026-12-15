@@ -17,7 +17,7 @@ export function ServiceArea() {
         <SectionHeading
           eyebrow="Service Area"
           title="Handyman & Remodeling Services Throughout the Blue Water Area"
-          description="Based in Port Huron, Michigan, Blue Water Handyman LLC serves homeowners, businesses, and property managers throughout St. Clair County and nearby communities. From household repairs in Marysville to remodeling projects in Fort Gratiot and commercial property maintenance throughout the region, we provide a wide range of property improvement services."
+          description="Based in Port Huron, Michigan, Blue Water Handyman LLC serves homeowners, businesses, and property managers throughout St. Clair County and Macomb County. From household repairs in Marysville to remodeling projects in Fort Gratiot and Chesterfield and commercial property maintenance throughout the region, we provide a wide range of property improvement services."
         />
 
         <ul className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -35,6 +35,8 @@ export function ServiceArea() {
         <div className="mt-10 text-center">
           <p className="mx-auto max-w-xl text-[0.95rem] leading-relaxed text-muted-foreground">
             Located in a nearby community? Contact us to confirm availability for your project.
+            Larger projects in the Detroit area may be considered. Contact us to discuss your
+            project and availability.
           </p>
           <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a href="/#estimate" className={ctaButton({ variant: "gold", size: "md" })}>

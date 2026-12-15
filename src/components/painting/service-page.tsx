@@ -8,6 +8,7 @@ import {
 
 import { BUSINESS_PHONE, BUSINESS_PHONE_TEL } from "@/lib/site-config";
 import { SERVICES, type ServiceConfig } from "@/lib/services-data";
+import { RelatedProjects } from "./related-projects";
 import { SectionHeading } from "./section-heading";
 import { ctaButton } from "./buttons";
 
@@ -141,7 +142,7 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
           <SectionHeading
             eyebrow="Why Blue Water"
             title={`${service.title} With Blue Water Handyman`}
-            description="35 years of hands-on experience, applied to homes and commercial properties across St. Clair County."
+            description="Family-owned, with 35 years of hands-on experience, serving homes and commercial properties across St. Clair and Macomb counties."
           />
           <div className="mt-14 grid gap-6 sm:grid-cols-3 lg:gap-8">
             {service.benefits.map((benefit) => (
@@ -229,8 +230,25 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
                 </figure>
               ))}
             </div>
+            <div className="mt-10 text-center">
+              <a
+                href="/our-work"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-link transition-all hover:gap-2.5"
+              >
+                See More Projects
+                <ArrowRight className="size-4" />
+              </a>
+            </div>
           </div>
         </section>
+      )}
+
+      {service.gallery.length === 0 && (
+        <RelatedProjects
+          serviceKey={service.key}
+          title={service.cardTitle ?? service.title}
+          skipSingleImageOf={service.key === "roofing" ? "roof-shingle-replacement" : undefined}
+        />
       )}
 
       {/* ── FAQ ──────────────────────────────────────────────────────── */}

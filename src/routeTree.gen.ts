@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as OurWorkRouteImport } from './routes/our-work'
 import { Route as ServicesAdditionsConstructionRouteImport } from './routes/services.additions-construction'
 import { Route as ServicesBathroomRemodelingRouteImport } from './routes/services.bathroom-remodeling'
 import { Route as ServicesConcreteMasonryRouteImport } from './routes/services.concrete-masonry'
@@ -26,6 +27,11 @@ import { Route as ServicesWindowReplacementRouteImport } from './routes/services
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OurWorkRoute = OurWorkRouteImport.update({
+  id: '/our-work',
+  path: '/our-work',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServicesAdditionsConstructionRoute =
@@ -97,6 +103,7 @@ const ServicesWindowReplacementRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/our-work': typeof OurWorkRoute
   '/services/additions-construction': typeof ServicesAdditionsConstructionRoute
   '/services/bathroom-remodeling': typeof ServicesBathroomRemodelingRoute
   '/services/concrete-masonry': typeof ServicesConcreteMasonryRoute
@@ -112,6 +119,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/our-work': typeof OurWorkRoute
   '/services/additions-construction': typeof ServicesAdditionsConstructionRoute
   '/services/bathroom-remodeling': typeof ServicesBathroomRemodelingRoute
   '/services/concrete-masonry': typeof ServicesConcreteMasonryRoute
@@ -128,6 +136,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/our-work': typeof OurWorkRoute
   '/services/additions-construction': typeof ServicesAdditionsConstructionRoute
   '/services/bathroom-remodeling': typeof ServicesBathroomRemodelingRoute
   '/services/concrete-masonry': typeof ServicesConcreteMasonryRoute
@@ -145,6 +154,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/our-work'
     | '/services/additions-construction'
     | '/services/bathroom-remodeling'
     | '/services/concrete-masonry'
@@ -160,6 +170,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/our-work'
     | '/services/additions-construction'
     | '/services/bathroom-remodeling'
     | '/services/concrete-masonry'
@@ -175,6 +186,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/our-work'
     | '/services/additions-construction'
     | '/services/bathroom-remodeling'
     | '/services/concrete-masonry'
@@ -191,6 +203,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  OurWorkRoute: typeof OurWorkRoute
   ServicesAdditionsConstructionRoute: typeof ServicesAdditionsConstructionRoute
   ServicesBathroomRemodelingRoute: typeof ServicesBathroomRemodelingRoute
   ServicesConcreteMasonryRoute: typeof ServicesConcreteMasonryRoute
@@ -212,6 +225,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/our-work': {
+      id: '/our-work'
+      path: '/our-work'
+      fullPath: '/our-work'
+      preLoaderRoute: typeof OurWorkRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services/additions-construction': {
@@ -303,6 +323,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  OurWorkRoute: OurWorkRoute,
   ServicesAdditionsConstructionRoute: ServicesAdditionsConstructionRoute,
   ServicesBathroomRemodelingRoute: ServicesBathroomRemodelingRoute,
   ServicesConcreteMasonryRoute: ServicesConcreteMasonryRoute,

@@ -14,7 +14,7 @@ import { Logo } from "./logo";
 
 const EXPLORE_LINKS = [
   { label: "Home", href: "/#top" },
-  { label: "Our Work", href: "/#our-work" },
+  { label: "Our Work", href: "/our-work" },
   { label: "Why Choose Us", href: "/#why-choose-us" },
   { label: "Service Area", href: "/#service-area" },
   { label: "Contact", href: "/#contact" },
@@ -172,7 +172,9 @@ export function Footer() {
           <p className="text-center text-xs text-white/55 sm:text-left">
             © {year} {BUSINESS_NAME}. All rights reserved.
           </p>
-          <p className="text-xs text-white/55">Handyman & Remodeling · St. Clair County, MI</p>
+          <p className="text-xs text-white/55">
+            Handyman & Remodeling · St. Clair & Macomb Counties, MI
+          </p>
         </div>
       </div>
     </footer>

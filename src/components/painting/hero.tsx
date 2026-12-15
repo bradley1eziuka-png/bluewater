@@ -1,4 +1,4 @@
-import { ArrowRight, BadgeCheck, Building2, Clock, Phone, ShieldCheck } from "lucide-react";
+import { ArrowRight, Award, BadgeCheck, Phone, ShieldCheck, Users } from "lucide-react";
 
 import { BUSINESS_PHONE, BUSINESS_PHONE_TEL, COPY } from "@/lib/site-config";
 import { IMAGES } from "@/lib/site-images";
@@ -8,8 +8,8 @@ import { EstimateFormCard } from "./estimate-form";
 const TRUST_POINTS = [
   { icon: BadgeCheck, label: "35 Years of Experience" },
   { icon: ShieldCheck, label: "Licensed & Insured" },
-  { icon: Building2, label: "Residential & Commercial" },
-  { icon: Clock, label: "Prompt & Friendly Service" },
+  { icon: Users, label: "Family-Owned & Operated" },
+  { icon: Award, label: "Workmanship Guaranteed" },
 ];
 
 // Two-column hero: business name + tagline + description + CTAs on the left,

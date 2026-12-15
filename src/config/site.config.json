@@ -19,7 +19,9 @@
       "St. Clair, MI",
       "Marine City, MI",
       "Algonac, MI",
-      "St. Clair County, MI"
+      "Chesterfield, MI",
+      "St. Clair County, MI",
+      "Macomb County, MI"
     ],
     "hours": [
       {
@@ -49,14 +51,14 @@
     "enabled": [
       "kitchen",
       "bathroom",
+      "flooring",
+      "additions",
+      "decksFences",
+      "handyman",
       "windows",
       "siding",
       "drywallTrim",
-      "decksFences",
       "roofing",
-      "flooring",
-      "additions",
-      "handyman",
       "propertyMaintenance",
       "concreteMasonry"
     ],
@@ -64,38 +66,66 @@
   },
   "content": {
     "hero": {
-      "eyebrow": "Licensed & Insured · 35 Years of Experience",
+      "eyebrow": "Family-Owned · Licensed & Insured",
       "headline": "Handyman & Remodeling Services in Port Huron, MI",
-      "tagline": "Serving St. Clair County and the Surrounding Blue Water Area",
-      "subheadline": "Blue Water Handyman LLC provides professional home repairs, kitchen and bathroom remodeling, window replacement, siding, carpentry, and commercial property maintenance. With 35 years of hands-on experience, we help homeowners and businesses throughout Port Huron, Marysville, Fort Gratiot, and surrounding communities improve and maintain their properties."
+      "tagline": "Serving St. Clair County, Macomb County, and the Blue Water Area",
+      "subheadline": "Blue Water Handyman LLC is a family-owned handyman and remodeling business based in Port Huron, Michigan. With 35 years of hands-on experience, we provide dependable home repairs, kitchen and bathroom remodeling, flooring, framing, decks, fences, and commercial property maintenance throughout St. Clair and Macomb counties."
     },
     "about": {
       "eyebrow": "About Us",
-      "title": "Meet Leonard Davis, Your Local Handyman & Remodeling Contractor",
-      "body": "Blue Water Handyman LLC is an owner-operated handyman and remodeling business based in Port Huron, Michigan. Owner Leonard Davis brings 35 years of hands-on experience in construction, carpentry, remodeling, and property maintenance.\n\nThroughout his career, Leonard has worked on residential and commercial buildings, including houses, stores, and schools. He established Blue Water Handyman LLC approximately six years ago to provide dependable property improvement services to homeowners, businesses, and property managers throughout the Blue Water area.\n\nToday, the company handles everything from everyday home repairs and kitchen and bathroom renovations to exterior improvements, construction projects, and ongoing commercial property maintenance. Leonard currently maintains five motels alongside his residential work.\n\nWhether you need help completing a household repair list or planning a larger renovation, Blue Water Handyman LLC brings decades of practical experience and a straightforward, friendly approach to your project.",
+      "title": "Meet Leonard “Lenny” Davis, Your Local Handyman & Remodeling Contractor",
+      "body": "Blue Water Handyman LLC is a family-owned and operated handyman, remodeling, and construction business based in Port Huron, Michigan. Owner Leonard “Lenny” Davis brings 35 years of hands-on industry experience and has operated Blue Water Handyman LLC for the past seven years.\n\nThroughout his career, Lenny has worked on residential and commercial properties, including homes, stores, and schools. Today, the business provides everything from everyday household repairs to kitchen and bathroom remodeling, flooring installation, framing, outdoor improvements, and ongoing commercial property maintenance.\n\nLenny currently maintains five motels alongside his residential work. He takes pride in his craftsmanship, stands behind his work, and is committed to providing prompt, friendly service throughout St. Clair and Macomb counties. No job is too big or too small.",
       "badgeTitle": "35 Years",
       "badgeText": "of hands-on experience"
     },
     "faqs": [
       {
         "q": "What handyman services do you offer in Port Huron, MI?",
-        "a": "Blue Water Handyman LLC handles everyday home repairs, carpentry, drywall and trim, flooring, window replacement, siding, roofing, decks and fences, concrete and masonry, additions, and ongoing property maintenance. If you're not sure your job fits, call and describe it."
+        "a": "Blue Water Handyman LLC handles kitchen and bathroom remodeling, hardwood and laminate flooring, framing and construction, decks and fences, and everyday household repairs. We also do window replacement, siding, drywall and trim, roofing, concrete and masonry, and ongoing property maintenance. If you're not sure your job fits, call and describe it."
       },
       {
-        "q": "Do you handle both small repairs and larger remodeling projects?",
-        "a": "Yes. The work ranges from a short honey-do list to kitchen and bathroom remodels, exterior improvements, and construction projects. You can bring one contractor in for both the small fixes and the bigger plans."
+        "q": "How long has Blue Water Handyman LLC been in business?",
+        "a": "Blue Water Handyman LLC has been operating for seven years. Owner Leonard “Lenny” Davis brings 35 years of hands-on industry experience in construction, remodeling, carpentry, and property maintenance."
+      },
+      {
+        "q": "Is Blue Water Handyman LLC family-owned?",
+        "a": "Yes. Blue Water Handyman LLC is a family-owned and operated business based in Port Huron, Michigan."
+      },
+      {
+        "q": "Do you take on small handyman jobs?",
+        "a": "Yes. No job is too big or too small. The work ranges from a short honey-do list or a single repair to larger remodeling and construction projects, and you can bring one contractor in for both."
       },
       {
         "q": "Do you provide kitchen and bathroom remodeling?",
-        "a": "Yes. Kitchen and bathroom remodeling includes layout improvements, tile, flooring, fixture updates, and finish carpentry. We don't advertise electrical wiring or regulated plumbing work, so mention any needs like that when you call and we'll be clear about what we can take on."
+        "a": "Yes. Kitchen and bathroom remodeling are two of our main services and include layout improvements, tile, flooring, fixture updates, and finish carpentry. We don't advertise electrical wiring or regulated plumbing work, so mention any needs like that when you call and we'll be clear about what we can take on."
+      },
+      {
+        "q": "Do you install hardwood and laminate flooring?",
+        "a": "Yes. We install hardwood and laminate flooring, along with ceramic tile, for single rooms or whole homes and businesses. Flooring can also be part of a kitchen, bathroom, or other remodeling project."
+      },
+      {
+        "q": "Do you handle framing and larger construction projects?",
+        "a": "Yes. Framing is one of our priority services, and the construction work also includes home additions, garages, and pole barns. Call or send the estimate form to describe your project and we'll talk through it."
+      },
+      {
+        "q": "Do you build decks and fences?",
+        "a": "Yes. We build new decks and fences and repair or improve existing ones for homes and commercial properties."
+      },
+      {
+        "q": "Do you guarantee your work?",
+        "a": "Yes. We stand behind our workmanship and are committed to customer satisfaction. If you have questions about a specific project, ask when you request your estimate."
       },
       {
         "q": "Do you work with commercial properties and property managers?",
-        "a": "Yes. Leonard has worked on houses, stores, and schools, and currently maintains five motels. Business owners and property managers can call about one-time repairs or ongoing maintenance."
+        "a": "Yes. Lenny has worked on homes, stores, and schools, and currently maintains five motels. Business owners and property managers can call about one-time repairs or ongoing maintenance."
       },
       {
         "q": "What areas does Blue Water Handyman LLC serve?",
-        "a": "We're based in Port Huron and serve St. Clair County, including Marysville, Fort Gratiot, Lexington, St. Clair, Marine City, and Algonac. If you're in a nearby community, call to confirm availability."
+        "a": "We're based in Port Huron and serve St. Clair County, including Marysville, Fort Gratiot, Lexington, St. Clair, Marine City, and Algonac, as well as Macomb County, including Chesterfield. If you're in a nearby community, call to confirm availability."
+      },
+      {
+        "q": "Do you serve Macomb County?",
+        "a": "Yes. In addition to St. Clair County, we serve Macomb County, including Chesterfield. Larger projects in the Detroit area may be considered. Contact us to discuss your project and availability."
       },
       {
         "q": "Is Blue Water Handyman LLC licensed and insured?",
@@ -114,7 +144,7 @@
         "a": "Monday through Saturday, 8:00 AM to 5:30 PM."
       }
     ],
-    "footerBlurb": "Handyman, remodeling, and property maintenance for homes and businesses in Port Huron and St. Clair County, Michigan. Owner-operated, with 35 years of hands-on experience.",
+    "footerBlurb": "Family-owned handyman, remodeling, and property maintenance for homes and businesses in Port Huron, St. Clair County, and Macomb County, Michigan. 35 years of hands-on experience.",
     "finalCta": {
       "title": "Have a Project in Mind?",
       "body": "Whether it's a quick repair or a full remodel, the first step is a conversation. Tell us what you need and we'll take it from there."
@@ -146,7 +176,7 @@
   "seo": {
     "siteUrl": "",
     "title": "Handyman & Remodeling in Port Huron, MI | Blue Water",
-    "description": "Blue Water Handyman LLC provides home repairs, remodeling and property maintenance in Port Huron and St. Clair County, MI. 35 years of experience.",
+    "description": "Family-owned handyman & remodeling in Port Huron, MI. Kitchens, baths, flooring, framing, decks & repairs across St. Clair and Macomb counties.",
     "ogImage": "/images/og-image.jpg",
     "locale": "en_US"
   },

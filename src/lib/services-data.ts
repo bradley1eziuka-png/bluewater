@@ -56,6 +56,8 @@ export interface ServiceConfig {
   slug: string;
   path: string;
   title: string;
+  // Shorter/alternate title for the homepage card only (falls back to title).
+  cardTitle?: string;
   eyebrow: string;
   shortDescription: string;
   // SEO / search-intent fields (see services-seo.ts)
@@ -101,12 +103,79 @@ const SHARED_PROCESS: ServiceStep[] = [
 
 // AI-generated, illustrative service imagery. NOT photos of Blue Water Handyman LLC projects.
 const illustration = (base: string, alt: string, position?: string): ServicePhoto => ({
-  src: `/images/${base}-illustrative.webp`,
-  srcSmall: `/images/${base}-illustrative-800.webp`,
+  src: `/images/illustrative/${base}-illustrative.webp`,
+  srcSmall: `/images/illustrative/${base}-illustrative-800.webp`,
   alt: `Illustrative AI-generated image: ${alt}`,
   illustrative: true,
   ...(position ? { position } : {}),
 });
+
+// Authentic client project photos, cropped 4:3 from the originals for service cards and pages.
+// Source projects are in projects-data.ts. No illustrative label: these are real work.
+const AUTHENTIC: Record<
+  | "kitchen"
+  | "bathroom"
+  | "windows"
+  | "siding"
+  | "flooring"
+  | "additions"
+  | "handyman"
+  | "roofing"
+  | "propertyMaintenance"
+  | "concreteMasonry",
+  ServicePhoto
+> = {
+  kitchen: {
+    src: "/images/services/service-kitchen.webp",
+    srcSmall: "/images/services/service-kitchen-800.webp",
+    alt: "Kitchen with painted gray cabinets, a patterned backsplash, a double sink, and wood-look flooring",
+  },
+  bathroom: {
+    src: "/images/services/service-bathroom.webp",
+    srcSmall: "/images/services/service-bathroom-800.webp",
+    alt: "Bathroom with horizontal white wall paneling, a patterned shower curtain, and a white vanity",
+  },
+  windows: {
+    src: "/images/services/service-windows.webp",
+    srcSmall: "/images/services/service-windows-800.webp",
+    alt: "New window set in a brick wall wrapped in house wrap, with a ladder in front",
+  },
+  siding: {
+    src: "/images/services/service-siding.webp",
+    srcSmall: "/images/services/service-siding-800.webp",
+    alt: "Home with house wrap above red vinyl siding and an installer on an orange ladder at a new window",
+  },
+  flooring: {
+    src: "/images/services/service-flooring.webp",
+    srcSmall: "/images/services/service-flooring-800.webp",
+    alt: "Finished gray plank floor with white baseboards in a room with yellow walls",
+  },
+  additions: {
+    src: "/images/services/service-additions.webp",
+    srcSmall: "/images/services/service-additions-800.webp",
+    alt: "Interior framing with OSB sheathing, new windows, and exposed roof rafters during a renovation",
+  },
+  handyman: {
+    src: "/images/services/service-handyman.webp",
+    srcSmall: "/images/services/service-handyman-800.webp",
+    alt: "Finished bedroom with a floral accent wallpaper wall, light blue walls, and a bed with blue bedding",
+  },
+  roofing: {
+    src: "/images/services/service-roofing.webp",
+    srcSmall: "/images/services/service-roofing-800.webp",
+    alt: "Roof with old shingles torn off and new underlayment and shingles being installed",
+  },
+  propertyMaintenance: {
+    src: "/images/services/service-propertyMaintenance.webp",
+    srcSmall: "/images/services/service-propertyMaintenance-800.webp",
+    alt: "Covered walkway along a freshly painted yellow building with green doors",
+  },
+  concreteMasonry: {
+    src: "/images/services/service-concreteMasonry.webp",
+    srcSmall: "/images/services/service-concreteMasonry-800.webp",
+    alt: "Curved stone seating wall edging a patio of large gray paver stones",
+  },
+};
 
 const FRAMING_ALT =
   "Exposed roof rafters and new wall framing during an interior renovation in progress";
@@ -126,7 +195,7 @@ const BASE: Record<ServiceKey, Base> = {
   kitchen: {
     slug: "kitchen-remodeling",
     title: "Kitchen Remodeling",
-    eyebrow: "Serving Port Huron & St. Clair County",
+    eyebrow: "Serving Port Huron, St. Clair & Macomb Counties",
     shortDescription:
       "Kitchen renovations, layout improvements, flooring, finish carpentry, and general kitchen updates from an experienced local contractor.",
     icon: CookingPot,
@@ -167,22 +236,13 @@ const BASE: Record<ServiceKey, Base> = {
         a: "Yes. Flooring and finish carpentry can be part of the same kitchen project.",
       },
     ],
-    // Client-supplied image; origin as a completed project is unconfirmed, so it stays labelled
-    // "Illustrative image" and out of the Our Work gallery.
-    photo: {
-      src: "/images/kitchen-remodeling-client-illustrative.webp",
-      srcSmall: "/images/kitchen-remodeling-client-illustrative-800.webp",
-      alt: "Illustrative image of a kitchen with gray cabinets, a mosaic tile backsplash, and wood-look flooring",
-      illustrative: true,
-      caption:
-        "Illustrative image of a kitchen. It is not confirmed as a Blue Water Handyman LLC project. Actual project photos are featured in our work gallery.",
-    },
+    photo: AUTHENTIC.kitchen,
     heroAlt: "",
   },
   bathroom: {
     slug: "bathroom-remodeling",
     title: "Bathroom Remodeling",
-    eyebrow: "Serving Port Huron & St. Clair County",
+    eyebrow: "Serving Port Huron, St. Clair & Macomb Counties",
     shortDescription:
       "Bathroom renovations, tile installation, fixture updates, and functional bathroom improvements for homes and rental properties.",
     icon: Bath,
@@ -222,17 +282,13 @@ const BASE: Record<ServiceKey, Base> = {
         a: "Yes. Residential and commercial properties are both part of the work.",
       },
     ],
-    photo: illustration(
-      "bathroom-remodeling",
-      "a bathroom with a gray tiled walk-in shower, vanity, and window",
-      "center 45%",
-    ),
+    photo: AUTHENTIC.bathroom,
     heroAlt: "",
   },
   windows: {
     slug: "window-replacement",
     title: "Window Replacement",
-    eyebrow: "Serving Port Huron & St. Clair County",
+    eyebrow: "Serving Port Huron, St. Clair & Macomb Counties",
     shortDescription:
       "Window replacement and related home improvement work, including the trim and finish carpentry around the new windows.",
     icon: AppWindow,
@@ -271,17 +327,13 @@ const BASE: Record<ServiceKey, Base> = {
         a: "Yes, residential and commercial properties are both welcome.",
       },
     ],
-    photo: illustration(
-      "window-replacement",
-      "a white double-hung window with trim overlooking a green yard",
-      "center 40%",
-    ),
+    photo: AUTHENTIC.windows,
     heroAlt: "",
   },
   siding: {
     slug: "siding",
     title: "Siding",
-    eyebrow: "Serving Port Huron & St. Clair County",
+    eyebrow: "Serving Port Huron, St. Clair & Macomb Counties",
     shortDescription:
       "Siding installation, replacement, and repairs to protect your property and refresh how it looks from the street.",
     icon: House,
@@ -321,17 +373,13 @@ const BASE: Record<ServiceKey, Base> = {
         a: "Yes. Residential and commercial properties are both welcome.",
       },
     ],
-    photo: illustration(
-      "siding",
-      "a home with blue-gray vinyl siding, white trim, and a stone foundation",
-      "center 40%",
-    ),
+    photo: AUTHENTIC.siding,
     heroAlt: "",
   },
   drywallTrim: {
     slug: "drywall-trim",
     title: "Drywall & Trim",
-    eyebrow: "Serving Port Huron & St. Clair County",
+    eyebrow: "Serving Port Huron, St. Clair & Macomb Counties",
     shortDescription:
       "Drywall installation and repairs, interior trim, molding, and finish carpentry for a clean, finished look inside.",
     icon: Ruler,
@@ -380,7 +428,7 @@ const BASE: Record<ServiceKey, Base> = {
   decksFences: {
     slug: "decks-fences",
     title: "Decks & Fences",
-    eyebrow: "Serving Port Huron & St. Clair County",
+    eyebrow: "Serving Port Huron, St. Clair & Macomb Counties",
     shortDescription:
       "Deck and fence construction, repairs, and improvements to make better use of your outdoor space.",
     icon: Fence,
@@ -428,7 +476,7 @@ const BASE: Record<ServiceKey, Base> = {
   roofing: {
     slug: "roofing",
     title: "Roofing",
-    eyebrow: "Serving Port Huron & St. Clair County",
+    eyebrow: "Serving Port Huron, St. Clair & Macomb Counties",
     shortDescription:
       "Roof replacement, roof repairs, and roof leak repairs for homes and commercial buildings.",
     icon: Warehouse,
@@ -461,32 +509,42 @@ const BASE: Record<ServiceKey, Base> = {
         a: "Residential and commercial properties are both part of the work. Call to describe the building and the job.",
       },
     ],
+    photo: AUTHENTIC.roofing,
     heroAlt: "",
   },
   flooring: {
     slug: "flooring",
     title: "Flooring",
-    eyebrow: "Serving Port Huron & St. Clair County",
+    cardTitle: "Hardwood & Laminate Flooring",
+    eyebrow: "Serving Port Huron, St. Clair & Macomb Counties",
     shortDescription:
-      "Hardwood flooring, laminate flooring, and ceramic tile installation for rooms throughout your home or business.",
+      "Hardwood and laminate flooring installation, ceramic tile, and flooring replacement for rooms throughout your home or business.",
     icon: Layers,
     explanation: {
       title: "Floors Installed With Care",
-      body: "New flooring changes how a room looks and feels, and the quality of the installation shows for years. Blue Water Handyman LLC installs hardwood, laminate, and ceramic tile flooring, handling the details around doorways, walls, and trim so the finished floor looks right.",
+      body: "New flooring changes how a room looks and feels, and the quality of the installation shows for years. Blue Water Handyman LLC installs hardwood, laminate, and ceramic tile flooring, replaces worn flooring, and handles flooring as part of larger remodeling projects, with careful attention to doorways, walls, and trim so the finished floor looks right.",
     },
-    includes: ["Hardwood flooring", "Laminate flooring", "Ceramic tile installation"],
+    includes: [
+      "Hardwood flooring installation",
+      "Laminate flooring installation",
+      "Ceramic tile flooring",
+      "Flooring replacement",
+      "Flooring improvements during remodeling projects",
+    ],
     benefits: [
       {
-        title: "Several Materials",
-        description: "Hardwood, laminate, and ceramic tile installation.",
+        title: "Hardwood, Laminate & Tile",
+        description:
+          "Hardwood and laminate flooring installation, plus ceramic tile, for the room you have in mind.",
       },
       {
         title: "Attention to Edges",
         description: "Careful fitting around walls, doorways, and trim.",
       },
       {
-        title: "Rooms or Whole Buildings",
-        description: "A single room or multiple rooms in a home or business.",
+        title: "Part of the Remodel",
+        description:
+          "Flooring can be handled together with kitchen, bathroom, and other remodeling work.",
       },
     ],
     gallery: [
@@ -504,31 +562,40 @@ const BASE: Record<ServiceKey, Base> = {
     faqs: [
       {
         q: "What types of flooring do you install?",
-        a: "Hardwood flooring, laminate flooring, and ceramic tile installation.",
+        a: "Hardwood flooring, laminate flooring, and ceramic tile flooring, including replacing existing flooring.",
+      },
+      {
+        q: "Can flooring be part of a kitchen or bathroom remodel?",
+        a: "Yes. Flooring improvements are a common part of remodeling projects, and handling them together means one contractor for the whole job.",
       },
       {
         q: "Can you install flooring in a commercial space?",
         a: "Yes. Residential and commercial properties are both part of the work.",
       },
     ],
-    photo: {
-      src: "/images/flooring-project.webp",
-      alt: "Plank flooring being installed in a bedroom, with a circular saw and flooring boxes on the floor — work in progress",
-    },
+    photo: AUTHENTIC.flooring,
     heroAlt: "",
   },
   additions: {
     slug: "additions-construction",
     title: "Additions & Construction",
-    eyebrow: "Serving Port Huron & St. Clair County",
+    cardTitle: "Framing & Construction",
+    eyebrow: "Serving Port Huron, St. Clair & Macomb Counties",
     shortDescription:
-      "Home additions, garages, pole barns, and general construction projects built by someone with decades of building experience.",
+      "Framing, home additions, garages, pole barns, and remodeling-related construction from a contractor with decades of building experience.",
     icon: HousePlus,
     explanation: {
       title: "Building Experience From the Ground Up",
-      body: "Leonard has built houses, stores, and schools over a 35-year career, and that experience carries over to additions, garages, pole barns, and other construction projects. Whether you need more living space or a new building on your property, you can work with one experienced contractor from framing through finish.",
+      body: "Framing is the foundation of most construction work, and Leonard has built houses, stores, and schools over a 35-year career. That experience carries over to framing for remodeling projects, additions, garages, pole barns, and other construction. Whether you need more living space or a new building on your property, you can work with one experienced contractor from framing through finish.",
     },
-    includes: ["Home additions", "Garages", "Pole barns", "General construction projects"],
+    includes: [
+      "Framing",
+      "Structural framing for additions and new buildings",
+      "Remodeling-related construction",
+      "Home additions",
+      "Garages",
+      "Pole barns",
+    ],
     benefits: [
       {
         title: "Built Houses, Stores, and Schools",
@@ -536,7 +603,8 @@ const BASE: Record<ServiceKey, Base> = {
       },
       {
         title: "Framing to Finish",
-        description: "Framing, carpentry, and finish work handled by one experienced contractor.",
+        description:
+          "Framing, carpentry, and finish work handled by one experienced, family-owned contractor.",
       },
       {
         title: "Room to Grow",
@@ -554,33 +622,39 @@ const BASE: Record<ServiceKey, Base> = {
     faqs: [
       {
         q: "What kinds of construction projects do you take on?",
-        a: "Home additions, garages, pole barns, and general construction. Call to describe your project.",
+        a: "Framing, home additions, garages, pole barns, and remodeling-related construction. Call to describe your project.",
+      },
+      {
+        q: "Do you do framing for remodeling projects?",
+        a: "Yes. Framing is one of our priority services, whether it's part of a remodel, an addition, or a new building.",
       },
       {
         q: "Is the project in the photos finished?",
         a: "No. The photos on this site show work in progress, such as framing during a renovation.",
       },
     ],
-    photo: {
-      src: "/images/construction-framing-project.webp",
-      srcSmall: "/images/construction-framing-project-800.webp",
-      alt: FRAMING_ALT,
-    },
+    photo: AUTHENTIC.additions,
     heroImage: IMAGES.hero,
     heroAlt: FRAMING_ALT,
   },
   handyman: {
     slug: "general-handyman-services",
     title: "General Handyman Services",
-    eyebrow: "Serving Port Huron & St. Clair County",
+    eyebrow: "Serving Port Huron, St. Clair & Macomb Counties",
     shortDescription:
-      "Everyday household repairs, carpentry, maintenance, and honey-do lists handled by one experienced, friendly contractor.",
+      "Household repairs, honey-do lists, and general property improvements, from small fixes to larger projects, for homes and businesses.",
     icon: Wrench,
     explanation: {
       title: "Small Jobs, Done Right",
-      body: "Every property has a list of things that need fixing. Blue Water Handyman LLC takes on everyday household repairs, carpentry, and maintenance tasks, and is happy to work through an entire honey-do list in one visit. Small jobs get the same prompt, friendly service as larger projects.",
+      body: "Every property has a list of things that need fixing. Blue Water Handyman LLC takes on household repairs, general property improvements, and maintenance tasks for homes and businesses, and is happy to work through an entire honey-do list in one visit. No job is too big or too small, and small jobs get the same prompt, friendly service as larger projects.",
     },
-    includes: ["Everyday household repairs", "Carpentry", "Maintenance tasks", "Honey-do lists"],
+    includes: [
+      "Household repairs",
+      "Honey-do lists",
+      "General property improvements",
+      "Small repairs and larger projects",
+      "Residential and commercial handyman work",
+    ],
     benefits: [
       {
         title: "One Call for the List",
@@ -604,13 +678,19 @@ const BASE: Record<ServiceKey, Base> = {
         q: "Can I combine several tasks into one visit?",
         a: "Yes. Tell us everything on your list when you call or submit the form.",
       },
+      {
+        q: "Do you work on commercial properties?",
+        a: "Yes. Residential and commercial handyman work are both part of the business, including ongoing maintenance for property owners.",
+      },
     ],
+
+    photo: AUTHENTIC.handyman,
     heroAlt: "",
   },
   propertyMaintenance: {
     slug: "property-maintenance",
     title: "Property Maintenance",
-    eyebrow: "Serving Port Huron & St. Clair County",
+    eyebrow: "Serving Port Huron, St. Clair & Macomb Counties",
     shortDescription:
       "Residential and commercial property maintenance, maintenance inspections, winterization, and ongoing building upkeep.",
     icon: Hammer,
@@ -648,12 +728,13 @@ const BASE: Record<ServiceKey, Base> = {
         a: "Yes. Winterization is part of the property maintenance work.",
       },
     ],
+    photo: AUTHENTIC.propertyMaintenance,
     heroAlt: "",
   },
   concreteMasonry: {
     slug: "concrete-masonry",
     title: "Concrete & Masonry",
-    eyebrow: "Serving Port Huron & St. Clair County",
+    eyebrow: "Serving Port Huron, St. Clair & Macomb Counties",
     shortDescription:
       "Concrete flatwork, brickwork, and block work for walkways, patios, foundations, and repairs.",
     icon: BrickWall,
@@ -686,6 +767,7 @@ const BASE: Record<ServiceKey, Base> = {
         a: "Yes. It often goes hand in hand with additions, garages, and other construction.",
       },
     ],
+    photo: AUTHENTIC.concreteMasonry,
     heroAlt: "",
   },
 };

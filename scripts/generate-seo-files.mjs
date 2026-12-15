@@ -43,7 +43,11 @@ const SERVICE_PATHS = {
   propertyMaintenance: "property-maintenance",
   concreteMasonry: "concrete-masonry",
 };
-const paths = ["/", ...config.services.enabled.map((k) => `/services/${SERVICE_PATHS[k]}`)];
+const paths = [
+  "/",
+  "/our-work",
+  ...config.services.enabled.map((k) => `/services/${SERVICE_PATHS[k]}`),
+];
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${paths.map((p) => `  <url><loc>${siteUrl}${p === "/" ? "" : p}</loc></url>`).join("\n")}

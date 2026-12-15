@@ -22,11 +22,11 @@ export const SERVICE_SEO: Record<ServiceKey, ServiceSeo> = {
     h1: "Kitchen Remodeling in Port Huron, MI",
     seoTitle: "Kitchen Remodeling in Port Huron, MI | Blue Water",
     metaDescription:
-      "Kitchen remodeling in Port Huron and St. Clair County, MI: layout improvements, flooring, and finish carpentry. 35 years of hands-on experience.",
+      "Kitchen remodeling in Port Huron, St. Clair and Macomb counties, MI: layout improvements, flooring, and finish carpentry. 35 years of experience.",
     shortDescription:
       "Improve the functionality and appearance of your kitchen with layout improvements, flooring, finish carpentry, and kitchen renovation services tailored to your property.",
     introBody:
-      "A kitchen remodel usually starts with a practical question: what isn't working? It might be a cramped layout, worn flooring, or cabinets and trim that no longer hold up. Leonard Davis has spent 35 years in construction and remodeling, so he can talk through what's realistic for your space and handle the carpentry, flooring, and finish work. Projects range from targeted updates to larger renovations for homeowners and rental property owners in Port Huron and across St. Clair County.",
+      "A kitchen remodel usually starts with a practical question: what isn't working? It might be a cramped layout, worn flooring, or cabinets and trim that no longer hold up. Leonard Davis has spent 35 years in construction and remodeling, so he can talk through what's realistic for your space and handle the carpentry, flooring, and finish work. Projects range from targeted updates to larger renovations for homeowners and rental property owners in Port Huron and across St. Clair and Macomb counties.",
     extraFaqs: [
       {
         q: "Do you handle plumbing and electrical in a kitchen remodel?",
@@ -47,7 +47,7 @@ export const SERVICE_SEO: Record<ServiceKey, ServiceSeo> = {
     shortDescription:
       "Update your bathroom with tile installation, flooring, finish carpentry, and practical renovation improvements that make better use of your space.",
     introBody:
-      "Bathrooms are small rooms with demanding jobs: moisture, daily use, and very little space for mistakes. Blue Water Handyman LLC handles bathroom renovations in Port Huron and across St. Clair County, including tile installation, flooring, fixture updates, and the carpentry and trim that finish the room. Whether you're refreshing a worn bathroom in your own home or updating one in a rental, the aim is a room that works better and holds up. If your plan involves plumbing or electrical changes beyond fixture updates, mention it when you call so expectations are clear from the start.",
+      "Bathrooms are small rooms with demanding jobs: moisture, daily use, and very little space for mistakes. Blue Water Handyman LLC handles bathroom renovations in Port Huron and across St. Clair and Macomb counties, including tile installation, flooring, fixture updates, and the carpentry and trim that finish the room. Whether you're refreshing a worn bathroom in your own home or updating one in a rental, the aim is a room that works better and holds up. If your plan involves plumbing or electrical changes beyond fixture updates, mention it when you call so expectations are clear from the start.",
     extraFaqs: [
       {
         q: "How do I get an estimate for a bathroom remodel?",
@@ -164,12 +164,12 @@ export const SERVICE_SEO: Record<ServiceKey, ServiceSeo> = {
     related: ["siding", "windows", "propertyMaintenance"],
   },
   flooring: {
-    h1: "Flooring Installation in Port Huron, MI",
-    seoTitle: "Flooring Installation in Port Huron, MI | Blue Water",
+    h1: "Hardwood & Laminate Flooring in Port Huron, MI",
+    seoTitle: "Hardwood & Laminate Flooring in Port Huron, MI | Blue Water",
     metaDescription:
-      "Hardwood, laminate, and ceramic tile flooring installation for homes and businesses in Port Huron and St. Clair County, MI.",
+      "Hardwood, laminate, and ceramic tile flooring installation and replacement for homes and businesses in Port Huron, St. Clair and Macomb counties, MI.",
     introBody:
-      "New flooring is one of the most visible upgrades you can make, and the installation matters as much as the material. Blue Water Handyman LLC installs hardwood, laminate, and ceramic tile flooring for homes and businesses in Port Huron and across St. Clair County. The photos on this page show plank flooring installation in progress, including fitting around walls, doorways, and trim.",
+      "New flooring is one of the most visible upgrades you can make, and the installation matters as much as the material. Blue Water Handyman LLC installs hardwood and laminate flooring and ceramic tile, replaces worn flooring, and handles flooring as part of kitchen, bathroom, and other remodeling projects for homes and businesses in Port Huron and across St. Clair and Macomb counties. The photos on this page show plank flooring installation in progress, including fitting around walls, doorways, and trim.",
     extraFaqs: [
       {
         q: "How do I choose between hardwood, laminate, and tile?",
@@ -183,12 +183,12 @@ export const SERVICE_SEO: Record<ServiceKey, ServiceSeo> = {
     related: ["kitchen", "bathroom", "drywallTrim"],
   },
   additions: {
-    h1: "Home Additions & Construction in Port Huron, MI",
-    seoTitle: "Home Additions & Construction in Port Huron, MI | Blue Water",
+    h1: "Framing, Additions & Construction in Port Huron, MI",
+    seoTitle: "Framing & Construction in Port Huron, MI | Blue Water",
     metaDescription:
-      "Home additions, garages, pole barns, and general construction in Port Huron and St. Clair County, MI, from a contractor with 35 years of experience.",
+      "Framing, home additions, garages, pole barns, and remodeling-related construction in Port Huron, St. Clair and Macomb counties, MI. 35 years of experience.",
     introBody:
-      "Adding on is a different kind of project than a repair: it involves framing, structure, and decisions that affect the whole property. Leonard Davis has built houses, stores, and schools over 35 years, and Blue Water Handyman LLC applies that experience to home additions, garages, pole barns, and general construction projects in Port Huron and across St. Clair County. The framing photos on this page show work in progress.",
+      "Framing and additions are different from a repair: they involve structure and decisions that affect the whole property. Leonard Davis has built houses, stores, and schools over 35 years, and Blue Water Handyman LLC applies that experience to framing, home additions, garages, pole barns, and remodeling-related construction in Port Huron and across St. Clair and Macomb counties. The framing photos on this page show work in progress.",
     extraFaqs: [
       {
         q: "Do you build garages and pole barns?",
@@ -205,13 +205,17 @@ export const SERVICE_SEO: Record<ServiceKey, ServiceSeo> = {
     h1: "Handyman Services in Port Huron, MI",
     seoTitle: "Handyman Services in Port Huron, MI | Blue Water",
     metaDescription:
-      "Handyman services in Port Huron and St. Clair County, MI: home repairs, carpentry, maintenance, and honey-do lists for homes and businesses.",
+      "Handyman services in Port Huron, St. Clair and Macomb counties, MI: household repairs, honey-do lists, and property improvements for homes and businesses.",
     introBody:
-      "Most properties have a running list of small jobs: a door that sticks, trim that's come loose, a section of drywall to patch, a shelf to hang. Blue Water Handyman LLC takes on everyday repairs and carpentry for homeowners and businesses in Port Huron and across St. Clair County, and is glad to work through an entire honey-do list in a single visit. Small jobs don't have to wait for a big project to justify a call.",
+      "Most properties have a running list of small jobs: a door that sticks, trim that's come loose, a section of drywall to patch, a shelf to hang. Blue Water Handyman LLC takes on household repairs and general property improvements for homeowners and businesses in Port Huron and across St. Clair and Macomb counties, and is glad to work through an entire honey-do list in a single visit. No job is too big or too small, and small jobs don't have to wait for a big project to justify a call.",
     extraFaqs: [
       {
         q: "What kinds of small jobs can you do?",
         a: "Everyday household repairs, carpentry, and general maintenance, such as trim, doors, drywall patches, and similar fixes. We don't advertise electrical wiring or regulated plumbing, so mention anything like that when you call.",
+      },
+      {
+        q: "Do you do wallpaper work?",
+        a: "Wallpaper can be part of interior projects. Describe the job when you call, including the room and the condition of the walls, and we'll confirm what we can take on.",
       },
       {
         q: "Do you take on very small jobs?",

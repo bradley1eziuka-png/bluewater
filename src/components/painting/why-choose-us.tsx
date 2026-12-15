@@ -1,4 +1,4 @@
-import { Building2, BadgeCheck, Hammer, ShieldCheck } from "lucide-react";
+import { Award, BadgeCheck, Hammer, Users } from "lucide-react";
 
 import { SectionHeading } from "./section-heading";
 
@@ -7,25 +7,25 @@ const REASONS = [
     icon: BadgeCheck,
     title: "35 Years of Hands-On Experience",
     description:
-      "Decades of construction, carpentry, remodeling, and property maintenance work across houses, stores, and schools.",
+      "Decades of practical experience in construction, remodeling, carpentry, flooring, and property maintenance, including homes, stores, and schools.",
   },
   {
-    icon: ShieldCheck,
-    title: "Owner-Operated, Licensed & Insured",
+    icon: Users,
+    title: "Family-Owned & Operated",
     description:
-      "You deal directly with Leonard Davis from the first call, with a straightforward, friendly approach to every job.",
+      "A local, family-owned business that takes pride in its work and values dependable, friendly customer service. Licensed and insured.",
+  },
+  {
+    icon: Award,
+    title: "Workmanship Guaranteed",
+    description:
+      "We stand behind our work and are committed to customer satisfaction on every job.",
   },
   {
     icon: Hammer,
-    title: "Small Repairs to Larger Renovations",
+    title: "No Job Too Big or Too Small",
     description:
-      "One contractor for the honey-do list, the kitchen or bathroom remodel, and the exterior or construction project that follows.",
-  },
-  {
-    icon: Building2,
-    title: "Residential & Commercial",
-    description:
-      "Homes, businesses, and property managers. Leonard currently maintains five motels alongside his residential work.",
+      "From everyday household repairs and honey-do lists to larger remodeling and construction projects, residential and commercial, including five motels Lenny currently maintains.",
   },
 ];
 
