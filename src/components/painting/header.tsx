@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useRouterState } from "@tanstack/react-router";
 import { ChevronDown, Menu, Phone, X } from "lucide-react";
 
 import { cn } from "@/lib/utils";
@@ -11,7 +12,7 @@ import { Logo } from "./logo";
 // route, including the service pages).
 const NAV_LINKS = [
   { label: "Home", href: "/#top" },
-  { label: "Our Work", href: "/our-work" },
+  { label: "Gallery", href: "/our-work" },
   { label: "Why Choose Us", href: "/#why-choose-us" },
   { label: "Contact", href: "/#contact" },
 ];
@@ -20,6 +21,7 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -104,18 +106,23 @@ export function Header() {
             </div>
           </div>
 
-          {NAV_LINKS.slice(1).map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className={cn(
-                "text-sm font-medium transition-colors",
-                solid ? "text-foreground/80 hover:text-link" : "text-white/90 hover:text-accent",
-              )}
-            >
-              {link.label}
-            </a>
-          ))}
+          {NAV_LINKS.slice(1).map((link) => {
+            const active = link.href === pathname;
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "text-sm font-medium transition-colors",
+                  solid ? "text-foreground/80 hover:text-link" : "text-white/90 hover:text-accent",
+                  active && (solid ? "text-link" : "text-accent"),
+                )}
+              >
+                {link.label}
+              </a>
+            );
+          })}
         </nav>
 
         <div className="hidden items-center gap-5 lg:flex">
@@ -213,16 +220,23 @@ export function Header() {
                 )}
               </div>
 
-              {NAV_LINKS.slice(1).map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setOpen(false)}
-                  className="rounded-lg px-4 py-3.5 text-base font-medium text-foreground/80 transition-colors hover:bg-secondary hover:text-primary"
-                >
-                  {link.label}
-                </a>
-              ))}
+              {NAV_LINKS.slice(1).map((link) => {
+                const active = link.href === pathname;
+                return (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    aria-current={active ? "page" : undefined}
+                    onClick={() => setOpen(false)}
+                    className={cn(
+                      "rounded-lg px-4 py-3.5 text-base font-medium text-foreground/80 transition-colors hover:bg-secondary hover:text-primary",
+                      active && "bg-secondary text-primary",
+                    )}
+                  >
+                    {link.label}
+                  </a>
+                );
+              })}
             </nav>
 
             <div className="mt-auto border-t border-border p-6">

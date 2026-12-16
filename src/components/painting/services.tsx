@@ -82,9 +82,9 @@ export function Services() {
 
         {FEATURED.some((service) => service.photo?.illustrative) && (
           <p className="mx-auto mt-8 max-w-2xl text-center text-sm leading-relaxed text-muted-foreground">
-            Images labelled “Illustrative image” are AI-generated and represent the types of
-            services we offer. They are not photos of Blue Water Handyman LLC projects. Real project
-            photos appear in the service cards above and on our work page.
+            Images labelled “Illustrative image” represent the types of services we offer and are
+            not confirmed photos of Blue Water Handyman LLC projects. Real project photos appear in
+            the service cards above and on our work page.
           </p>
         )}
 

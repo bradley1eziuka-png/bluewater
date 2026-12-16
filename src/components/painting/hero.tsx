@@ -1,7 +1,6 @@
 import { ArrowRight, Award, BadgeCheck, Phone, ShieldCheck, Users } from "lucide-react";
 
 import { BUSINESS_PHONE, BUSINESS_PHONE_TEL, COPY } from "@/lib/site-config";
-import { IMAGES } from "@/lib/site-images";
 import { ctaButton } from "./buttons";
 import { EstimateFormCard } from "./estimate-form";
 
@@ -12,24 +11,40 @@ const TRUST_POINTS = [
   { icon: Award, label: "Workmanship Guaranteed" },
 ];
 
+// Homepage hero photo: AI-generated illustrative kitchen (labelled "Illustrative image" in the hero).
+// Desktop uses a 16:9 crop; below lg a portrait crop is used so the kitchen stays recognizable.
+const HERO_IMAGE = "/images/illustrative/hero-kitchen-illustrative.webp";
+const HERO_IMAGE_MOBILE = "/images/illustrative/hero-kitchen-illustrative-mobile.webp";
+
 // Two-column hero: business name + tagline + description + CTAs on the left,
 // premium estimate form card on the right. Stacks vertically on mobile in
 // the order: headline/description → CTAs → form.
 export function Hero() {
   return (
     <section id="top" className="relative isolate flex min-h-[92vh] items-center overflow-hidden">
-      <div className="absolute inset-0 -z-10">
-        <img
-          src={IMAGES.hero}
-          alt="Exposed roof rafters and new wall framing during an interior renovation in progress"
-          className="h-full w-full object-cover object-center"
-          width={2000}
-          height={1125}
-          loading="eager"
-          fetchPriority="high"
-        />
-        <div className="absolute inset-0 bg-linear-to-b from-primary/82 via-primary/68 to-primary/52" />
-        <div className="absolute inset-0 bg-linear-to-r from-primary/82 via-primary/48 to-primary/22" />
+      <div className="absolute inset-0 -z-10 bg-primary">
+        {/* Below lg the photo fills the first screen only; the rest of the stacked hero is solid navy. */}
+        <div className="absolute inset-x-0 top-0 h-[min(100%,52rem)] lg:h-full">
+          <picture>
+            <source media="(max-width: 1023px)" srcSet={HERO_IMAGE_MOBILE} />
+            <img
+              src={HERO_IMAGE}
+              alt="Illustrative image of a bright kitchen with white cabinets, a blue-gray island, and a stainless range hood"
+              className="h-full w-full object-cover object-[50%_40%] lg:object-center"
+              width={1448}
+              height={814}
+              loading="eager"
+              fetchPriority="high"
+            />
+          </picture>
+          <div className="absolute inset-0 bg-linear-to-b from-primary/55 via-primary/25 to-primary/40" />
+          <div className="absolute inset-0 bg-linear-to-r from-primary/85 via-primary/55 to-primary/5" />
+          <div className="absolute inset-0 bg-primary/20 lg:hidden" />
+          <div className="absolute inset-x-0 bottom-0 h-40 bg-linear-to-b from-transparent to-primary lg:hidden" />
+        </div>
+        <span className="absolute bottom-3 right-4 rounded-full bg-primary/85 px-2.5 py-1 text-[0.7rem] font-semibold tracking-wide text-white/90 backdrop-blur-sm">
+          Illustrative image
+        </span>
       </div>
 
       <div className="mx-auto w-full max-w-7xl px-6 py-28 sm:py-32 lg:py-36">

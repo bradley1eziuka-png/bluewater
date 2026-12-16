@@ -236,7 +236,16 @@ const BASE: Record<ServiceKey, Base> = {
         a: "Yes. Flooring and finish carpentry can be part of the same kitchen project.",
       },
     ],
-    photo: AUTHENTIC.kitchen,
+    // Client-supplied image (Images/…_1996.jpg). The owner states it is real, but its provenance is not
+    // conclusively resolved, so it keeps the "Illustrative image" label and stays out of the Our Work gallery.
+    photo: {
+      src: "/images/illustrative/kitchen-remodeling-client-illustrative.webp",
+      srcSmall: "/images/illustrative/kitchen-remodeling-client-illustrative-800.webp",
+      alt: "Illustrative image of a kitchen with gray cabinets, a mosaic tile backsplash, and wood-look flooring",
+      illustrative: true,
+      caption:
+        "Illustrative image representing this type of service. Actual project photos are featured in our work gallery.",
+    },
     heroAlt: "",
   },
   bathroom: {
