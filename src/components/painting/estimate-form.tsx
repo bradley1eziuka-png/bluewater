@@ -56,6 +56,7 @@ export function EstimateFormCard({ id, className }: { id?: string; className?: s
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
+    if (status === "submitting") return; // block duplicate submissions
     if (!validate()) return;
     setStatus("submitting");
     const result = await submitEstimate(values, honeypot);
@@ -151,11 +152,13 @@ export function EstimateFormCard({ id, className }: { id?: string; className?: s
             <CheckCircle2 className="size-8" />
           </span>
           <h3 className="mt-5 font-display text-2xl font-semibold tracking-tight text-primary">
-            Thank You — We'll Be in Touch
+            Thank You!
           </h3>
-          <p className="mt-3 max-w-sm text-[0.95rem] leading-relaxed text-muted-foreground">
-            Your estimate request has been received. We'll reach out shortly to learn more about
-            your project.
+          <p
+            role="status"
+            className="mt-3 max-w-sm text-[0.95rem] leading-relaxed text-muted-foreground"
+          >
+            Thank you for your inquiry! We'll be in touch as soon as possible.
           </p>
           <p className="mt-6 text-sm text-muted-foreground">
             Need to reach us sooner?{" "}
@@ -332,7 +335,7 @@ export function EstimateFormCard({ id, className }: { id?: string; className?: s
           </button>
 
           {status === "error" && (
-            <p className="text-center text-sm font-medium text-destructive">
+            <p role="alert" className="text-center text-sm font-medium text-destructive">
               We couldn't send your request. Please try again or call us at{" "}
               <a href={BUSINESS_PHONE_TEL} className="underline">
                 {BUSINESS_PHONE}

@@ -17,6 +17,6 @@ Service copy: `src/lib/services-data.ts`. Images: `public/images`.
 
 - Set `seo.siteUrl` to the confirmed production domain → canonical URLs, sitemap, and indexing turn on
   (until then `robots.txt` blocks crawlers and pages carry `noindex`).
-- Set `form.provider` + `formspreeId` (or `webhookUrl`) → the estimate form stays "not connected"
-  and never reports success until then.
+- The estimate form posts to Formspree (`form.provider` + `form.formspreeId` in `site.config.json`).
+  It only reports success after Formspree confirms receipt.
 - Confirm items listed in the hand-off report (email, address, Sunday hours, "laport", free estimates, reviews).

@@ -184,8 +184,8 @@
     "locale": "en_US"
   },
   "form": {
-    "provider": "demo",
-    "formspreeId": "",
+    "provider": "formspree",
+    "formspreeId": "xbgyazey",
     "webhookUrl": "",
     "showDemoNotice": false
   }
