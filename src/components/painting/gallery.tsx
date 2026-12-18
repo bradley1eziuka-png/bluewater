@@ -13,7 +13,7 @@ export function Gallery() {
         <SectionHeading
           eyebrow="Our Work"
           title="Quality Craftsmanship Across St. Clair County"
-          description="Explore real remodeling, repair, and construction projects from Blue Water Handyman LLC. From everyday home improvements to larger renovations, our work reflects 35 years of hands-on industry experience. Many photos show work in progress."
+          description="Real remodeling, repair and construction projects from Blue Water Handyman LLC, from everyday home improvements to larger renovations. Many photos show work in progress."
         />
 
         <ul className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">

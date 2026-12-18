@@ -17,6 +17,10 @@ import { RelatedProjects } from "./related-projects";
 import { SectionHeading } from "./section-heading";
 import { ctaButton } from "./buttons";
 
+// Service-aware estimate link: opens the homepage form with this service preselected
+// (the form reads the "#estimate:<slug>" hash; plain "#estimate" still works).
+const estimateHref = (slug: string) => `/#estimate:${slug}`;
+
 // Generates a complete service page from a single ServiceConfig so all
 // service pages share one cohesive layout, voice, and visual system.
 export function ServicePage({ service }: { service: ServiceConfig }) {
@@ -57,8 +61,11 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
             {service.shortDescription}
           </p>
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <a href="/#estimate" className={ctaButton({ variant: "gold", size: "lg" })}>
-              Request an Estimate
+            <a
+              href={estimateHref(service.slug)}
+              className={ctaButton({ variant: "gold", size: "lg" })}
+            >
+              {service.ctaLabel}
               <ArrowRight className="size-4" />
             </a>
             <a
@@ -102,8 +109,11 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
               {service.explanation.body}
             </p>
             <div className="mt-8">
-              <a href="/#estimate" className={ctaButton({ variant: "solid", size: "md" })}>
-                Request an Estimate
+              <a
+                href={estimateHref(service.slug)}
+                className={ctaButton({ variant: "solid", size: "md" })}
+              >
+                {service.ctaLabel}
                 <ArrowRight className="size-4" />
               </a>
             </div>
@@ -147,6 +157,56 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
                   </li>
                 ))}
               </ul>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* ── Planning: why people call, work provided, what shapes the estimate ─── */}
+      <section className="section-pad bg-secondary/40">
+        <div className="mx-auto max-w-6xl px-6">
+          <SectionHeading
+            eyebrow="Planning Your Project"
+            title={`What to Know Before You Call About ${service.title}`}
+            description="The most common reasons people reach out, the work we provide, and what shapes the scope and estimate."
+          />
+          <div className="mt-14 grid gap-6 lg:grid-cols-3 lg:gap-8">
+            {[
+              { title: "Common Reasons to Call", items: service.problems },
+              { title: "Work We Provide", items: service.includes },
+              { title: "What Shapes the Estimate", items: service.factors },
+            ].map((col) => (
+              <div
+                key={col.title}
+                className="rounded-2xl border border-border bg-card p-7 shadow-[0_2px_20px_-14px_rgba(0,0,0,0.14)]"
+              >
+                <h3 className="font-display text-lg font-semibold tracking-tight text-primary">
+                  {col.title}
+                </h3>
+                <ul className="mt-5 space-y-3">
+                  {col.items.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-3 text-[0.92rem] leading-relaxed text-muted-foreground"
+                    >
+                      <Check className="mt-1 size-4 shrink-0 text-link" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          {service.guide && (
+            <div className="mx-auto mt-14 max-w-3xl">
+              <h3 className="font-display text-2xl font-semibold tracking-tight text-primary">
+                {service.guide.title}
+              </h3>
+              {service.guide.paragraphs.map((para) => (
+                <p key={para} className="mt-4 text-base leading-relaxed text-muted-foreground">
+                  {para}
+                </p>
+              ))}
             </div>
           )}
         </div>
@@ -300,22 +360,30 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
       {/* ── Related services ─────────────────────────────────────────── */}
       {service.related.length > 0 && (
         <section className="bg-secondary/40 pb-16 pt-4">
-          <div className="mx-auto max-w-3xl px-6 text-center">
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+          <div className="mx-auto max-w-4xl px-6">
+            <p className="text-center text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
               Related Services
             </p>
-            <ul className="mt-5 flex flex-wrap justify-center gap-3">
+            <ul className="mt-6 grid gap-4 sm:grid-cols-2">
               {service.related.map((key) => {
                 const rel = SERVICES[key];
                 return (
-                  <li key={key}>
+                  <li
+                    key={key}
+                    className="rounded-xl border border-border bg-card p-5 shadow-[0_2px_16px_-12px_rgba(0,0,0,0.14)]"
+                  >
                     <a
                       href={rel.path}
-                      className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-2.5 text-sm font-semibold text-primary transition-colors hover:border-accent hover:text-link"
+                      className="inline-flex items-center gap-2 font-display text-base font-semibold tracking-tight text-primary hover:text-link"
                     >
                       <rel.icon className="size-4 text-link" />
-                      {rel.title}
+                      {rel.title} in Port Huron
                     </a>
+                    {service.relatedNotes[key] && (
+                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                        {service.relatedNotes[key]}
+                      </p>
+                    )}
                   </li>
                 );
               })}
@@ -352,8 +420,11 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
             step is a conversation.
           </p>
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <a href="/#estimate" className={ctaButton({ variant: "gold", size: "lg" })}>
-              Request an Estimate
+            <a
+              href={estimateHref(service.slug)}
+              className={ctaButton({ variant: "gold", size: "lg" })}
+            >
+              {service.ctaLabel}
               <ArrowRight className="size-4" />
             </a>
             <a
@@ -364,7 +435,21 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
               Call Now
             </a>
           </div>
-          <p className="mt-8 text-sm font-medium text-white/60">
+          <p className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-semibold text-white/80">
+            <a href="/our-work" className="underline-offset-4 hover:text-accent hover:underline">
+              See project photos
+            </a>
+            <a href="/#reviews" className="underline-offset-4 hover:text-accent hover:underline">
+              Read customer reviews
+            </a>
+            <a
+              href="/service-areas"
+              className="underline-offset-4 hover:text-accent hover:underline"
+            >
+              Areas we serve
+            </a>
+          </p>
+          <p className="mt-5 text-sm font-medium text-white/60">
             Or call us directly at{" "}
             <a
               href={BUSINESS_PHONE_TEL}

@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { CheckCircle2, Info, Phone } from "lucide-react";
 
 import { FORM_IS_DEMO, submitEstimate } from "@/lib/form-submit";
@@ -36,6 +36,20 @@ export function EstimateFormCard({ id, className }: { id?: string; className?: s
     "idle",
   );
   const [honeypot, setHoneypot] = useState("");
+
+  // Service pages link to "/#estimate:<service-slug>": preselect that service and scroll to the form.
+  useEffect(() => {
+    const apply = () => {
+      const m = window.location.hash.match(/^#estimate:([a-z0-9-]+)$/);
+      if (!m) return;
+      const match = SERVICE_LIST.find((s) => s.slug === m[1]);
+      if (match) setValues((v) => ({ ...v, service: match.title }));
+      document.getElementById("estimate")?.scrollIntoView({ block: "center" });
+    };
+    apply();
+    window.addEventListener("hashchange", apply);
+    return () => window.removeEventListener("hashchange", apply);
+  }, []);
 
   function update<K extends keyof Values>(key: K, value: string) {
     setValues((v) => ({ ...v, [key]: value }));

@@ -2,7 +2,7 @@
 // Twitter) and LocalBusiness structured data, all driven by site.config.json.
 import { DEFAULT_CONTENT } from "@/config/defaults";
 import { siteConfig } from "@/config";
-import { BUSINESS_NAME, BUSINESS_PHONE, LOCATION_LABEL, SITE_URL } from "./site-config";
+import { BUSINESS_NAME, LOCATION_LABEL, LOGO, SITE_URL } from "./site-config";
 import { IMAGES } from "./site-images";
 
 const { business, seo } = siteConfig;
@@ -18,26 +18,47 @@ export const HOME_TITLE =
   `Handyman & Remodeling${LOCATION_LABEL ? ` in ${LOCATION_LABEL}` : ""} | ${BUSINESS_NAME}`;
 export const HOME_DESCRIPTION = seo.description || DEFAULT_CONTENT.seo.description;
 
+export const BUSINESS_ID = `${SITE_URL}/#business`;
+
+export const pageUrl = (path: string) => `${SITE_URL}${path === "/" ? "/" : path}`;
+
+// Head tags for every page. The canonical is always the absolute, self-referencing production URL
+// (https + preferred www host), even when the page is served from a preview host. Preview/dev hosts
+// are kept out of search by the server entry (src/server.ts), not here.
 export function pageHead({
   title,
   description,
   path,
   image,
+  jsonLd,
+  noindex,
 }: {
   title: string;
   description: string;
   path: string;
   image?: string;
+  // Extra structured-data objects for this page (Service, BreadcrumbList, …).
+  jsonLd?: Record<string, unknown>[];
+  // Page exists but must stay out of search (e.g. unapproved draft location pages).
+  noindex?: boolean;
 }) {
   const ogImage = absolute(seo.ogImage || image || IMAGES.hero);
-  const url = SITE_URL ? `${SITE_URL}${path === "/" ? "" : path}` : "";
+  const url = SITE_URL ? pageUrl(path) : "";
   return {
+    scripts: (jsonLd ?? []).map((d) => ({
+      type: "application/ld+json",
+      children: JSON.stringify({ "@context": "https://schema.org", ...d }),
+    })),
     meta: [
+      ...(noindex ? [{ name: "robots", content: "noindex, follow" }] : []),
       { title },
       { name: "description", content: description },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:image", content: ogImage },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: `${BUSINESS_NAME} logo` },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: BUSINESS_NAME },
       { property: "og:locale", content: seo.locale },
@@ -46,6 +67,7 @@ export function pageHead({
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
       { name: "twitter:image", content: ogImage },
+      { name: "twitter:image:alt", content: `${BUSINESS_NAME} logo` },
     ],
     links: url ? [{ rel: "canonical", href: url }] : [],
   };
@@ -95,7 +117,10 @@ export function localBusinessJsonLd() {
   const data: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "HomeAndConstructionBusiness",
+    ...(SITE_URL && { "@id": BUSINESS_ID }),
     name: BUSINESS_NAME,
+    description: HOME_DESCRIPTION,
+    founder: { "@type": "Person", name: "Leonard Davis" },
     telephone: digits.length === 10 ? `+1${digits}` : business.phone,
     ...(altDigits && {
       contactPoint: [
@@ -107,7 +132,11 @@ export function localBusinessJsonLd() {
         },
       ],
     }),
-    ...(SITE_URL && { url: SITE_URL, image: absolute(seo.ogImage || IMAGES.hero) }),
+    ...(SITE_URL && {
+      url: `${SITE_URL}/`,
+      logo: absolute(LOGO.src),
+      image: absolute(seo.ogImage || IMAGES.hero),
+    }),
     ...(business.email && { email: business.email }),
     ...(hasAddress && {
       address: {
@@ -129,4 +158,83 @@ export function localBusinessJsonLd() {
     ...(sameAs.length > 0 && { sameAs }),
   };
   return JSON.stringify(data);
+}
+
+// Service page markup. Linked to the business entity; no prices, ratings, or reviews.
+export function serviceJsonLd(service: { title: string; path: string; metaDescription: string }) {
+  return {
+    "@type": "Service",
+    "@id": `${pageUrl(service.path)}#service`,
+    name: service.title,
+    serviceType: service.title,
+    description: service.metaDescription,
+    url: pageUrl(service.path),
+    provider: { "@id": BUSINESS_ID },
+    areaServed: business.serviceAreas.map((name) => ({
+      "@type": /county/i.test(name) ? "AdministrativeArea" : "City",
+      name,
+    })),
+  };
+}
+
+// Breadcrumb trail: Home → (optional parent) → current page.
+export function breadcrumbJsonLd(trail: { name: string; path: string }[]) {
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: [{ name: "Home", path: "/" }, ...trail].map((t, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: t.name,
+      item: pageUrl(t.path),
+    })),
+  };
+}
+
+export function servicePageHead(service: {
+  title: string;
+  path: string;
+  seoTitle: string;
+  metaDescription: string;
+  image?: string;
+}) {
+  return pageHead({
+    title: service.seoTitle,
+    description: service.metaDescription,
+    path: service.path,
+    jsonLd: [
+      serviceJsonLd(service),
+      breadcrumbJsonLd([{ name: service.title, path: service.path }]),
+    ],
+  });
+}
+
+export function areaHubHead() {
+  return pageHead({
+    title: "Service Areas: Port Huron & St. Clair County, MI | Blue Water",
+    description:
+      "Blue Water Handyman LLC serves Port Huron, Marysville, Fort Gratiot, St. Clair and communities across St. Clair and Macomb counties, MI. See where we work.",
+    path: "/service-areas",
+    jsonLd: [breadcrumbJsonLd([{ name: "Service Areas", path: "/service-areas" }])],
+  });
+}
+
+export function areaPageHead(city: {
+  name: string;
+  path: string;
+  seoTitle: string;
+  metaDescription: string;
+  indexable: boolean;
+}) {
+  return pageHead({
+    title: city.seoTitle,
+    description: city.metaDescription,
+    path: city.path,
+    noindex: !city.indexable,
+    jsonLd: [
+      breadcrumbJsonLd([
+        { name: "Service Areas", path: "/service-areas" },
+        { name: city.name, path: city.path },
+      ]),
+    ],
+  });
 }

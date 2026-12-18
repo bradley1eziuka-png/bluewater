@@ -21,9 +21,9 @@ export const ctaButton = cva(
         white: "bg-white text-primary shadow-md hover:-translate-y-0.5 hover:shadow-lg",
       },
       size: {
-        sm: "h-10 px-5 text-sm",
-        md: "h-12 px-6 text-[0.95rem]",
-        lg: "h-14 px-8 text-base",
+        sm: "min-h-10 px-5 py-2 text-center text-sm",
+        md: "min-h-12 px-6 py-2.5 text-center text-[0.95rem]",
+        lg: "min-h-14 px-8 py-3 text-center text-base",
       },
     },
     defaultVariants: { variant: "gold", size: "md" },

@@ -13,7 +13,6 @@ import appCss from "../styles.css?url";
 import { BUSINESS_NAME } from "../lib/site-config";
 import { siteConfig } from "../config";
 import { HOME_DESCRIPTION, HOME_TITLE, localBusinessJsonLd } from "../lib/seo";
-import { SITE_URL } from "../lib/site-config";
 import { brandColorCss } from "../lib/brand";
 
 function NotFoundComponent() {
@@ -82,9 +81,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "description", content: HOME_DESCRIPTION },
       { name: "author", content: BUSINESS_NAME },
       { name: "theme-color", content: siteConfig.branding.colors.primary ?? "#061222" },
-      // Until the production domain is set in site.config.json → seo.siteUrl,
-      // keep every preview/staging build out of search indexes.
-      ...(SITE_URL ? [] : [{ name: "robots", content: "noindex, nofollow" }]),
+      // Indexing is controlled per host by src/server.ts: the production domain is indexable;
+      // localhost and *.vercel.app previews get X-Robots-Tag + a noindex meta tag instead.
     ],
     links: [
       { rel: "icon", href: siteConfig.branding.favicon, type: "image/svg+xml" },

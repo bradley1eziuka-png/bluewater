@@ -3,7 +3,7 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/painting/site-layout";
 import { ServicePage } from "@/components/painting/service-page";
 import { isServiceEnabled, SERVICES } from "@/lib/services-data";
-import { pageHead } from "@/lib/seo";
+import { servicePageHead } from "@/lib/seo";
 
 const service = SERVICES.siding;
 
@@ -12,12 +12,7 @@ export const Route = createFileRoute("/services/siding")({
   beforeLoad: () => {
     if (!isServiceEnabled("siding")) throw notFound();
   },
-  head: () =>
-    pageHead({
-      title: service.seoTitle,
-      description: service.metaDescription,
-      path: service.path,
-    }),
+  head: () => servicePageHead(service),
   component: SidingPage,
 });
 

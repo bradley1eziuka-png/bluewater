@@ -8,14 +8,21 @@ import { SectionHeading } from "@/components/painting/section-heading";
 import { PROJECTS } from "@/lib/projects-data";
 import { BUSINESS_PHONE, BUSINESS_PHONE_TEL } from "@/lib/site-config";
 import { SERVICE_LIST } from "@/lib/services-data";
-import { pageHead } from "@/lib/seo";
+import { breadcrumbJsonLd, pageHead } from "@/lib/seo";
+import { ProjectIndex } from "@/components/painting/project-index";
 
-const TITLE = "Our Work & Remodeling Projects | Blue Water Handyman LLC";
+const TITLE = "Remodeling & Handyman Project Gallery | Blue Water Handyman";
 const DESCRIPTION =
-  "Explore real kitchen, bathroom, flooring, siding, framing, and commercial maintenance projects from Blue Water Handyman LLC in Port Huron and St. Clair County, MI.";
+  "Browse real kitchen, bathroom, flooring, siding, framing, painting and commercial maintenance projects by Blue Water Handyman LLC in Port Huron, MI. Many photos show work in progress.";
 
 export const Route = createFileRoute("/our-work")({
-  head: () => pageHead({ title: TITLE, description: DESCRIPTION, path: "/our-work" }),
+  head: () =>
+    pageHead({
+      title: TITLE,
+      description: DESCRIPTION,
+      path: "/our-work",
+      jsonLd: [breadcrumbJsonLd([{ name: "Project Gallery", path: "/our-work" }])],
+    }),
   component: OurWorkPage,
 });
 
@@ -35,13 +42,14 @@ function OurWorkPage() {
             Our Work
           </p>
           <h1 className="font-display text-balance text-4xl font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-[3.25rem]">
-            Our Remodeling &amp; Handyman Projects
+            Remodeling &amp; Handyman Project Gallery
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/85">
-            Explore real projects from Blue Water Handyman LLC, including kitchen and bathroom
-            updates, flooring installations, siding and exterior work, framing and carpentry, and
-            commercial property maintenance throughout St. Clair County and surrounding communities.
-            Many photos show work in progress.
+            Real photos and videos from Blue Water Handyman LLC projects in Port Huron and across
+            St. Clair County: kitchen and bathroom updates, flooring, siding and exterior work,
+            framing and carpentry, painting, and commercial property maintenance. Every item here is
+            a genuine project, and many photos show work in progress. Open any project to see more,
+            or browse the services behind the work.
           </p>
         </div>
       </section>
@@ -49,6 +57,7 @@ function OurWorkPage() {
       <section className="section-pad bg-background">
         <div className="mx-auto max-w-6xl px-6">
           <ProjectGallery />
+          <ProjectIndex />
 
           {linked.length > 0 && (
             <div className="mt-20 text-center">

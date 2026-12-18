@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import type { Project } from "@/lib/projects-data";
+import { SERVICES } from "@/lib/services-data";
 
 type Item =
   | { kind: "image"; src: string; width: number; height: number; alt: string; caption?: string }
@@ -183,6 +184,19 @@ export function ProjectLightbox({
             {project && index === 0 && (
               <p className="mx-auto mt-1 max-w-2xl text-xs leading-relaxed text-white/60">
                 {project.description}
+              </p>
+            )}
+            {project && index === 0 && project.services.length > 0 && (
+              <p className="mx-auto mt-2 max-w-2xl text-xs text-white/60">
+                Related services:{" "}
+                {project.services.map((k, i) => (
+                  <span key={k}>
+                    {i > 0 && " · "}
+                    <a href={SERVICES[k].path} className="font-semibold text-white/80 underline">
+                      {SERVICES[k].title}
+                    </a>
+                  </span>
+                ))}
               </p>
             )}
           </div>

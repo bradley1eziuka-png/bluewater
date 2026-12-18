@@ -2,6 +2,7 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { isProductionHost, robotsTxt, sitemapXml } from "./lib/seo-files";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -44,11 +45,57 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
+// The hostname the visitor actually used (Vercel forwards it; fall back to the request URL).
+function requestHost(request: Request): string {
+  return (
+    request.headers.get("x-forwarded-host") ??
+    request.headers.get("host") ??
+    new URL(request.url).host
+  );
+}
+
+// Only the production domain is indexable. Every other host (localhost, *.vercel.app previews and
+// aliases, unknown hosts) is served noindex via header and meta tag, and robots.txt disallows crawling.
+async function markNoindex(response: Response): Promise<Response> {
+  const headers = new Headers(response.headers);
+  headers.set("x-robots-tag", "noindex, nofollow");
+  const type = headers.get("content-type") ?? "";
+  if (!type.includes("text/html"))
+    return new Response(response.body, { status: response.status, headers });
+  const html = (await response.text()).replace(
+    /<head>/i,
+    '<head><meta name="robots" content="noindex, nofollow"/>',
+  );
+  headers.delete("content-length");
+  return new Response(html, { status: response.status, headers });
+}
+
+const TEXT_HEADERS = { "cache-control": "public, max-age=0, s-maxage=3600" };
+
+async function handle(request: Request, env: unknown, ctx: unknown): Promise<Response> {
+  const url = new URL(request.url);
+  const host = requestHost(request);
+  const production = isProductionHost(host);
+  if (url.pathname === "/robots.txt") {
+    return new Response(robotsTxt(host), {
+      headers: { "content-type": "text/plain; charset=utf-8", ...TEXT_HEADERS },
+    });
+  }
+  if (url.pathname === "/sitemap.xml") {
+    if (!production) return markNoindex(new Response("Not found", { status: 404 }));
+    return new Response(sitemapXml(), {
+      headers: { "content-type": "application/xml; charset=utf-8", ...TEXT_HEADERS },
+    });
+  }
+  const handler = await getServerEntry();
+  const response = await handler.fetch(request, env, ctx);
+  return production ? response : markNoindex(response);
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
-      const handler = await getServerEntry();
-      const response = await handler.fetch(request, env, ctx);
+      const response = await handle(request, env, ctx);
       return await normalizeCatastrophicSsrResponse(response);
     } catch (error) {
       console.error(error);

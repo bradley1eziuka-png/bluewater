@@ -11,6 +11,10 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as OurWorkRouteImport } from './routes/our-work'
+import { Route as ServiceAreasIndexRouteImport } from './routes/service-areas.index'
+import { Route as ServiceAreasFortGratiotMiRouteImport } from './routes/service-areas.fort-gratiot-mi'
+import { Route as ServiceAreasMarysvilleMiRouteImport } from './routes/service-areas.marysville-mi'
+import { Route as ServiceAreasStClairMiRouteImport } from './routes/service-areas.st-clair-mi'
 import { Route as ServicesAdditionsConstructionRouteImport } from './routes/services.additions-construction'
 import { Route as ServicesBathroomRemodelingRouteImport } from './routes/services.bathroom-remodeling'
 import { Route as ServicesConcreteMasonryRouteImport } from './routes/services.concrete-masonry'
@@ -34,6 +38,28 @@ const IndexRoute = IndexRouteImport.update({
 const OurWorkRoute = OurWorkRouteImport.update({
   id: '/our-work',
   path: '/our-work',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServiceAreasIndexRoute = ServiceAreasIndexRouteImport.update({
+  id: '/service-areas/',
+  path: '/service-areas/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServiceAreasFortGratiotMiRoute =
+  ServiceAreasFortGratiotMiRouteImport.update({
+    id: '/service-areas/fort-gratiot-mi',
+    path: '/service-areas/fort-gratiot-mi',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServiceAreasMarysvilleMiRoute =
+  ServiceAreasMarysvilleMiRouteImport.update({
+    id: '/service-areas/marysville-mi',
+    path: '/service-areas/marysville-mi',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ServiceAreasStClairMiRoute = ServiceAreasStClairMiRouteImport.update({
+  id: '/service-areas/st-clair-mi',
+  path: '/service-areas/st-clair-mi',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServicesAdditionsConstructionRoute =
@@ -117,6 +143,9 @@ const ServicesWindowReplacementRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/our-work': typeof OurWorkRoute
+  '/service-areas/fort-gratiot-mi': typeof ServiceAreasFortGratiotMiRoute
+  '/service-areas/marysville-mi': typeof ServiceAreasMarysvilleMiRoute
+  '/service-areas/st-clair-mi': typeof ServiceAreasStClairMiRoute
   '/services/additions-construction': typeof ServicesAdditionsConstructionRoute
   '/services/bathroom-remodeling': typeof ServicesBathroomRemodelingRoute
   '/services/concrete-masonry': typeof ServicesConcreteMasonryRoute
@@ -131,10 +160,14 @@ export interface FileRoutesByFullPath {
   '/services/roofing': typeof ServicesRoofingRoute
   '/services/siding': typeof ServicesSidingRoute
   '/services/window-replacement': typeof ServicesWindowReplacementRoute
+  '/service-areas/': typeof ServiceAreasIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/our-work': typeof OurWorkRoute
+  '/service-areas/fort-gratiot-mi': typeof ServiceAreasFortGratiotMiRoute
+  '/service-areas/marysville-mi': typeof ServiceAreasMarysvilleMiRoute
+  '/service-areas/st-clair-mi': typeof ServiceAreasStClairMiRoute
   '/services/additions-construction': typeof ServicesAdditionsConstructionRoute
   '/services/bathroom-remodeling': typeof ServicesBathroomRemodelingRoute
   '/services/concrete-masonry': typeof ServicesConcreteMasonryRoute
@@ -149,11 +182,15 @@ export interface FileRoutesByTo {
   '/services/roofing': typeof ServicesRoofingRoute
   '/services/siding': typeof ServicesSidingRoute
   '/services/window-replacement': typeof ServicesWindowReplacementRoute
+  '/service-areas': typeof ServiceAreasIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/our-work': typeof OurWorkRoute
+  '/service-areas/fort-gratiot-mi': typeof ServiceAreasFortGratiotMiRoute
+  '/service-areas/marysville-mi': typeof ServiceAreasMarysvilleMiRoute
+  '/service-areas/st-clair-mi': typeof ServiceAreasStClairMiRoute
   '/services/additions-construction': typeof ServicesAdditionsConstructionRoute
   '/services/bathroom-remodeling': typeof ServicesBathroomRemodelingRoute
   '/services/concrete-masonry': typeof ServicesConcreteMasonryRoute
@@ -168,12 +205,16 @@ export interface FileRoutesById {
   '/services/roofing': typeof ServicesRoofingRoute
   '/services/siding': typeof ServicesSidingRoute
   '/services/window-replacement': typeof ServicesWindowReplacementRoute
+  '/service-areas/': typeof ServiceAreasIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/our-work'
+    | '/service-areas/fort-gratiot-mi'
+    | '/service-areas/marysville-mi'
+    | '/service-areas/st-clair-mi'
     | '/services/additions-construction'
     | '/services/bathroom-remodeling'
     | '/services/concrete-masonry'
@@ -188,10 +229,14 @@ export interface FileRouteTypes {
     | '/services/roofing'
     | '/services/siding'
     | '/services/window-replacement'
+    | '/service-areas/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/our-work'
+    | '/service-areas/fort-gratiot-mi'
+    | '/service-areas/marysville-mi'
+    | '/service-areas/st-clair-mi'
     | '/services/additions-construction'
     | '/services/bathroom-remodeling'
     | '/services/concrete-masonry'
@@ -206,10 +251,14 @@ export interface FileRouteTypes {
     | '/services/roofing'
     | '/services/siding'
     | '/services/window-replacement'
+    | '/service-areas'
   id:
     | '__root__'
     | '/'
     | '/our-work'
+    | '/service-areas/fort-gratiot-mi'
+    | '/service-areas/marysville-mi'
+    | '/service-areas/st-clair-mi'
     | '/services/additions-construction'
     | '/services/bathroom-remodeling'
     | '/services/concrete-masonry'
@@ -224,11 +273,15 @@ export interface FileRouteTypes {
     | '/services/roofing'
     | '/services/siding'
     | '/services/window-replacement'
+    | '/service-areas/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   OurWorkRoute: typeof OurWorkRoute
+  ServiceAreasFortGratiotMiRoute: typeof ServiceAreasFortGratiotMiRoute
+  ServiceAreasMarysvilleMiRoute: typeof ServiceAreasMarysvilleMiRoute
+  ServiceAreasStClairMiRoute: typeof ServiceAreasStClairMiRoute
   ServicesAdditionsConstructionRoute: typeof ServicesAdditionsConstructionRoute
   ServicesBathroomRemodelingRoute: typeof ServicesBathroomRemodelingRoute
   ServicesConcreteMasonryRoute: typeof ServicesConcreteMasonryRoute
@@ -243,6 +296,7 @@ export interface RootRouteChildren {
   ServicesRoofingRoute: typeof ServicesRoofingRoute
   ServicesSidingRoute: typeof ServicesSidingRoute
   ServicesWindowReplacementRoute: typeof ServicesWindowReplacementRoute
+  ServiceAreasIndexRoute: typeof ServiceAreasIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -259,6 +313,34 @@ declare module '@tanstack/react-router' {
       path: '/our-work'
       fullPath: '/our-work'
       preLoaderRoute: typeof OurWorkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/service-areas/': {
+      id: '/service-areas/'
+      path: '/service-areas'
+      fullPath: '/service-areas/'
+      preLoaderRoute: typeof ServiceAreasIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/service-areas/fort-gratiot-mi': {
+      id: '/service-areas/fort-gratiot-mi'
+      path: '/service-areas/fort-gratiot-mi'
+      fullPath: '/service-areas/fort-gratiot-mi'
+      preLoaderRoute: typeof ServiceAreasFortGratiotMiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/service-areas/marysville-mi': {
+      id: '/service-areas/marysville-mi'
+      path: '/service-areas/marysville-mi'
+      fullPath: '/service-areas/marysville-mi'
+      preLoaderRoute: typeof ServiceAreasMarysvilleMiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/service-areas/st-clair-mi': {
+      id: '/service-areas/st-clair-mi'
+      path: '/service-areas/st-clair-mi'
+      fullPath: '/service-areas/st-clair-mi'
+      preLoaderRoute: typeof ServiceAreasStClairMiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services/additions-construction': {
@@ -365,6 +447,9 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   OurWorkRoute: OurWorkRoute,
+  ServiceAreasFortGratiotMiRoute: ServiceAreasFortGratiotMiRoute,
+  ServiceAreasMarysvilleMiRoute: ServiceAreasMarysvilleMiRoute,
+  ServiceAreasStClairMiRoute: ServiceAreasStClairMiRoute,
   ServicesAdditionsConstructionRoute: ServicesAdditionsConstructionRoute,
   ServicesBathroomRemodelingRoute: ServicesBathroomRemodelingRoute,
   ServicesConcreteMasonryRoute: ServicesConcreteMasonryRoute,
@@ -379,6 +464,7 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesRoofingRoute: ServicesRoofingRoute,
   ServicesSidingRoute: ServicesSidingRoute,
   ServicesWindowReplacementRoute: ServicesWindowReplacementRoute,
+  ServiceAreasIndexRoute: ServiceAreasIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

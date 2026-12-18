@@ -15,8 +15,9 @@ Service copy: `src/lib/services-data.ts`. Images: `public/images`.
 
 ## Before launch
 
-- Set `seo.siteUrl` to the confirmed production domain → canonical URLs, sitemap, and indexing turn on
-  (until then `robots.txt` blocks crawlers and pages carry `noindex`).
+- `seo.siteUrl` is the production origin (`https://www.bluewaterhandymanmi.com`). Only that host is indexable:
+  `src/server.ts` serves robots.txt, sitemap.xml and noindex headers per request host, so localhost and
+  `*.vercel.app` previews stay noindex. See `docs/seo/`.
 - The estimate form posts to Formspree (`form.provider` + `form.formspreeId` in `site.config.json`).
   It only reports success after Formspree confirms receipt.
 - Confirm items listed in the hand-off report (email, address, Sunday hours, "laport", free estimates, reviews).

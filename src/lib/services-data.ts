@@ -68,6 +68,11 @@ export interface ServiceConfig {
   seoTitle: string;
   metaDescription: string;
   related: ServiceKey[];
+  relatedNotes: Partial<Record<ServiceKey, string>>;
+  ctaLabel: string;
+  problems: string[];
+  factors: string[];
+  guide?: { title: string; paragraphs: string[] };
   icon: LucideIcon;
   explanation: { title: string; body: string };
   // Typical work, shown when the service has no authentic photo.
@@ -194,7 +199,20 @@ const FLOORING_CORNER_ALT =
 
 type Base = Omit<
   ServiceConfig,
-  "key" | "path" | "process" | "gallery" | "h1" | "seoTitle" | "metaDescription" | "related"
+  | "key"
+  | "path"
+  | "process"
+  | "gallery"
+  | "h1"
+  | "seoTitle"
+  | "metaDescription"
+  | "related"
+  | "faqs"
+  | "ctaLabel"
+  | "problems"
+  | "factors"
+  | "guide"
+  | "relatedNotes"
 > & {
   gallery?: GalleryItem[];
 };
@@ -232,16 +250,6 @@ const BASE: Record<ServiceKey, Base> = {
         title: "Projects of Any Size",
         description:
           "From a few targeted updates to a larger renovation, you can talk through the scope that fits your home.",
-      },
-    ],
-    faqs: [
-      {
-        q: "Can you handle a full kitchen renovation?",
-        a: "Kitchen renovations and layout improvements are part of the work. Call to describe what you have in mind and we'll talk through how to approach it.",
-      },
-      {
-        q: "Do you also install the flooring?",
-        a: "Yes. Flooring and finish carpentry can be part of the same kitchen project.",
       },
     ],
     // Client-supplied image (Images/…_1996.jpg). The owner states it is real, but its provenance is not
@@ -289,16 +297,6 @@ const BASE: Record<ServiceKey, Base> = {
         description: "Decades of remodeling experience across homes and commercial buildings.",
       },
     ],
-    faqs: [
-      {
-        q: "Do you install tile?",
-        a: "Yes. Tile installation is part of the bathroom remodeling work, along with fixture updates and finish carpentry.",
-      },
-      {
-        q: "Can you work on rental or commercial bathrooms?",
-        a: "Yes. Residential and commercial properties are both part of the work.",
-      },
-    ],
     photo: AUTHENTIC.bathroom,
     heroAlt: "",
   },
@@ -332,16 +330,6 @@ const BASE: Record<ServiceKey, Base> = {
       {
         title: "Homes and Businesses",
         description: "Residential and commercial buildings are both part of the work.",
-      },
-    ],
-    faqs: [
-      {
-        q: "Can you repair the trim around the windows too?",
-        a: "Yes. Interior trim and related carpentry repairs are a normal part of window projects.",
-      },
-      {
-        q: "Do you replace windows in commercial buildings?",
-        a: "Yes, residential and commercial properties are both welcome.",
       },
     ],
     photo: AUTHENTIC.windows,
@@ -380,16 +368,6 @@ const BASE: Record<ServiceKey, Base> = {
         description: "Fresh, well-installed siding changes how a property looks from the street.",
       },
     ],
-    faqs: [
-      {
-        q: "Do you do small siding repairs?",
-        a: "Yes. Repairs to damaged sections are part of the work, as well as full installations and replacements.",
-      },
-      {
-        q: "Can you handle siding on a commercial building?",
-        a: "Yes. Residential and commercial properties are both welcome.",
-      },
-    ],
     photo: AUTHENTIC.siding,
     heroAlt: "",
   },
@@ -423,16 +401,6 @@ const BASE: Record<ServiceKey, Base> = {
       {
         title: "Fits Into Bigger Projects",
         description: "Pairs naturally with kitchen, bathroom, flooring, and addition projects.",
-      },
-    ],
-    faqs: [
-      {
-        q: "Can you repair a damaged wall?",
-        a: "Yes. Drywall repairs are a regular part of the work, from small patches to larger sections.",
-      },
-      {
-        q: "Do you install baseboards and molding?",
-        a: "Yes. Interior trim, molding, and finish carpentry are all included.",
       },
     ],
     photo: illustration(
@@ -473,16 +441,6 @@ const BASE: Record<ServiceKey, Base> = {
         description: "Backyard projects and commercial property fencing are both welcome.",
       },
     ],
-    faqs: [
-      {
-        q: "Can you repair an existing deck?",
-        a: "Yes. Repairs and improvements to existing decks and fences are part of the work.",
-      },
-      {
-        q: "Do you build fences for businesses?",
-        a: "Yes. Residential and commercial properties are both part of the work.",
-      },
-    ],
     photo: illustration(
       "decks-fences",
       "a wood deck with railing beside a wood privacy fence",
@@ -514,16 +472,6 @@ const BASE: Record<ServiceKey, Base> = {
       {
         title: "Construction Experience",
         description: "Years of building experience, including framing, inform the roofing work.",
-      },
-    ],
-    faqs: [
-      {
-        q: "Do you repair roof leaks?",
-        a: "Yes. Roof leak repairs are part of the work, along with general roof repairs and full replacements.",
-      },
-      {
-        q: "Can you re-roof a commercial building?",
-        a: "Residential and commercial properties are both part of the work. Call to describe the building and the job.",
       },
     ],
     photo: AUTHENTIC.roofing,
@@ -576,20 +524,6 @@ const BASE: Record<ServiceKey, Base> = {
         label: "Flooring installation in progress",
       },
     ],
-    faqs: [
-      {
-        q: "What types of flooring do you install?",
-        a: "Hardwood flooring, laminate flooring, and ceramic tile flooring, including replacing existing flooring.",
-      },
-      {
-        q: "Can flooring be part of a kitchen or bathroom remodel?",
-        a: "Yes. Flooring improvements are a common part of remodeling projects, and handling them together means one contractor for the whole job.",
-      },
-      {
-        q: "Can you install flooring in a commercial space?",
-        a: "Yes. Residential and commercial properties are both part of the work.",
-      },
-    ],
     photo: AUTHENTIC.flooring,
     heroAlt: "",
   },
@@ -636,20 +570,6 @@ const BASE: Record<ServiceKey, Base> = {
         position: "center 25%",
       },
     ],
-    faqs: [
-      {
-        q: "What kinds of construction projects do you take on?",
-        a: "Framing, home additions, garages, pole barns, and remodeling-related construction. Call to describe your project.",
-      },
-      {
-        q: "Do you do framing for remodeling projects?",
-        a: "Yes. Framing is one of our priority services, whether it's part of a remodel, an addition, or a new building.",
-      },
-      {
-        q: "Is the project in the photos finished?",
-        a: "No. The photos on this site show work in progress, such as framing during a renovation.",
-      },
-    ],
     photo: AUTHENTIC.additions,
     heroImage: IMAGES.hero,
     heroAlt: FRAMING_ALT,
@@ -684,20 +604,6 @@ const BASE: Record<ServiceKey, Base> = {
       {
         title: "Experience Behind Every Fix",
         description: "35 years of hands-on work means most repairs are familiar ground.",
-      },
-    ],
-    faqs: [
-      {
-        q: "Do you do small jobs?",
-        a: "Yes. Small repairs, carpentry, and honey-do lists are a regular part of the work.",
-      },
-      {
-        q: "Can I combine several tasks into one visit?",
-        a: "Yes. Tell us everything on your list when you call or submit the form.",
-      },
-      {
-        q: "Do you work on commercial properties?",
-        a: "Yes. Residential and commercial handyman work are both part of the business, including ongoing maintenance for property owners.",
       },
     ],
 
@@ -735,16 +641,6 @@ const BASE: Record<ServiceKey, Base> = {
         description: "Winterization to get a property ready for Michigan winters.",
       },
     ],
-    faqs: [
-      {
-        q: "Do you work with property managers?",
-        a: "Yes. Property managers and business owners are welcome to call about one-time repairs or ongoing maintenance.",
-      },
-      {
-        q: "Do you offer winterization?",
-        a: "Yes. Winterization is part of the property maintenance work.",
-      },
-    ],
     photo: AUTHENTIC.propertyMaintenance,
     heroAlt: "",
   },
@@ -753,7 +649,7 @@ const BASE: Record<ServiceKey, Base> = {
     title: "Concrete & Masonry",
     eyebrow: "Serving Port Huron, St. Clair & Macomb Counties",
     shortDescription:
-      "Concrete flatwork, brickwork, and block work for walkways, patios, foundations, and repairs.",
+      "Concrete flatwork, brickwork, and block work for residential and commercial properties.",
     icon: BrickWall,
     explanation: {
       title: "Concrete, Brick, and Block",
@@ -772,16 +668,6 @@ const BASE: Record<ServiceKey, Base> = {
       {
         title: "Part of a Bigger Project",
         description: "Works alongside additions, garages, and other construction.",
-      },
-    ],
-    faqs: [
-      {
-        q: "What kinds of concrete work do you do?",
-        a: "Concrete flatwork, along with brickwork and block work.",
-      },
-      {
-        q: "Can masonry be part of a larger project?",
-        a: "Yes. It often goes hand in hand with additions, garages, and other construction.",
       },
     ],
     photo: AUTHENTIC.concreteMasonry,
@@ -823,20 +709,6 @@ const BASE: Record<ServiceKey, Base> = {
           "Residential and commercial painting, including full refreshes for rental and business properties.",
       },
     ],
-    faqs: [
-      {
-        q: "Do you paint both interiors and exteriors?",
-        a: "Yes. Interior and exterior painting are both part of the work, including walls, ceilings, and trim.",
-      },
-      {
-        q: "Do you paint commercial properties?",
-        a: "Yes. Residential and commercial painting are both available, including repainting rental and business properties.",
-      },
-      {
-        q: "Is surface preparation included?",
-        a: "Preparing the surface is a normal part of painting. Describe the condition of the walls or exterior when you call and we'll talk through what the job involves.",
-      },
-    ],
     photo: AUTHENTIC.painting,
     heroAlt: "",
   },
@@ -875,20 +747,6 @@ const BASE: Record<ServiceKey, Base> = {
           "Repairs, painting, flooring, and general upkeep can follow the cleanout with the same contractor.",
       },
     ],
-    faqs: [
-      {
-        q: "Do you handle the legal eviction process?",
-        a: "No. We provide the physical cleanout after a property has been legally vacated. Legal eviction proceedings are handled by the property owner and the courts.",
-      },
-      {
-        q: "Who is this service for?",
-        a: "Landlords, property managers, and property owners who need a rental or other property cleared out and prepared for its next occupants.",
-      },
-      {
-        q: "Can repairs and painting follow the cleanout?",
-        a: "Yes. Handyman repairs, painting, flooring, and general property maintenance are part of what we do, so turnover work can be handled together.",
-      },
-    ],
     heroAlt: "",
   },
 };
@@ -912,9 +770,14 @@ export const SERVICES = Object.fromEntries(
         seoTitle: seo.seoTitle,
         metaDescription: seo.metaDescription,
         related: seo.related,
+        relatedNotes: seo.relatedNotes,
+        ctaLabel: seo.ctaLabel,
+        problems: seo.problems,
+        factors: seo.factors,
+        ...(seo.guide ? { guide: seo.guide } : {}),
         shortDescription: seo.shortDescription ?? base.shortDescription,
         explanation: { ...base.explanation, body: seo.introBody },
-        faqs: [...base.faqs, ...seo.extraFaqs],
+        faqs: seo.faqs,
         path: SERVICE_PATHS[k],
         process: SHARED_PROCESS,
         gallery: base.gallery ?? [],
