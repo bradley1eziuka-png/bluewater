@@ -25,7 +25,9 @@ import {
   House,
   HousePlus,
   Layers,
+  PaintRoller,
   Ruler,
+  Trash2,
   Warehouse,
   Wrench,
   type LucideIcon,
@@ -33,6 +35,7 @@ import {
 
 import { siteConfig, type ServiceKey } from "@/config";
 import { IMAGES } from "./site-images";
+import { BUSINESS_CALL_TEXT } from "./site-config";
 import { SERVICE_SEO } from "./services-seo";
 
 export type ServiceStep = { number: string; title: string; description: string };
@@ -84,8 +87,7 @@ const SHARED_PROCESS: ServiceStep[] = [
   {
     number: "01",
     title: "Request an Estimate",
-    description:
-      "Call (810) 525-1526 or send the estimate form with what you need done and where the property is.",
+    description: `${BUSINESS_CALL_TEXT}, or send the estimate form with what you need done and where the property is.`,
   },
   {
     number: "02",
@@ -122,7 +124,8 @@ const AUTHENTIC: Record<
   | "handyman"
   | "roofing"
   | "propertyMaintenance"
-  | "concreteMasonry",
+  | "concreteMasonry"
+  | "painting",
   ServicePhoto
 > = {
   kitchen: {
@@ -169,6 +172,11 @@ const AUTHENTIC: Record<
     src: "/images/services/service-propertyMaintenance.webp",
     srcSmall: "/images/services/service-propertyMaintenance-800.webp",
     alt: "Covered walkway along a freshly painted yellow building with green doors",
+  },
+  painting: {
+    src: "/images/services/service-painting.webp",
+    srcSmall: "/images/services/service-painting-800.webp",
+    alt: "Yellow-painted brick building with red doors, white trim, and ornamental iron porch posts",
   },
   concreteMasonry: {
     src: "/images/services/service-concreteMasonry.webp",
@@ -777,6 +785,110 @@ const BASE: Record<ServiceKey, Base> = {
       },
     ],
     photo: AUTHENTIC.concreteMasonry,
+    heroAlt: "",
+  },
+  painting: {
+    slug: "painting",
+    title: "Painting",
+    eyebrow: "Serving Port Huron, St. Clair & Macomb Counties",
+    shortDescription:
+      "Interior and exterior painting for homes and commercial properties, including surface preparation, walls, ceilings, and trim.",
+    icon: PaintRoller,
+    explanation: {
+      title: "Painting for Homes and Commercial Properties",
+      body: "Fresh paint is one of the simplest ways to refresh a property, and the result depends on the preparation as much as the paint. Blue Water Handyman LLC takes on interior and exterior painting for residential and commercial properties, including walls, ceilings, and trim. Painting is also a regular part of larger remodeling and property maintenance projects.",
+    },
+    includes: [
+      "Interior painting",
+      "Exterior painting",
+      "Walls, ceilings, and trim",
+      "Surface preparation",
+      "Residential and commercial properties",
+      "Property painting and refreshes",
+    ],
+    benefits: [
+      {
+        title: "Interior and Exterior",
+        description:
+          "Painting for rooms inside the property as well as exterior surfaces and trim.",
+      },
+      {
+        title: "Preparation Matters",
+        description:
+          "Surface preparation is part of the job, so the finished paint has a solid surface to go on.",
+      },
+      {
+        title: "Homes and Commercial Properties",
+        description:
+          "Residential and commercial painting, including full refreshes for rental and business properties.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Do you paint both interiors and exteriors?",
+        a: "Yes. Interior and exterior painting are both part of the work, including walls, ceilings, and trim.",
+      },
+      {
+        q: "Do you paint commercial properties?",
+        a: "Yes. Residential and commercial painting are both available, including repainting rental and business properties.",
+      },
+      {
+        q: "Is surface preparation included?",
+        a: "Preparing the surface is a normal part of painting. Describe the condition of the walls or exterior when you call and we'll talk through what the job involves.",
+      },
+    ],
+    photo: AUTHENTIC.painting,
+    heroAlt: "",
+  },
+  evictionCleanouts: {
+    slug: "eviction-cleanouts",
+    title: "Eviction Cleanouts",
+    eyebrow: "Serving Port Huron, St. Clair & Macomb Counties",
+    shortDescription:
+      "Property cleanouts for landlords, property managers, and owners, including removal of unwanted belongings and debris to get a unit ready for its next occupant.",
+    icon: Trash2,
+    explanation: {
+      title: "Clearing Out a Property So It Can Be Rented Again",
+      body: "When a tenant leaves a unit full of furniture, belongings, and debris, the property sits empty until someone clears it. Blue Water Handyman LLC provides cleanout services for landlords, property managers, and property owners, removing unwanted furniture, belongings, and general debris so the property is ready for repairs, repainting, and its next occupant. We handle the physical cleanout work only. We do not handle legal eviction proceedings.",
+    },
+    includes: [
+      "Residential eviction cleanouts",
+      "Rental property cleanouts",
+      "Removal of unwanted furniture and belongings",
+      "General debris removal",
+      "Property turnover preparation",
+    ],
+    benefits: [
+      {
+        title: "Built for Landlords and Property Managers",
+        description:
+          "Clear a unit out so it can move on to repairs, painting, and the next tenant.",
+      },
+      {
+        title: "Furniture, Belongings, and Debris",
+        description:
+          "Unwanted furniture, left-behind belongings, and general debris removed from the property.",
+      },
+      {
+        title: "Turnover Work in One Place",
+        description:
+          "Repairs, painting, flooring, and general upkeep can follow the cleanout with the same contractor.",
+      },
+    ],
+    faqs: [
+      {
+        q: "Do you handle the legal eviction process?",
+        a: "No. We provide the physical cleanout after a property has been legally vacated. Legal eviction proceedings are handled by the property owner and the courts.",
+      },
+      {
+        q: "Who is this service for?",
+        a: "Landlords, property managers, and property owners who need a rental or other property cleared out and prepared for its next occupants.",
+      },
+      {
+        q: "Can repairs and painting follow the cleanout?",
+        a: "Yes. Handyman repairs, painting, flooring, and general property maintenance are part of what we do, so turnover work can be handled together.",
+      },
+    ],
     heroAlt: "",
   },
 };

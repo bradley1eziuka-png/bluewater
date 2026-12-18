@@ -1,11 +1,11 @@
+import { BUSINESS_CALL_TEXT } from "@/lib/site-config";
 import { SectionHeading } from "./section-heading";
 
 const STEPS = [
   {
     number: "01",
     title: "Request an Estimate",
-    description:
-      "Call (810) 525-1526 or send the estimate form with what you need done and where the property is.",
+    description: `${BUSINESS_CALL_TEXT}, or send the estimate form with what you need done and where the property is.`,
   },
   {
     number: "02",

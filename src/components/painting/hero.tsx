@@ -1,6 +1,12 @@
 import { ArrowRight, Award, BadgeCheck, Phone, ShieldCheck, Users } from "lucide-react";
 
-import { BUSINESS_PHONE, BUSINESS_PHONE_TEL, COPY } from "@/lib/site-config";
+import {
+  BUSINESS_ALT_PHONE,
+  BUSINESS_ALT_PHONE_TEL,
+  BUSINESS_PHONE,
+  BUSINESS_PHONE_TEL,
+  COPY,
+} from "@/lib/site-config";
 import { ctaButton } from "./buttons";
 import { EstimateFormCard } from "./estimate-form";
 
@@ -101,6 +107,17 @@ export function Hero() {
                 {BUSINESS_PHONE}
               </a>
             </p>
+            {BUSINESS_ALT_PHONE && (
+              <p className="mt-2 flex items-center gap-2.5 pl-[1.65rem] text-sm font-medium text-white/70">
+                <span>Alternate Phone</span>
+                <a
+                  href={BUSINESS_ALT_PHONE_TEL}
+                  className="font-semibold text-white underline-offset-4 transition-colors hover:text-accent hover:underline"
+                >
+                  {BUSINESS_ALT_PHONE}
+                </a>
+              </p>
+            )}
           </div>
 
           {/* Right column ~40% — premium estimate form card */}

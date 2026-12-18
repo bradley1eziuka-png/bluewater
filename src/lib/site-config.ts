@@ -17,6 +17,16 @@ export const BUSINESS_EMAIL = business.email;
 const digits = BUSINESS_PHONE.replace(/\D/g, "");
 export const BUSINESS_PHONE_TEL = `tel:+${digits.length === 10 ? "1" : ""}${digits}`;
 
+// Optional alternate number (shown as "Alternate Phone"); empty string when not configured.
+export const BUSINESS_ALT_PHONE = business.alternatePhone;
+const altDigits = BUSINESS_ALT_PHONE.replace(/\D/g, "");
+export const BUSINESS_ALT_PHONE_TEL = altDigits
+  ? `tel:+${altDigits.length === 10 ? "1" : ""}${altDigits}`
+  : "";
+
+// "Call (810) 525-1526 or (810) 525-3128" — for running copy that mentions how to reach us.
+export const BUSINESS_CALL_TEXT = `Call ${BUSINESS_PHONE}${BUSINESS_ALT_PHONE ? ` or ${BUSINESS_ALT_PHONE}` : ""}`;
+
 const { city, state } = business.address;
 export const LOCATION_LABEL = business.locationLabel || [city, state].filter(Boolean).join(", ");
 

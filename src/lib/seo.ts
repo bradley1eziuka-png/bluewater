@@ -91,11 +91,22 @@ export function localBusinessJsonLd() {
   const sameAs = Object.values(business.social).filter(Boolean);
   const hours = openingHours();
   const digits = business.phone.replace(/\D/g, "");
+  const altDigits = business.alternatePhone.replace(/\D/g, "");
   const data: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "HomeAndConstructionBusiness",
     name: BUSINESS_NAME,
     telephone: digits.length === 10 ? `+1${digits}` : business.phone,
+    ...(altDigits && {
+      contactPoint: [
+        {
+          "@type": "ContactPoint",
+          telephone: altDigits.length === 10 ? `+1${altDigits}` : business.alternatePhone,
+          contactType: "customer service",
+          name: "Alternate Phone",
+        },
+      ],
+    }),
     ...(SITE_URL && { url: SITE_URL, image: absolute(seo.ogImage || IMAGES.hero) }),
     ...(business.email && { email: business.email }),
     ...(hasAddress && {

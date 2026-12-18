@@ -42,6 +42,8 @@ const SERVICE_PATHS = {
   handyman: "general-handyman-services",
   propertyMaintenance: "property-maintenance",
   concreteMasonry: "concrete-masonry",
+  painting: "painting",
+  evictionCleanouts: "eviction-cleanouts",
 };
 const paths = [
   "/",

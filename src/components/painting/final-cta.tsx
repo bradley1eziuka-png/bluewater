@@ -1,6 +1,12 @@
 import { ArrowRight, Phone } from "lucide-react";
 
-import { BUSINESS_PHONE, BUSINESS_PHONE_TEL, COPY } from "@/lib/site-config";
+import {
+  BUSINESS_ALT_PHONE,
+  BUSINESS_ALT_PHONE_TEL,
+  BUSINESS_PHONE,
+  BUSINESS_PHONE_TEL,
+  COPY,
+} from "@/lib/site-config";
 import { IMAGES } from "@/lib/site-images";
 import { ctaButton } from "./buttons";
 
@@ -50,6 +56,18 @@ export function FinalCta() {
           >
             {BUSINESS_PHONE}
           </a>
+          {BUSINESS_ALT_PHONE && (
+            <>
+              {" "}
+              · Alternate Phone{" "}
+              <a
+                href={BUSINESS_ALT_PHONE_TEL}
+                className="font-semibold text-white underline-offset-4 transition-colors hover:text-accent hover:underline"
+              >
+                {BUSINESS_ALT_PHONE}
+              </a>
+            </>
+          )}
         </p>
       </div>
     </section>

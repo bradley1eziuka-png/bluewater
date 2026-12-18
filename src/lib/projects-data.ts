@@ -423,7 +423,7 @@ export const PROJECTS: Project[] = [
     id: "commercial-exterior-painting",
     title: "Commercial Building Exterior Painting & Walkway Coating",
     categories: ["commercial", "exterior"],
-    services: ["propertyMaintenance"],
+    services: ["propertyMaintenance", "painting"],
     showcase: 8,
     description:
       "Exterior painting of a commercial building, plus a coated covered walkway. Property maintenance work for a commercial property.",
@@ -699,7 +699,7 @@ export const PROJECTS: Project[] = [
     id: "exterior-trim-painting",
     title: "Exterior Trim Painting on a Shingle-Sided Home",
     categories: ["exterior"],
-    services: ["siding"],
+    services: ["siding", "painting"],
     description: "White trim painted around windows on a cedar-shingle gable.",
     images: [
       {

@@ -6,7 +6,12 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 
-import { BUSINESS_PHONE, BUSINESS_PHONE_TEL } from "@/lib/site-config";
+import {
+  BUSINESS_ALT_PHONE,
+  BUSINESS_ALT_PHONE_TEL,
+  BUSINESS_PHONE,
+  BUSINESS_PHONE_TEL,
+} from "@/lib/site-config";
 import { SERVICES, type ServiceConfig } from "@/lib/services-data";
 import { RelatedProjects } from "./related-projects";
 import { SectionHeading } from "./section-heading";
@@ -74,6 +79,17 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
               {BUSINESS_PHONE}
             </a>
           </p>
+          {BUSINESS_ALT_PHONE && (
+            <p className="mt-2 text-sm font-medium text-white/70">
+              Alternate Phone{" "}
+              <a
+                href={BUSINESS_ALT_PHONE_TEL}
+                className="font-semibold text-white underline-offset-4 transition-colors hover:text-accent hover:underline"
+              >
+                {BUSINESS_ALT_PHONE}
+              </a>
+            </p>
+          )}
         </div>
       </section>
 
@@ -356,6 +372,18 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
             >
               {BUSINESS_PHONE}
             </a>
+            {BUSINESS_ALT_PHONE && (
+              <>
+                {" "}
+                · Alternate Phone{" "}
+                <a
+                  href={BUSINESS_ALT_PHONE_TEL}
+                  className="font-semibold text-white underline-offset-4 transition-colors hover:text-accent hover:underline"
+                >
+                  {BUSINESS_ALT_PHONE}
+                </a>
+              </>
+            )}
           </p>
         </div>
       </section>

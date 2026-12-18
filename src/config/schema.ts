@@ -18,6 +18,8 @@ export const SERVICE_KEYS = [
   "handyman",
   "propertyMaintenance",
   "concreteMasonry",
+  "painting",
+  "evictionCleanouts",
 ] as const;
 export type ServiceKey = (typeof SERVICE_KEYS)[number];
 
@@ -38,6 +40,8 @@ export const siteConfigSchema = z.object({
     // Falls back to "City, ST" from the address when empty.
     locationLabel: optionalText,
     phone: z.string().min(7),
+    // Optional second number, shown as "Alternate Phone".
+    alternatePhone: optionalText,
     email: optionalText,
     address: z
       .object({

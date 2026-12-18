@@ -1,6 +1,11 @@
 import { ArrowRight, Phone } from "lucide-react";
 
-import { BUSINESS_PHONE, BUSINESS_PHONE_TEL } from "@/lib/site-config";
+import {
+  BUSINESS_ALT_PHONE,
+  BUSINESS_ALT_PHONE_TEL,
+  BUSINESS_PHONE,
+  BUSINESS_PHONE_TEL,
+} from "@/lib/site-config";
 import { SectionHeading } from "./section-heading";
 import { ctaButton } from "./buttons";
 
@@ -28,6 +33,17 @@ export function ContactSection() {
             <Phone className="size-7 text-link" />
             {BUSINESS_PHONE}
           </a>
+          {BUSINESS_ALT_PHONE && (
+            <p className="mt-3 text-sm text-muted-foreground">
+              Alternate Phone:{" "}
+              <a
+                href={BUSINESS_ALT_PHONE_TEL}
+                className="font-semibold text-primary transition-colors hover:text-link"
+              >
+                {BUSINESS_ALT_PHONE}
+              </a>
+            </p>
+          )}
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
             Call Monday–Saturday, 8:00 AM–5:30 PM and we'll talk through your project and answer
             your questions.

@@ -5,6 +5,7 @@
 // timelines, emergency/same-day availability, or regulated electrical/plumbing.
 // ───────────────────────────────────────────────────────────────────────────
 import type { ServiceKey } from "@/config";
+import { BUSINESS_CALL_TEXT } from "./site-config";
 
 export type ServiceSeo = {
   h1: string;
@@ -34,7 +35,7 @@ export const SERVICE_SEO: Record<ServiceKey, ServiceSeo> = {
       },
       {
         q: "How do I get an estimate for a kitchen project?",
-        a: "Call (810) 525-1526 or use the estimate form. It helps to describe the layout, what you'd like changed, and whether flooring is included. Pricing depends on the scope and materials, so the more detail you share, the clearer the picture.",
+        a: `${BUSINESS_CALL_TEXT}, or use the estimate form. It helps to describe the layout, what you'd like changed, and whether flooring is included. Pricing depends on the scope and materials, so the more detail you share, the clearer the picture.`,
       },
     ],
     related: ["flooring", "drywallTrim", "bathroom"],
@@ -51,7 +52,7 @@ export const SERVICE_SEO: Record<ServiceKey, ServiceSeo> = {
     extraFaqs: [
       {
         q: "How do I get an estimate for a bathroom remodel?",
-        a: "Call (810) 525-1526 or send the estimate form with a description of the bathroom, what you'd like changed, and the finishes you have in mind. Pricing depends on scope and materials.",
+        a: `${BUSINESS_CALL_TEXT}, or send the estimate form with a description of the bathroom, what you'd like changed, and the finishes you have in mind. Pricing depends on scope and materials.`,
       },
       {
         q: "Do you update bathrooms in rental properties?",
@@ -263,5 +264,47 @@ export const SERVICE_SEO: Record<ServiceKey, ServiceSeo> = {
       },
     ],
     related: ["additions", "decksFences", "siding"],
+  },
+  painting: {
+    h1: "Interior & Exterior Painting in Port Huron, MI",
+    seoTitle: "Painting Services in Port Huron, MI | Blue Water",
+    metaDescription:
+      "Interior and exterior painting for homes and commercial properties in Port Huron, St. Clair and Macomb counties, MI, including surface preparation, walls, ceilings, and trim.",
+    shortDescription:
+      "Interior and exterior painting for homes and commercial properties in Port Huron and St. Clair County, including surface preparation, walls, ceilings, and trim.",
+    introBody:
+      "Painting is a regular part of the work at Blue Water Handyman LLC, from refreshing a single room to repainting a commercial building exterior. We handle interior and exterior painting for homes, rentals, and commercial properties in Port Huron and across St. Clair and Macomb counties, including surface preparation, walls, ceilings, and trim. The photos on this page show a painted commercial building exterior. If you're updating a property between tenants, painting can be combined with repairs and other upkeep so the work is handled in one place.",
+    extraFaqs: [
+      {
+        q: "How do I get an estimate for a painting project?",
+        a: `${BUSINESS_CALL_TEXT}, or use the estimate form. Tell us whether the work is inside or outside, which rooms or surfaces are involved, and the condition of the walls or exterior. Pricing depends on the scope of the work.`,
+      },
+      {
+        q: "Can painting be part of a larger remodel or repair project?",
+        a: "Yes. Painting often goes along with kitchen and bathroom updates, drywall and trim work, and property maintenance.",
+      },
+    ],
+    related: ["drywallTrim", "propertyMaintenance", "kitchen"],
+  },
+  evictionCleanouts: {
+    h1: "Eviction Cleanouts in Port Huron, MI",
+    seoTitle: "Eviction Cleanouts in Port Huron, MI | Blue Water",
+    metaDescription:
+      "Eviction and rental property cleanouts for landlords and property managers in Port Huron, St. Clair and Macomb counties, MI: furniture, belongings, and debris removal.",
+    shortDescription:
+      "Cleanouts for landlords, property managers, and owners, including removal of unwanted furniture, belongings, and debris to prepare a property for its next occupants.",
+    introBody:
+      "A unit left full of furniture and belongings can't be repaired, painted, or rented until it's cleared. Blue Water Handyman LLC provides eviction and rental property cleanouts for landlords, property managers, and owners in Port Huron and across St. Clair and Macomb counties, including removal of unwanted furniture and belongings and general debris. Cleanouts are physical work done after a property has been legally vacated. We don't handle legal eviction proceedings. Once the property is cleared, repairs, painting, flooring, and general upkeep can follow with the same contractor.",
+    extraFaqs: [
+      {
+        q: "How do I request a cleanout estimate?",
+        a: `${BUSINESS_CALL_TEXT}, or use the estimate form. Tell us the type of property, roughly how much needs to be removed, and where it is. Pricing depends on the size of the job.`,
+      },
+      {
+        q: "Do you work with property managers on multiple units?",
+        a: "Landlords and property managers are welcome to call about one-time cleanouts or ongoing turnover work. Describe the properties and what you need.",
+      },
+    ],
+    related: ["painting", "propertyMaintenance", "handyman"],
   },
 };

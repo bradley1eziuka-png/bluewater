@@ -4,6 +4,8 @@ import { siteConfig } from "@/config";
 import {
   BUSINESS_EMAIL,
   BUSINESS_NAME,
+  BUSINESS_ALT_PHONE,
+  BUSINESS_ALT_PHONE_TEL,
   BUSINESS_PHONE,
   BUSINESS_PHONE_TEL,
   COPY,
@@ -120,6 +122,15 @@ export function Footer() {
               <Phone className="size-4 text-accent" />
               {BUSINESS_PHONE}
             </a>
+            {BUSINESS_ALT_PHONE && (
+              <a
+                href={BUSINESS_ALT_PHONE_TEL}
+                className="mt-3 flex items-center gap-2.5 text-sm font-medium text-white/80 transition-colors hover:text-accent"
+              >
+                <Phone className="size-4 text-accent" />
+                Alternate Phone: {BUSINESS_ALT_PHONE}
+              </a>
+            )}
             <ContactDetails />
           </div>
 

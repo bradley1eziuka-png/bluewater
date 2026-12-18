@@ -3,7 +3,13 @@ import { CheckCircle2, Info, Phone } from "lucide-react";
 
 import { FORM_IS_DEMO, submitEstimate } from "@/lib/form-submit";
 import { siteConfig } from "@/config";
-import { BUSINESS_EMAIL, BUSINESS_PHONE, BUSINESS_PHONE_TEL } from "@/lib/site-config";
+import {
+  BUSINESS_ALT_PHONE,
+  BUSINESS_ALT_PHONE_TEL,
+  BUSINESS_EMAIL,
+  BUSINESS_PHONE,
+  BUSINESS_PHONE_TEL,
+} from "@/lib/site-config";
 import { SERVICE_LIST } from "@/lib/services-data";
 import { ctaButton } from "./buttons";
 
@@ -105,6 +111,18 @@ export function EstimateFormCard({ id, className }: { id?: string; className?: s
             <a href={BUSINESS_PHONE_TEL} className="font-semibold text-primary hover:text-link">
               {BUSINESS_PHONE}
             </a>
+            {BUSINESS_ALT_PHONE && (
+              <>
+                {", "}
+                <a
+                  href={BUSINESS_ALT_PHONE_TEL}
+                  className="font-semibold text-primary hover:text-link"
+                >
+                  {BUSINESS_ALT_PHONE}
+                </a>{" "}
+                (Alternate Phone)
+              </>
+            )}
             {BUSINESS_EMAIL && (
               <>
                 {" "}
@@ -144,6 +162,17 @@ export function EstimateFormCard({ id, className }: { id?: string; className?: s
             <a href={BUSINESS_PHONE_TEL} className="font-semibold text-primary hover:text-link">
               Call {BUSINESS_PHONE}
             </a>
+            {BUSINESS_ALT_PHONE && (
+              <>
+                {" or "}
+                <a
+                  href={BUSINESS_ALT_PHONE_TEL}
+                  className="font-semibold text-primary hover:text-link"
+                >
+                  {BUSINESS_ALT_PHONE}
+                </a>
+              </>
+            )}
           </p>
           <button
             type="button"
@@ -308,6 +337,14 @@ export function EstimateFormCard({ id, className }: { id?: string; className?: s
               <a href={BUSINESS_PHONE_TEL} className="underline">
                 {BUSINESS_PHONE}
               </a>
+              {BUSINESS_ALT_PHONE && (
+                <>
+                  {" or "}
+                  <a href={BUSINESS_ALT_PHONE_TEL} className="underline">
+                    {BUSINESS_ALT_PHONE}
+                  </a>
+                </>
+              )}
               .
             </p>
           )}

@@ -16,9 +16,11 @@ import { Route as ServicesBathroomRemodelingRouteImport } from './routes/service
 import { Route as ServicesConcreteMasonryRouteImport } from './routes/services.concrete-masonry'
 import { Route as ServicesDecksFencesRouteImport } from './routes/services.decks-fences'
 import { Route as ServicesDrywallTrimRouteImport } from './routes/services.drywall-trim'
+import { Route as ServicesEvictionCleanoutsRouteImport } from './routes/services.eviction-cleanouts'
 import { Route as ServicesFlooringRouteImport } from './routes/services.flooring'
 import { Route as ServicesGeneralHandymanServicesRouteImport } from './routes/services.general-handyman-services'
 import { Route as ServicesKitchenRemodelingRouteImport } from './routes/services.kitchen-remodeling'
+import { Route as ServicesPaintingRouteImport } from './routes/services.painting'
 import { Route as ServicesPropertyMaintenanceRouteImport } from './routes/services.property-maintenance'
 import { Route as ServicesRoofingRouteImport } from './routes/services.roofing'
 import { Route as ServicesSidingRouteImport } from './routes/services.siding'
@@ -61,6 +63,12 @@ const ServicesDrywallTrimRoute = ServicesDrywallTrimRouteImport.update({
   path: '/services/drywall-trim',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesEvictionCleanoutsRoute =
+  ServicesEvictionCleanoutsRouteImport.update({
+    id: '/services/eviction-cleanouts',
+    path: '/services/eviction-cleanouts',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ServicesFlooringRoute = ServicesFlooringRouteImport.update({
   id: '/services/flooring',
   path: '/services/flooring',
@@ -78,6 +86,11 @@ const ServicesKitchenRemodelingRoute =
     path: '/services/kitchen-remodeling',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ServicesPaintingRoute = ServicesPaintingRouteImport.update({
+  id: '/services/painting',
+  path: '/services/painting',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicesPropertyMaintenanceRoute =
   ServicesPropertyMaintenanceRouteImport.update({
     id: '/services/property-maintenance',
@@ -109,9 +122,11 @@ export interface FileRoutesByFullPath {
   '/services/concrete-masonry': typeof ServicesConcreteMasonryRoute
   '/services/decks-fences': typeof ServicesDecksFencesRoute
   '/services/drywall-trim': typeof ServicesDrywallTrimRoute
+  '/services/eviction-cleanouts': typeof ServicesEvictionCleanoutsRoute
   '/services/flooring': typeof ServicesFlooringRoute
   '/services/general-handyman-services': typeof ServicesGeneralHandymanServicesRoute
   '/services/kitchen-remodeling': typeof ServicesKitchenRemodelingRoute
+  '/services/painting': typeof ServicesPaintingRoute
   '/services/property-maintenance': typeof ServicesPropertyMaintenanceRoute
   '/services/roofing': typeof ServicesRoofingRoute
   '/services/siding': typeof ServicesSidingRoute
@@ -125,9 +140,11 @@ export interface FileRoutesByTo {
   '/services/concrete-masonry': typeof ServicesConcreteMasonryRoute
   '/services/decks-fences': typeof ServicesDecksFencesRoute
   '/services/drywall-trim': typeof ServicesDrywallTrimRoute
+  '/services/eviction-cleanouts': typeof ServicesEvictionCleanoutsRoute
   '/services/flooring': typeof ServicesFlooringRoute
   '/services/general-handyman-services': typeof ServicesGeneralHandymanServicesRoute
   '/services/kitchen-remodeling': typeof ServicesKitchenRemodelingRoute
+  '/services/painting': typeof ServicesPaintingRoute
   '/services/property-maintenance': typeof ServicesPropertyMaintenanceRoute
   '/services/roofing': typeof ServicesRoofingRoute
   '/services/siding': typeof ServicesSidingRoute
@@ -142,9 +159,11 @@ export interface FileRoutesById {
   '/services/concrete-masonry': typeof ServicesConcreteMasonryRoute
   '/services/decks-fences': typeof ServicesDecksFencesRoute
   '/services/drywall-trim': typeof ServicesDrywallTrimRoute
+  '/services/eviction-cleanouts': typeof ServicesEvictionCleanoutsRoute
   '/services/flooring': typeof ServicesFlooringRoute
   '/services/general-handyman-services': typeof ServicesGeneralHandymanServicesRoute
   '/services/kitchen-remodeling': typeof ServicesKitchenRemodelingRoute
+  '/services/painting': typeof ServicesPaintingRoute
   '/services/property-maintenance': typeof ServicesPropertyMaintenanceRoute
   '/services/roofing': typeof ServicesRoofingRoute
   '/services/siding': typeof ServicesSidingRoute
@@ -160,9 +179,11 @@ export interface FileRouteTypes {
     | '/services/concrete-masonry'
     | '/services/decks-fences'
     | '/services/drywall-trim'
+    | '/services/eviction-cleanouts'
     | '/services/flooring'
     | '/services/general-handyman-services'
     | '/services/kitchen-remodeling'
+    | '/services/painting'
     | '/services/property-maintenance'
     | '/services/roofing'
     | '/services/siding'
@@ -176,9 +197,11 @@ export interface FileRouteTypes {
     | '/services/concrete-masonry'
     | '/services/decks-fences'
     | '/services/drywall-trim'
+    | '/services/eviction-cleanouts'
     | '/services/flooring'
     | '/services/general-handyman-services'
     | '/services/kitchen-remodeling'
+    | '/services/painting'
     | '/services/property-maintenance'
     | '/services/roofing'
     | '/services/siding'
@@ -192,9 +215,11 @@ export interface FileRouteTypes {
     | '/services/concrete-masonry'
     | '/services/decks-fences'
     | '/services/drywall-trim'
+    | '/services/eviction-cleanouts'
     | '/services/flooring'
     | '/services/general-handyman-services'
     | '/services/kitchen-remodeling'
+    | '/services/painting'
     | '/services/property-maintenance'
     | '/services/roofing'
     | '/services/siding'
@@ -209,9 +234,11 @@ export interface RootRouteChildren {
   ServicesConcreteMasonryRoute: typeof ServicesConcreteMasonryRoute
   ServicesDecksFencesRoute: typeof ServicesDecksFencesRoute
   ServicesDrywallTrimRoute: typeof ServicesDrywallTrimRoute
+  ServicesEvictionCleanoutsRoute: typeof ServicesEvictionCleanoutsRoute
   ServicesFlooringRoute: typeof ServicesFlooringRoute
   ServicesGeneralHandymanServicesRoute: typeof ServicesGeneralHandymanServicesRoute
   ServicesKitchenRemodelingRoute: typeof ServicesKitchenRemodelingRoute
+  ServicesPaintingRoute: typeof ServicesPaintingRoute
   ServicesPropertyMaintenanceRoute: typeof ServicesPropertyMaintenanceRoute
   ServicesRoofingRoute: typeof ServicesRoofingRoute
   ServicesSidingRoute: typeof ServicesSidingRoute
@@ -269,6 +296,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesDrywallTrimRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/eviction-cleanouts': {
+      id: '/services/eviction-cleanouts'
+      path: '/services/eviction-cleanouts'
+      fullPath: '/services/eviction-cleanouts'
+      preLoaderRoute: typeof ServicesEvictionCleanoutsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services/flooring': {
       id: '/services/flooring'
       path: '/services/flooring'
@@ -288,6 +322,13 @@ declare module '@tanstack/react-router' {
       path: '/services/kitchen-remodeling'
       fullPath: '/services/kitchen-remodeling'
       preLoaderRoute: typeof ServicesKitchenRemodelingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/painting': {
+      id: '/services/painting'
+      path: '/services/painting'
+      fullPath: '/services/painting'
+      preLoaderRoute: typeof ServicesPaintingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services/property-maintenance': {
@@ -329,9 +370,11 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesConcreteMasonryRoute: ServicesConcreteMasonryRoute,
   ServicesDecksFencesRoute: ServicesDecksFencesRoute,
   ServicesDrywallTrimRoute: ServicesDrywallTrimRoute,
+  ServicesEvictionCleanoutsRoute: ServicesEvictionCleanoutsRoute,
   ServicesFlooringRoute: ServicesFlooringRoute,
   ServicesGeneralHandymanServicesRoute: ServicesGeneralHandymanServicesRoute,
   ServicesKitchenRemodelingRoute: ServicesKitchenRemodelingRoute,
+  ServicesPaintingRoute: ServicesPaintingRoute,
   ServicesPropertyMaintenanceRoute: ServicesPropertyMaintenanceRoute,
   ServicesRoofingRoute: ServicesRoofingRoute,
   ServicesSidingRoute: ServicesSidingRoute,

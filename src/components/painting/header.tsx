@@ -3,7 +3,14 @@ import { useRouterState } from "@tanstack/react-router";
 import { ChevronDown, Menu, Phone, X } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import { BUSINESS_NAME, BUSINESS_PHONE, BUSINESS_PHONE_TEL, LOGO } from "@/lib/site-config";
+import {
+  BUSINESS_ALT_PHONE,
+  BUSINESS_ALT_PHONE_TEL,
+  BUSINESS_NAME,
+  BUSINESS_PHONE,
+  BUSINESS_PHONE_TEL,
+  LOGO,
+} from "@/lib/site-config";
 import { SERVICE_LIST } from "@/lib/services-data";
 import { ctaButton } from "./buttons";
 import { Logo } from "./logo";
@@ -126,16 +133,29 @@ export function Header() {
         </nav>
 
         <div className="hidden items-center gap-5 lg:flex">
-          <a
-            href={BUSINESS_PHONE_TEL}
-            className={cn(
-              "flex items-center gap-2 text-sm font-semibold transition-colors",
-              solid ? "text-primary hover:text-link" : "text-white hover:text-accent",
+          <div className="flex flex-col items-start gap-0.5">
+            <a
+              href={BUSINESS_PHONE_TEL}
+              className={cn(
+                "flex items-center gap-2 text-sm font-semibold transition-colors",
+                solid ? "text-primary hover:text-link" : "text-white hover:text-accent",
+              )}
+            >
+              <Phone className={cn("size-4", solid ? "text-link" : "text-accent")} />
+              {BUSINESS_PHONE}
+            </a>
+            {BUSINESS_ALT_PHONE && (
+              <a
+                href={BUSINESS_ALT_PHONE_TEL}
+                className={cn(
+                  "hidden whitespace-nowrap pl-6 text-xs font-medium transition-colors xl:block",
+                  solid ? "text-foreground/70 hover:text-link" : "text-white/75 hover:text-accent",
+                )}
+              >
+                Alternate Phone: {BUSINESS_ALT_PHONE}
+              </a>
             )}
-          >
-            <Phone className={cn("size-4", solid ? "text-link" : "text-accent")} />
-            {BUSINESS_PHONE}
-          </a>
+          </div>
           <a href="/#estimate" className={ctaButton({ variant: "gold", size: "sm" })}>
             Request an Estimate
           </a>
@@ -247,6 +267,18 @@ export function Header() {
                 <Phone className="size-5 text-link" />
                 {BUSINESS_PHONE}
               </a>
+              {BUSINESS_ALT_PHONE && (
+                <a
+                  href={BUSINESS_ALT_PHONE_TEL}
+                  className="mt-2 flex items-center justify-center gap-2 rounded-lg border border-border bg-secondary py-3 text-[0.95rem] font-semibold text-primary"
+                >
+                  <Phone className="size-4 text-link" />
+                  <span>
+                    <span className="font-medium text-muted-foreground">Alternate Phone: </span>
+                    {BUSINESS_ALT_PHONE}
+                  </span>
+                </a>
+              )}
               <a
                 href="/#estimate"
                 onClick={() => setOpen(false)}
