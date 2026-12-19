@@ -32,14 +32,14 @@ const REASONS = [
 export function WhyChooseUs() {
   return (
     <section id="why-choose-us" className="section-pad scroll-mt-24 bg-secondary/40">
-      <div className="mx-auto max-w-6xl px-6">
+      <div data-reveal-group className="mx-auto max-w-6xl px-6">
         <SectionHeading
           eyebrow="Why Choose Us"
           title="Your Local Handyman & Remodeling Contractor in the Blue Water Area"
           description="Working with one experienced contractor for repairs, remodeling, and maintenance keeps your property projects simple."
         />
 
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+        <div data-reveal-group className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
           {REASONS.map((reason) => {
             const Icon = reason.icon;
             return (

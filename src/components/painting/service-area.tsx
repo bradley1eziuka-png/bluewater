@@ -14,14 +14,14 @@ export function ServiceArea() {
 
   return (
     <section id="service-area" className="section-pad scroll-mt-24 bg-background">
-      <div className="mx-auto max-w-4xl px-6">
+      <div data-reveal-group className="mx-auto max-w-4xl px-6">
         <SectionHeading
           eyebrow="Service Area"
           title="Handyman & Remodeling Services Throughout the Blue Water Area"
           description="Based in Port Huron, Michigan, Blue Water Handyman LLC serves homeowners, landlords, and businesses throughout St. Clair County and Macomb County, from household repairs in Marysville to remodeling in Fort Gratiot and commercial property maintenance across the region."
         />
 
-        <ul className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <ul data-reveal-group className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4">
           {areas.map((area) => {
             const path = area === "Port Huron" ? undefined : areaPathFor(area);
             return (

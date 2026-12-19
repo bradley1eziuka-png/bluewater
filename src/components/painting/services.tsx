@@ -11,14 +11,14 @@ const MORE = SERVICE_LIST.slice(6);
 export function Services() {
   return (
     <section id="services" className="section-pad scroll-mt-24 bg-background">
-      <div className="mx-auto max-w-6xl px-6">
+      <div data-reveal-group className="mx-auto max-w-6xl px-6">
         <SectionHeading
           eyebrow="What We Do"
           title="Handyman, Home Remodeling & Property Improvement Services"
           description="Whether it is a repair that has been on your list for months or a full remodel, Blue Water Handyman LLC handles residential and commercial work in Port Huron and across the Blue Water area. Choose a service to see the work we do, what shapes the estimate, and how to get started."
         />
 
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+        <div data-reveal-group className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
           {FEATURED.map((service) => {
             const photo = service.photo;
             return (
@@ -93,7 +93,7 @@ export function Services() {
             <p className="text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
               Also Available
             </p>
-            <ul className="mt-5 flex flex-wrap justify-center gap-3">
+            <ul data-reveal-group className="mt-5 flex flex-wrap justify-center gap-3">
               {MORE.map((service) => (
                 <li key={service.slug}>
                   <a

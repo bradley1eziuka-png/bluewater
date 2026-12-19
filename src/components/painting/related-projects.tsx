@@ -22,13 +22,13 @@ export function RelatedProjects({
 
   return (
     <section className="section-pad bg-secondary/40">
-      <div className="mx-auto max-w-6xl px-6">
+      <div data-reveal-group className="mx-auto max-w-6xl px-6">
         <SectionHeading
           eyebrow="Our Work"
           title={`Recent ${title} Projects`}
           description="Real photos from Blue Water Handyman LLC projects. Open any project to see more."
         />
-        <ul className="mt-12 flex flex-wrap justify-center gap-6">
+        <ul data-reveal-group className="mt-12 flex flex-wrap justify-center gap-6">
           {projects.map((p) => {
             const cover = p.images[0]!;
             return (

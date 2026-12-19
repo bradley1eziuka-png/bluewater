@@ -110,7 +110,10 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
 
       {/* ── Explanation ──────────────────────────────────────────────── */}
       <section className="section-pad bg-background">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-2 lg:gap-16">
+        <div
+          data-reveal-group
+          className="mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-2 lg:gap-16"
+        >
           <div>
             <SectionHeading align="left" eyebrow="The Service" title={service.explanation.title} />
             <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
@@ -172,13 +175,13 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
 
       {/* ── Planning: why people call, work provided, what shapes the estimate ─── */}
       <section className="section-pad bg-secondary/40">
-        <div className="mx-auto max-w-6xl px-6">
+        <div data-reveal-group className="mx-auto max-w-6xl px-6">
           <SectionHeading
             eyebrow="Planning Your Project"
             title={`What to Know Before You Call About ${service.title}`}
             description="The most common reasons people reach out, the work we provide, and what shapes the scope and estimate."
           />
-          <div className="mt-14 grid gap-6 lg:grid-cols-3 lg:gap-8">
+          <div data-reveal-group className="mt-14 grid gap-6 lg:grid-cols-3 lg:gap-8">
             {[
               { title: "Common Reasons to Call", items: service.problems },
               { title: "Work We Provide", items: service.includes },
@@ -222,13 +225,13 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
 
       {/* ── Benefits ─────────────────────────────────────────────────── */}
       <section className="section-pad bg-secondary/40">
-        <div className="mx-auto max-w-6xl px-6">
+        <div data-reveal-group className="mx-auto max-w-6xl px-6">
           <SectionHeading
             eyebrow="Why Blue Water"
             title={`${service.title} With Blue Water Handyman`}
             description="Family-owned, with 35 years of hands-on experience, serving homes and commercial properties across St. Clair and Macomb counties."
           />
-          <div className="mt-14 grid gap-6 sm:grid-cols-3 lg:gap-8">
+          <div data-reveal-group className="mt-14 grid gap-6 sm:grid-cols-3 lg:gap-8">
             {service.benefits.map((benefit) => (
               <div
                 key={benefit.title}
@@ -251,7 +254,7 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
 
       {/* ── Process ──────────────────────────────────────────────────── */}
       <section className="section-pad bg-background">
-        <div className="mx-auto max-w-6xl px-6">
+        <div data-reveal-group className="mx-auto max-w-6xl px-6">
           <SectionHeading
             eyebrow="How It Works"
             title="Getting Started With Your Project"
@@ -262,7 +265,7 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
               className="absolute left-0 right-0 top-7 hidden h-px bg-border lg:block"
               aria-hidden
             />
-            <div className="grid gap-10 sm:grid-cols-3 sm:gap-8">
+            <div data-reveal-group className="grid gap-10 sm:grid-cols-3 sm:gap-8">
               {service.process.map((step) => (
                 <div
                   key={step.number}
@@ -286,13 +289,13 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
 
       {service.gallery.length > 0 && (
         <section className="section-pad bg-secondary/40">
-          <div className="mx-auto max-w-6xl px-6">
+          <div data-reveal-group className="mx-auto max-w-6xl px-6">
             <SectionHeading
               eyebrow="Our Work"
               title="From the Job Site"
               description="Work-in-progress photos from Blue Water Handyman LLC projects."
             />
-            <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:gap-8">
+            <div data-reveal-group className="mt-14 grid gap-6 sm:grid-cols-2 lg:gap-8">
               {service.gallery.map((item, i) => (
                 <figure
                   key={`${item.label}-${i}`}
@@ -337,13 +340,13 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
 
       {/* ── FAQ ──────────────────────────────────────────────────────── */}
       <section className="section-pad bg-background">
-        <div className="mx-auto max-w-3xl px-6">
+        <div data-reveal-group className="mx-auto max-w-3xl px-6">
           <SectionHeading
             eyebrow="Questions & Answers"
             title={`${service.title} Questions`}
             description="Straightforward answers to help you feel ready to start your project."
           />
-          <Accordion type="single" collapsible className="mt-12 space-y-4">
+          <Accordion data-reveal-group type="single" collapsible className="mt-12 space-y-4">
             {service.faqs.map((faq, i) => (
               <AccordionItem
                 key={faq.q}
@@ -368,11 +371,11 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
       {/* ── Related services ─────────────────────────────────────────── */}
       {service.related.length > 0 && (
         <section className="bg-secondary/40 pb-16 pt-4">
-          <div className="mx-auto max-w-4xl px-6">
+          <div data-reveal-group className="mx-auto max-w-4xl px-6">
             <p className="text-center text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
               Related Services
             </p>
-            <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+            <ul data-reveal-group className="mt-6 grid gap-4 sm:grid-cols-2">
               {service.related.map((key) => {
                 const rel = SERVICES[key];
                 return (
@@ -419,7 +422,10 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
           )}
           <div className="absolute inset-0 bg-linear-to-t from-primary via-primary/90 to-primary/75" />
         </div>
-        <div className="mx-auto max-w-4xl px-6 py-20 text-center sm:py-24 lg:py-28">
+        <div
+          data-reveal-group
+          className="mx-auto max-w-4xl px-6 py-20 text-center sm:py-24 lg:py-28"
+        >
           <h2 className="font-display text-balance text-3xl font-semibold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
             Tell Us About Your Project
           </h2>

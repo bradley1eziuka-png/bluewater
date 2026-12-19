@@ -63,7 +63,7 @@ export function ProjectGallery() {
   }, []);
 
   return (
-    <div>
+    <div data-reveal-group>
       <div
         role="group"
         aria-label="Filter projects"
@@ -90,7 +90,7 @@ export function ProjectGallery() {
         ))}
       </div>
 
-      <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+      <ul data-reveal-group className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
         {shown.slice(0, visible).map((p, i) => {
           const cover = p.images[0]!;
           return (
@@ -165,7 +165,7 @@ export function ProjectGallery() {
       )}
 
       {(filter === "all" || filter === "before-after") && pairs.length > 0 && (
-        <section className="mt-20" aria-labelledby="before-after-heading">
+        <section data-reveal-group className="mt-20" aria-labelledby="before-after-heading">
           <h2
             id="before-after-heading"
             className="text-center font-display text-2xl font-semibold tracking-tight text-primary sm:text-3xl"
@@ -175,7 +175,7 @@ export function ProjectGallery() {
           <p className="mx-auto mt-3 max-w-2xl text-center text-muted-foreground">
             Side-by-side photos of the same space at different stages of the work.
           </p>
-          <div className="mx-auto mt-10 grid max-w-4xl gap-14">
+          <div data-reveal-group className="mx-auto mt-10 grid max-w-4xl gap-14">
             {pairs.map((p) => (
               <div key={p.id}>
                 <h3 className="mb-4 text-center font-display text-lg font-semibold text-primary">

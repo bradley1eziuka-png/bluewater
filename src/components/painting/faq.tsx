@@ -10,14 +10,14 @@ import { SectionHeading } from "./section-heading";
 export function Faq() {
   return (
     <section className="section-pad scroll-mt-24 bg-secondary/40">
-      <div className="mx-auto max-w-3xl px-6">
+      <div data-reveal-group className="mx-auto max-w-3xl px-6">
         <SectionHeading
           eyebrow="Questions & Answers"
           title="Frequently Asked Questions"
           description="Straightforward answers to help you feel ready to start your project."
         />
 
-        <Accordion type="single" collapsible className="mt-12 space-y-4">
+        <Accordion data-reveal-group type="single" collapsible className="mt-12 space-y-4">
           {COPY.faqs.map((faq, i) => (
             <AccordionItem
               key={faq.q}

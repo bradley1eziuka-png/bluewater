@@ -7,13 +7,14 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { BUSINESS_NAME } from "../lib/site-config";
 import { siteConfig } from "../config";
 import { HOME_DESCRIPTION, HOME_TITLE, localBusinessJsonLd } from "../lib/seo";
 import { brandColorCss } from "../lib/brand";
+import { REVEAL_BOOT_SCRIPT, initReveal } from "../lib/reveal";
 
 function NotFoundComponent() {
   return (
@@ -100,7 +101,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
     ],
-    scripts: [{ type: "application/ld+json", children: localBusinessJsonLd() }],
+    scripts: [
+      { children: REVEAL_BOOT_SCRIPT },
+      { type: "application/ld+json", children: localBusinessJsonLd() },
+    ],
     styles: brandColorCss() ? [{ children: brandColorCss() }] : [],
   }),
   shellComponent: RootShell,
@@ -111,7 +115,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
@@ -125,6 +129,7 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  useEffect(() => initReveal(), []);
 
   return (
     <QueryClientProvider client={queryClient}>

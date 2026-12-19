@@ -67,7 +67,7 @@ function AreaHero({ eyebrow, title, lead }: { eyebrow: string; title: string; le
 
 function FaqList({ faqs }: { faqs: { q: string; a: string }[] }) {
   return (
-    <Accordion type="single" collapsible className="mt-12 space-y-4">
+    <Accordion data-reveal-group type="single" collapsible className="mt-12 space-y-4">
       {faqs.map((faq, i) => (
         <AccordionItem
           key={faq.q}
@@ -92,7 +92,7 @@ function FaqList({ faqs }: { faqs: { q: string; a: string }[] }) {
 function ContactCta({ place }: { place?: string }) {
   return (
     <section className="section-pad bg-primary">
-      <div className="mx-auto max-w-3xl px-6 text-center">
+      <div data-reveal-group className="mx-auto max-w-3xl px-6 text-center">
         <h2 className="font-display text-balance text-3xl font-semibold leading-tight tracking-tight text-white sm:text-4xl">
           {place ? `Planning a Project in ${place}?` : "Planning a Project?"}
         </h2>
@@ -140,7 +140,7 @@ export function CityPage({ city }: { city: AreaCity }) {
       <AreaHero eyebrow={`Serving ${city.name}, MI`} title={city.h1} lead={city.geography} />
 
       <section className="section-pad bg-background">
-        <div className="mx-auto max-w-3xl px-6">
+        <div data-reveal-group className="mx-auto max-w-3xl px-6">
           <p className="text-lg leading-relaxed text-muted-foreground">{city.intro}</p>
           <p className="mt-5 text-base leading-relaxed text-muted-foreground">
             {city.businessNote}
@@ -149,13 +149,13 @@ export function CityPage({ city }: { city: AreaCity }) {
       </section>
 
       <section className="section-pad bg-secondary/40">
-        <div className="mx-auto max-w-6xl px-6">
+        <div data-reveal-group className="mx-auto max-w-6xl px-6">
           <SectionHeading
             eyebrow="What We Do"
             title={`Projects We Take On in ${city.name}`}
             description="Each service has its own page with the details of the work and common questions."
           />
-          <div className="mt-14 grid gap-6 lg:grid-cols-3 lg:gap-8">
+          <div data-reveal-group className="mt-14 grid gap-6 lg:grid-cols-3 lg:gap-8">
             {city.highlights.map((h) => (
               <div
                 key={h.title}
@@ -187,7 +187,7 @@ export function CityPage({ city }: { city: AreaCity }) {
       </section>
 
       <section className="section-pad bg-background">
-        <div className="mx-auto max-w-3xl px-6">
+        <div data-reveal-group className="mx-auto max-w-3xl px-6">
           <SectionHeading
             eyebrow="How It Works"
             title={`Getting Started in ${city.name}`}
@@ -214,7 +214,7 @@ export function CityPage({ city }: { city: AreaCity }) {
       </section>
 
       <section className="section-pad bg-secondary/40">
-        <div className="mx-auto max-w-3xl px-6">
+        <div data-reveal-group className="mx-auto max-w-3xl px-6">
           <SectionHeading
             eyebrow="Questions & Answers"
             title={`${city.name} Customer Questions`}
@@ -227,11 +227,11 @@ export function CityPage({ city }: { city: AreaCity }) {
       <ContactCta place={city.name} />
 
       <section className="bg-background py-12">
-        <div className="mx-auto max-w-3xl px-6 text-center">
+        <div data-reveal-group className="mx-auto max-w-3xl px-6 text-center">
           <p className="text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
             Also Serving
           </p>
-          <ul className="mt-5 flex flex-wrap justify-center gap-3">
+          <ul data-reveal-group className="mt-5 flex flex-wrap justify-center gap-3">
             <li>
               <a
                 href="/"
@@ -299,14 +299,14 @@ export function ServiceAreasHub() {
       />
 
       <section className="section-pad bg-background">
-        <div className="mx-auto max-w-4xl px-6">
+        <div data-reveal-group className="mx-auto max-w-4xl px-6">
           <p className="text-lg leading-relaxed text-muted-foreground">
             Our primary service area is St. Clair County, with Macomb County as an additional
             market. Owner Leonard “Lenny” Davis has 35 years of hands-on experience, and the same
             business handles repairs, remodeling, construction and property maintenance, so one call
             can cover everything on your list.
           </p>
-          <div className="mt-12 grid gap-8 md:grid-cols-2">
+          <div data-reveal-group className="mt-12 grid gap-8 md:grid-cols-2">
             {AREA_GROUPS.map((g) => (
               <div
                 key={g.county}
@@ -316,7 +316,7 @@ export function ServiceAreasHub() {
                   {g.county}
                 </h2>
                 <p className="mt-2 text-sm text-muted-foreground">{g.blurb}</p>
-                <ul className="mt-5 grid gap-2.5 sm:grid-cols-2">
+                <ul data-reveal-group className="mt-5 grid gap-2.5 sm:grid-cols-2">
                   {g.cities.map((name) => {
                     const path = areaPathFor(name);
                     return (
@@ -347,13 +347,13 @@ export function ServiceAreasHub() {
       </section>
 
       <section className="section-pad bg-secondary/40">
-        <div className="mx-auto max-w-4xl px-6">
+        <div data-reveal-group className="mx-auto max-w-4xl px-6">
           <SectionHeading
             eyebrow="Services"
             title="Services Available Across Our Service Area"
             description="Every service below is available to homeowners, landlords and businesses in the communities above."
           />
-          <ul className="mt-10 grid gap-3 sm:grid-cols-2">
+          <ul data-reveal-group className="mt-10 grid gap-3 sm:grid-cols-2">
             {SERVICE_LIST.map((s) => (
               <li key={s.key}>
                 <a
@@ -370,7 +370,7 @@ export function ServiceAreasHub() {
       </section>
 
       <section className="section-pad bg-background">
-        <div className="mx-auto max-w-3xl px-6">
+        <div data-reveal-group className="mx-auto max-w-3xl px-6">
           <SectionHeading
             eyebrow="Questions & Answers"
             title="Service Area Questions"

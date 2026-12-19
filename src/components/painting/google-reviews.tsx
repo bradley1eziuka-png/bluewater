@@ -62,7 +62,7 @@ export function GoogleReviews() {
 
   return (
     <section id="reviews" className="section-pad scroll-mt-24 bg-white">
-      <div className="mx-auto max-w-6xl px-6">
+      <div data-reveal-group className="mx-auto max-w-6xl px-6">
         <SectionHeading
           eyebrow="Customer Reviews"
           title="What Customers Say About Blue Water Handyman LLC"
@@ -78,7 +78,10 @@ export function GoogleReviews() {
           </p>
         )}
 
-        <ul className="mx-auto mt-12 flex flex-wrap justify-center gap-6 lg:gap-8">
+        <ul
+          data-reveal-group
+          className="mx-auto mt-12 flex flex-wrap justify-center gap-6 lg:gap-8"
+        >
           {approved.map((review) => (
             <li
               key={`${review.author}-${review.text.slice(0, 24)}`}

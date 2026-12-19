@@ -18,7 +18,7 @@ import { ctaButton } from "./buttons";
 export function ContactSection() {
   return (
     <section id="contact" className="section-pad scroll-mt-24 bg-background">
-      <div className="mx-auto max-w-4xl px-6 text-center">
+      <div data-reveal-group className="mx-auto max-w-4xl px-6 text-center">
         <SectionHeading
           eyebrow="Contact"
           title="Let's Talk About Your Project"

@@ -24,7 +24,7 @@ const STEPS = [
 export function Process() {
   return (
     <section className="section-pad bg-secondary/40">
-      <div className="mx-auto max-w-6xl px-6">
+      <div data-reveal-group className="mx-auto max-w-6xl px-6">
         <SectionHeading
           eyebrow="How It Works"
           title="Getting Started With Your Handyman or Remodeling Project"
@@ -36,7 +36,7 @@ export function Process() {
             className="absolute left-0 right-0 top-7 hidden h-px bg-border lg:block"
             aria-hidden
           />
-          <div className="grid gap-10 sm:grid-cols-3 sm:gap-8">
+          <div data-reveal-group className="grid gap-10 sm:grid-cols-3 sm:gap-8">
             {STEPS.map((step) => (
               <div
                 key={step.number}

@@ -7,7 +7,10 @@ import { ctaButton } from "./buttons";
 export function Trust() {
   return (
     <section className="section-pad bg-background">
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-2 lg:gap-16">
+      <div
+        data-reveal-group
+        className="mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-2 lg:gap-16"
+      >
         <div className="relative">
           {/* Logo panel: navy matches the logo artwork's own background so it blends seamlessly. */}
           <div className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-3xl border border-border bg-[#000616] p-8 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.35)] sm:p-10">

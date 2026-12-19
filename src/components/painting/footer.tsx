@@ -192,6 +192,14 @@ export function Footer() {
           <p className="text-xs text-white/55">
             Handyman & Remodeling · St. Clair & Macomb Counties, MI
           </p>
+          <a
+            href="https://getarclo.com"
+            target="_blank"
+            rel="noopener"
+            className="text-xs text-white/55 transition-colors hover:text-accent"
+          >
+            Website by Arclo
+          </a>
         </div>
       </div>
     </footer>

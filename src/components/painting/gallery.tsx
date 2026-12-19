@@ -9,14 +9,14 @@ import { SectionHeading } from "./section-heading";
 export function Gallery() {
   return (
     <section id="our-work" className="section-pad scroll-mt-24 bg-background">
-      <div className="mx-auto max-w-6xl px-6">
+      <div data-reveal-group className="mx-auto max-w-6xl px-6">
         <SectionHeading
           eyebrow="Our Work"
           title="Quality Craftsmanship Across St. Clair County"
           description="Real remodeling, repair and construction projects from Blue Water Handyman LLC, from everyday home improvements to larger renovations. Many photos show work in progress."
         />
 
-        <ul className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+        <ul data-reveal-group className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
           {HOME_SHOWCASE.map((p) => {
             const cover = p.images[0]!;
             return (

@@ -55,7 +55,7 @@ function OurWorkPage() {
       </section>
 
       <section className="section-pad bg-background">
-        <div className="mx-auto max-w-6xl px-6">
+        <div data-reveal-group className="mx-auto max-w-6xl px-6">
           <ProjectGallery />
           <ProjectIndex />
 
@@ -83,7 +83,7 @@ function OurWorkPage() {
       </section>
 
       <section className="section-pad bg-secondary/40">
-        <div className="mx-auto max-w-3xl px-6 text-center">
+        <div data-reveal-group className="mx-auto max-w-3xl px-6 text-center">
           <SectionHeading
             eyebrow="Get Started"
             title="Ready to Start Your Next Project?"

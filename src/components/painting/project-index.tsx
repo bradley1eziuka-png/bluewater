@@ -6,13 +6,17 @@ import { SectionHeading } from "./section-heading";
 // descriptions and service links are readable without pressing "Load More". No images are loaded.
 export function ProjectIndex() {
   return (
-    <section className="mt-24" aria-labelledby="project-index-heading">
+    <section data-reveal-group className="mt-24" aria-labelledby="project-index-heading">
       <SectionHeading
         eyebrow="Project Index"
         title="All Projects at a Glance"
         description="A quick overview of every project in our gallery. Select a project to open its photos."
       />
-      <ul id="project-index-heading" className="mx-auto mt-12 grid max-w-5xl gap-4 sm:grid-cols-2">
+      <ul
+        data-reveal-group
+        id="project-index-heading"
+        className="mx-auto mt-12 grid max-w-5xl gap-4 sm:grid-cols-2"
+      >
         {PROJECTS.map((p) => (
           <li
             key={p.id}
