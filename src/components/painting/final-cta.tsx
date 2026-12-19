@@ -6,6 +6,7 @@ import {
   BUSINESS_PHONE,
   BUSINESS_PHONE_TEL,
   COPY,
+  CTA_PRIMARY,
 } from "@/lib/site-config";
 import { IMAGES } from "@/lib/site-images";
 import { ctaButton } from "./buttons";
@@ -36,7 +37,7 @@ export function FinalCta() {
 
         <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <a href="/#estimate" className={ctaButton({ variant: "gold", size: "lg" })}>
-            Request an Estimate
+            {CTA_PRIMARY}
             <ArrowRight className="size-4" />
           </a>
           <a

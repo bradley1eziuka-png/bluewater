@@ -256,3 +256,11 @@ Not run: an end-to-end test of the deployed production host (requires deployment
 7. Reduce http-apex redirect chain to one hop in Vercel domains (optional).
 8. Decide whether `bluewater-tmhy` should keep deploying this repository; both projects build every push.
 9. Re-run `node scripts/seo-crawl.mjs https://www.bluewaterhandymanmi.com` after deployment and again after content edits.
+
+## 16. Owner-confirmed updates: free estimates, 24-hour service calls, address privacy
+
+- **Config:** `business.freeEstimates` and `business.onCall24h` in `site.config.json` (constants `CTA_PRIMARY`, `CTA_FORM`, `ON_CALL_*` in `src/lib/site-config.ts`). Regular hours stay in `business.hours` and are always shown separately from on-call availability.
+- **Free means estimates and quotes only.** Copy never says inspections, service calls, repairs or projects are free.
+- **24-hour service calls** are described as by phone, with no guaranteed arrival time and no promise for remodeling or larger projects (those are scheduled in regular hours). No emergency plumbing or electrical capability is claimed. Service pages with the on-call note: General Handyman, Roofing, Window Replacement, Siding, Drywall & Trim, Property Maintenance.
+- **Structured data:** opening hours remain Monday to Saturday 8:00 to 17:30. 24-hour availability is deliberately **not** encoded as opening hours, because that would misstate the regular hours.
+- **Address privacy:** no street address existed in the config, pages, maps, metadata or structured data. As a safeguard, the footer and JSON-LD now ignore `address.street` and `address.zip`, so one can never be published by accident. Only "Port Huron, MI" is shown.

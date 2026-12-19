@@ -27,6 +27,17 @@ export const BUSINESS_ALT_PHONE_TEL = altDigits
 // "Call (810) 525-1526 or (810) 525-3128" — for running copy that mentions how to reach us.
 export const BUSINESS_CALL_TEXT = `Call ${BUSINESS_PHONE}${BUSINESS_ALT_PHONE ? ` or ${BUSINESS_ALT_PHONE}` : ""}`;
 
+// Owner-confirmed offers (site.config.json → business). Free applies to estimates/quotes only.
+export const FREE_ESTIMATES = business.freeEstimates;
+export const ON_CALL_24H = business.onCall24h;
+export const CTA_PRIMARY = FREE_ESTIMATES ? "Get a Free Estimate" : "Request an Estimate";
+export const CTA_FORM = FREE_ESTIMATES ? "Request Your Free Estimate" : "Request My Estimate";
+export const ON_CALL_BADGE = "24-Hour Service Calls";
+export const ON_CALL_PROMPT = "Need urgent assistance? Give us a call.";
+// Never overpromise: no arrival-time or response-time guarantee, and not every project type.
+export const ON_CALL_DISCLAIMER =
+  "24-hour service calls are available by phone. We can't guarantee a specific arrival time, and remodeling and larger projects are scheduled during regular business hours.";
+
 const { city, state } = business.address;
 export const LOCATION_LABEL = business.locationLabel || [city, state].filter(Boolean).join(", ");
 

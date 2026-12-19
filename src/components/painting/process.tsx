@@ -4,7 +4,7 @@ import { SectionHeading } from "./section-heading";
 const STEPS = [
   {
     number: "01",
-    title: "Request an Estimate",
+    title: "Get a Free Estimate",
     description: `${BUSINESS_CALL_TEXT}, or send the estimate form with what you need done and where the property is.`,
   },
   {

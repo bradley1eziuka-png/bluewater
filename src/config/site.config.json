@@ -5,6 +5,8 @@
     "locationLabel": "Port Huron, MI",
     "phone": "(810) 525-1526",
     "alternatePhone": "(810) 525-3128",
+    "freeEstimates": true,
+    "onCall24h": true,
     "email": "wblue0969@gmail.com",
     "address": {
       "street": "",
@@ -104,11 +106,19 @@
       },
       {
         "q": "What affects the cost of a project?",
-        "a": "The scope of the work, the materials and the condition of the space. Small repairs and full remodels are priced very differently, so we don't post flat rates. Request an estimate with a description of the project and we will go over it with you."
+        "a": "The scope of the work, the materials and the condition of the space. Small repairs and full remodels are priced very differently, so we don't post flat rates. Estimates are free: describe the project and we will go over it with you."
+      },
+      {
+        "q": "Do you offer free estimates?",
+        "a": "Yes. Estimates are free. The estimate covers a conversation about your project and what it will involve. Repairs, remodeling and other services are quoted separately."
       },
       {
         "q": "How do I get started, and what should I tell you?",
-        "a": "Fill out the estimate form on this page or call either (810) 525-1526 or (810) 525-3128. Tell us what you need done, where the property is and whether it is a home or a business. Photos are welcome. We will follow up to talk through the project."
+        "a": "Fill out the free estimate form on this page or call either (810) 525-1526 or (810) 525-3128. Tell us what you need done, where the property is and whether it is a home or a business. Photos are welcome. We will follow up to talk through the project."
+      },
+      {
+        "q": "Do you offer 24-hour service calls?",
+        "a": "Yes. Blue Water Handyman LLC offers 24-hour service calls and wants to be on call 24 hours a day. Call either (810) 525-1526 or (810) 525-3128 and describe the problem. We can't guarantee a specific arrival time, and remodeling and larger projects are scheduled during regular business hours."
       },
       {
         "q": "Who is behind Blue Water Handyman LLC?",
@@ -124,13 +134,13 @@
       },
       {
         "q": "What are your business hours?",
-        "a": "Monday through Saturday, 8:00 AM to 5:30 PM."
+        "a": "Our regular business hours are Monday through Saturday, 8:00 AM to 5:30 PM. 24-hour on-call availability for service calls is separate; see the question above."
       }
     ],
-    "footerBlurb": "Family-owned handyman, remodeling, and property maintenance for homes and businesses in Port Huron, St. Clair County, and Macomb County, Michigan.",
+    "footerBlurb": "Family-owned handyman, remodeling, and property maintenance for homes and businesses in Port Huron, St. Clair County, and Macomb County, Michigan. Free estimates and 24-hour service calls.",
     "finalCta": {
       "title": "Have a Project in Mind?",
-      "body": "Whether it's a quick repair or a full remodel, the first step is a conversation. Tell us what you need and we'll take it from there."
+      "body": "Whether it's a quick repair or a full remodel, the first step is a conversation, and estimates are free. Tell us what you need and we'll take it from there."
     },
     "testimonials": [],
     "reviews": {
@@ -159,7 +169,7 @@
   "seo": {
     "siteUrl": "https://www.bluewaterhandymanmi.com",
     "title": "Handyman & Remodeling in Port Huron, MI | Blue Water Handyman",
-    "description": "Experienced handyman and remodeling contractor in Port Huron, MI. Kitchen and bathroom renovations, painting, flooring and home repairs across the Blue Water area.",
+    "description": "Port Huron, MI handyman and remodeling contractor. Free estimates, 24-hour service calls, kitchen and bathroom remodeling, painting, flooring and home repairs.",
     "ogImage": "/images/og-image.jpg",
     "locale": "en_US"
   },

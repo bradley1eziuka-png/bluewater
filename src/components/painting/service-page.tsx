@@ -7,6 +7,9 @@ import {
 } from "@/components/ui/accordion";
 
 import {
+  ON_CALL_24H,
+  ON_CALL_DISCLAIMER,
+  ON_CALL_PROMPT,
   BUSINESS_ALT_PHONE,
   BUSINESS_ALT_PHONE_TEL,
   BUSINESS_PHONE,
@@ -76,7 +79,12 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
               Call Now
             </a>
           </div>
-          <p className="mt-7 flex items-center justify-center gap-2.5 text-sm font-medium text-white/70">
+          {service.onCall && ON_CALL_24H && (
+            <p className="mt-6 text-sm font-semibold text-white/90">
+              24-Hour Service Calls Available. {ON_CALL_PROMPT}
+            </p>
+          )}
+          <p className="mt-4 flex items-center justify-center gap-2.5 text-sm font-medium text-white/70">
             <Phone className="size-4 text-accent" />
             <span>Or call us at</span>
             <a
@@ -435,6 +443,12 @@ export function ServicePage({ service }: { service: ServiceConfig }) {
               Call Now
             </a>
           </div>
+          {service.onCall && ON_CALL_24H && (
+            <p className="mx-auto mt-8 max-w-xl text-sm leading-relaxed text-white/75">
+              <span className="font-semibold text-white">24/7 On-Call Availability.</span>{" "}
+              {ON_CALL_PROMPT} {ON_CALL_DISCLAIMER}
+            </p>
+          )}
           <p className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-semibold text-white/80">
             <a href="/our-work" className="underline-offset-4 hover:text-accent hover:underline">
               See project photos

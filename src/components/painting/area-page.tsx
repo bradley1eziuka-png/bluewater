@@ -12,6 +12,9 @@ import {
   BUSINESS_ALT_PHONE_TEL,
   BUSINESS_PHONE,
   BUSINESS_PHONE_TEL,
+  CTA_PRIMARY,
+  ON_CALL_24H,
+  ON_CALL_PROMPT,
 } from "@/lib/site-config";
 import { SERVICES, SERVICE_LIST } from "@/lib/services-data";
 import { ctaButton } from "./buttons";
@@ -35,7 +38,7 @@ function AreaHero({ eyebrow, title, lead }: { eyebrow: string; title: string; le
         <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/85">{lead}</p>
         <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <a href="/#estimate" className={ctaButton({ variant: "gold", size: "lg" })}>
-            Request an Estimate
+            {CTA_PRIMARY}
             <ArrowRight className="size-4" />
           </a>
           <a
@@ -95,11 +98,16 @@ function ContactCta({ place }: { place?: string }) {
         </h2>
         <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-white/75">
           Tell us what you need done and where the property is. We will follow up to talk through
-          the project. Hours are Monday–Saturday, 8:00 AM–5:30 PM.
+          the project. Estimates are free. Business hours are Monday–Saturday, 8:00 AM–5:30 PM.
         </p>
+        {ON_CALL_24H && (
+          <p className="mx-auto mt-4 max-w-xl text-base font-semibold text-white/90">
+            24/7 On-Call Availability. {ON_CALL_PROMPT}
+          </p>
+        )}
         <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <a href="/#estimate" className={ctaButton({ variant: "gold", size: "lg" })}>
-            Request an Estimate
+            {CTA_PRIMARY}
             <ArrowRight className="size-4" />
           </a>
           <a
@@ -266,6 +274,10 @@ const HUB_FAQS = [
   {
     q: "Do you serve my community?",
     a: "We are based in Port Huron and serve St. Clair County, including Marysville, Fort Gratiot, Lexington, St. Clair, Marine City and Algonac, as well as Macomb County, including Chesterfield. If you are in a nearby community, call to confirm availability.",
+  },
+  {
+    q: "Do you offer free estimates and 24-hour service calls?",
+    a: "Estimates are free. We also offer 24-hour service calls by phone for urgent repairs and property issues, separate from our regular business hours of Monday–Saturday, 8:00 AM–5:30 PM. We can't guarantee a specific arrival time.",
   },
   {
     q: "Do you take projects in the Detroit area?",

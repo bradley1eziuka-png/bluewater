@@ -3,7 +3,7 @@
 // guidance, FAQs, CTA label, and contextual related-service links. Merged into services-data.ts.
 //
 // Keep claims limited to what the owner confirmed: no prices, free-estimate promises,
-// guarantees or warranty terms, timelines, emergency/same-day availability, brands, energy-savings
+// guarantees or warranty terms, timelines, guaranteed response/arrival times, brands, energy-savings
 // claims, permit/engineering/inspection responsibility, or regulated electrical/plumbing work.
 // ───────────────────────────────────────────────────────────────────────────
 import type { ServiceKey } from "@/config";
@@ -18,6 +18,8 @@ export type ServiceSeo = {
   introBody: string;
   // Service-specific estimate button label (kept short enough to wrap cleanly on mobile).
   ctaLabel: string;
+  // Show the 24-hour service-call note on this page.
+  onCall?: boolean;
   // Why customers typically call.
   problems: string[];
   // What shapes the scope and the estimate.
@@ -30,19 +32,19 @@ export type ServiceSeo = {
   relatedNotes: Partial<Record<ServiceKey, string>>;
 };
 
-const START = `${BUSINESS_CALL_TEXT}, or send the estimate form.`;
+const START = `${BUSINESS_CALL_TEXT}, or send the free estimate form.`;
 
 export const SERVICE_SEO: Record<ServiceKey, ServiceSeo> = {
   kitchen: {
     h1: "Kitchen Remodeling in Port Huron, MI",
     seoTitle: "Kitchen Remodeling in Port Huron, MI | Blue Water Handyman",
     metaDescription:
-      "Kitchen remodeling and renovation in Port Huron, MI: layout changes, cabinet and backsplash updates, flooring and finish carpentry from one experienced contractor.",
+      "Kitchen remodeling in Port Huron, MI: layout changes, cabinet and backsplash updates, flooring and finish carpentry. Free estimates.",
     shortDescription:
       "Update a dated or hard-to-use kitchen with layout improvements, cabinet and backsplash work, flooring and finish carpentry from one experienced local contractor.",
     introBody:
       "A kitchen remodel usually starts with a practical question: what isn't working? It might be a cramped layout, worn flooring, or cabinets and trim that no longer hold up. Leonard Davis has spent 35 years in construction and remodeling, so he can talk through what is realistic for your space and handle the carpentry, flooring and finish work himself. Projects range from a cabinet and backsplash refresh to larger renovations for homeowners and rental owners in Port Huron and across St. Clair and Macomb counties.",
-    ctaLabel: "Request a Kitchen Estimate",
+    ctaLabel: "Get a Free Kitchen Estimate",
     problems: [
       "A layout that makes cooking, storage or traffic through the room awkward",
       "Worn cabinets, outdated backsplash or damaged flooring",
@@ -93,12 +95,12 @@ export const SERVICE_SEO: Record<ServiceKey, ServiceSeo> = {
     h1: "Bathroom Remodeling in Port Huron, MI",
     seoTitle: "Bathroom Remodeling in Port Huron, MI | Blue Water Handyman",
     metaDescription:
-      "Bathroom remodeling and renovation in Port Huron, MI: tile installation, flooring, fixture updates and finish carpentry for worn or outdated bathrooms.",
+      "Bathroom remodeling in Port Huron, MI: tile, flooring, fixture updates and finish carpentry for worn or outdated bathrooms. Free estimates.",
     shortDescription:
       "Refresh a worn or outdated bathroom with tile installation, flooring, fixture updates and finish carpentry that make better use of the space.",
     introBody:
       "Bathrooms are small rooms with demanding jobs: moisture, daily use and very little space for mistakes. Blue Water Handyman LLC handles bathroom renovations in Port Huron and across St. Clair and Macomb counties, including tile installation, flooring, fixture updates and the carpentry and trim that finish the room. The aim is a bathroom that works better and holds up to everyday use.",
-    ctaLabel: "Discuss Your Bathroom Renovation",
+    ctaLabel: "Get a Free Bathroom Estimate",
     problems: [
       "Worn, stained or damaged tile, flooring or wall surfaces",
       "Outdated fixtures, vanity or finishes",
@@ -145,12 +147,12 @@ export const SERVICE_SEO: Record<ServiceKey, ServiceSeo> = {
     h1: "Flooring Installation in Port Huron, MI",
     seoTitle: "Flooring Installation in Port Huron, MI | Blue Water Handyman",
     metaDescription:
-      "Hardwood, laminate and ceramic tile flooring installation and replacement for homes and businesses in Port Huron, St. Clair and Macomb counties, MI.",
+      "Hardwood, laminate and ceramic tile flooring installation and replacement for homes and businesses in Port Huron, St. Clair and Macomb counties, MI. Free estimates.",
     shortDescription:
       "Replace worn flooring with professionally installed hardwood, laminate or ceramic tile for a single room, a whole home or a business.",
     introBody:
       "New flooring is one of the most visible upgrades you can make, and the installation matters as much as the material. Blue Water Handyman LLC installs hardwood, laminate and ceramic tile flooring, replaces worn floors, and handles flooring as part of kitchen, bathroom and other remodeling projects for homes and businesses in Port Huron and across St. Clair and Macomb counties. The photos below show plank flooring installation in progress, including fitting around walls, doorways and trim.",
-    ctaLabel: "Request a Flooring Estimate",
+    ctaLabel: "Get a Free Flooring Estimate",
     problems: [
       "Scratched, worn, water-stained or damaged floors",
       "Flooring that no longer suits a remodeled kitchen, bathroom or bedroom",
@@ -200,12 +202,12 @@ export const SERVICE_SEO: Record<ServiceKey, ServiceSeo> = {
     h1: "Home Additions & Framing in Port Huron, MI",
     seoTitle: "Home Additions & Framing in Port Huron, MI | Blue Water",
     metaDescription:
-      "Framing, home additions, garages, pole barns and remodeling-related construction in Port Huron, St. Clair and Macomb counties, MI. 35 years of experience.",
+      "Framing, home additions, garages, pole barns and remodeling construction in Port Huron, MI. 35 years of experience. Free estimates.",
     shortDescription:
       "Framing, home additions, garages, pole barns and remodeling-related construction from a contractor with 35 years of building homes, stores and schools.",
     introBody:
       "Framing and additions are different from a repair: they involve structure and decisions that affect the whole property. Leonard Davis has built houses, stores and schools over 35 years, and Blue Water Handyman LLC applies that experience to framing, home additions, garages, pole barns and remodeling-related construction in Port Huron and across St. Clair and Macomb counties. The framing photos below show work in progress.",
-    ctaLabel: "Discuss Your Construction Project",
+    ctaLabel: "Get a Free Construction Estimate",
     problems: [
       "Needing more living, storage or work space than the building offers",
       "A garage or pole barn you want built on your property",
@@ -255,12 +257,12 @@ export const SERVICE_SEO: Record<ServiceKey, ServiceSeo> = {
     h1: "Deck & Fence Contractors in Port Huron, MI",
     seoTitle: "Deck & Fence Contractors in Port Huron, MI | Blue Water",
     metaDescription:
-      "Deck building and repair and fence installation and repair for homes and properties in Port Huron and St. Clair County, MI.",
+      "Deck building and repair and fence installation and repair for homes and properties in Port Huron and St. Clair County, MI. Free estimates.",
     shortDescription:
       "Build new decks and fences or repair loose boards, wobbly railings and leaning posts on existing outdoor structures.",
     introBody:
       "A deck or fence changes how you use your yard, and in Michigan it has to handle snow, rain and temperature swings. Blue Water Handyman LLC builds decks and fences and repairs or improves existing ones for homeowners and property owners in Port Huron and across St. Clair County. If your deck has loose boards or a wobbly railing, or a fence is starting to lean, you can have it looked at before it turns into a bigger project.",
-    ctaLabel: "Request a Deck or Fence Estimate",
+    ctaLabel: "Get a Free Deck or Fence Estimate",
     problems: [
       "Loose, rotted or damaged deck boards and railings",
       "A fence that leans, sags or has failed sections",
@@ -305,12 +307,12 @@ export const SERVICE_SEO: Record<ServiceKey, ServiceSeo> = {
     h1: "Interior & Exterior Painting in Port Huron, MI",
     seoTitle: "Interior & Exterior Painters in Port Huron, MI | Blue Water",
     metaDescription:
-      "Interior and exterior painting for homes and commercial properties in Port Huron, MI, including surface preparation, walls, ceilings and trim.",
+      "Interior and exterior painting for homes and commercial properties in Port Huron, MI, including surface preparation, walls, ceilings and trim. Free estimates.",
     shortDescription:
       "Interior and exterior painting for homes and commercial properties, including surface preparation, walls, ceilings and trim.",
     introBody:
       "Painting is a regular part of the work at Blue Water Handyman LLC, from refreshing a single room to repainting a commercial building exterior. We paint the inside and outside of homes, rentals and commercial properties in Port Huron and across St. Clair and Macomb counties, including surface preparation, walls, ceilings and trim. The project photos on this page show painted commercial exteriors and exterior trim. If you are updating a property between tenants, painting can be combined with repairs and other upkeep so the work is handled in one place.",
-    ctaLabel: "Request a Painting Estimate",
+    ctaLabel: "Get a Free Painting Estimate",
     problems: [
       "Faded, peeling or stained walls and exterior surfaces",
       "A room or building that needs a fresh look after repairs or renovation",
@@ -355,12 +357,13 @@ export const SERVICE_SEO: Record<ServiceKey, ServiceSeo> = {
     h1: "Home Repair & Handyman Services in Port Huron, MI",
     seoTitle: "Home Repair & Handyman Services in Port Huron, MI | Blue Water",
     metaDescription:
-      "Home repair and handyman services in Port Huron, MI: small household repairs, minor carpentry, trim, drywall patches and honey-do lists in a single visit.",
+      "Home repair and handyman services in Port Huron, MI: small repairs, minor carpentry, honey-do lists. Free estimates, 24-hour service calls.",
     shortDescription:
       "Small household repairs, minor carpentry, damaged trim, drywall patches and combined honey-do lists, handled by one contractor.",
     introBody:
       "Most properties have a running list of small jobs: a door that sticks, trim that has come loose, a section of drywall to patch, a shelf to hang. Blue Water Handyman LLC takes on household repairs and general property improvements for homeowners and businesses in Port Huron and across St. Clair and Macomb counties, and is glad to work through an entire honey-do list at once. Small jobs do not have to wait for a big project to justify a call.",
-    ctaLabel: "Get an Estimate for Your Home Repairs",
+    ctaLabel: "Get a Free Repair Estimate",
+    onCall: true,
     problems: [
       "A growing list of small repairs that never gets done",
       "Damaged or loose trim, a sticking door or a hole in the drywall",
@@ -396,6 +399,10 @@ export const SERVICE_SEO: Record<ServiceKey, ServiceSeo> = {
         q: "Do you do electrical or plumbing repairs?",
         a: "We don't advertise electrical wiring or regulated plumbing work. Mention any such needs when you call so we can be clear about what we can take on.",
       },
+      {
+        q: "Do you offer 24-hour service calls for urgent repairs?",
+        a: "Yes. Blue Water Handyman LLC offers 24-hour service calls by phone. Call either number and describe the problem. We can't guarantee a specific arrival time, and larger projects are scheduled during regular business hours.",
+      },
     ],
     related: ["drywallTrim", "painting", "decksFences", "propertyMaintenance"],
     relatedNotes: {
@@ -409,12 +416,13 @@ export const SERVICE_SEO: Record<ServiceKey, ServiceSeo> = {
     h1: "Window Replacement in Port Huron, MI",
     seoTitle: "Window Replacement in Port Huron, MI | Blue Water Handyman",
     metaDescription:
-      "Window replacement in Port Huron, MI with the framing and trim around each opening handled as part of the job. Single windows or multiple openings.",
+      "Window replacement in Port Huron, MI with the framing and trim around each opening handled as part of the job. Single windows or multiple openings. Free estimates.",
     shortDescription:
       "Replace aging or damaged windows, one opening or many, with the framing and trim around each opening handled as part of the job.",
     introBody:
       "Old windows can be drafty, hard to open or damaged by years of weather. Replacing them also means dealing with what is around them: the opening, the framing, and the interior and exterior trim. Blue Water Handyman LLC replaces windows for homes and commercial buildings in Port Huron and throughout St. Clair County, and handles the surrounding carpentry so the finished job looks clean from inside and out.",
-    ctaLabel: "Request a Window Estimate",
+    ctaLabel: "Get a Free Window Estimate",
+    onCall: true,
     problems: [
       "Windows that stick, will not stay open or no longer close properly",
       "Cracked, broken or weather-damaged windows",
@@ -446,6 +454,10 @@ export const SERVICE_SEO: Record<ServiceKey, ServiceSeo> = {
         q: "What affects the cost of window replacement?",
         a: `The number and size of the windows, the type you choose and the condition of the framing and trim around each opening. ${START}`,
       },
+      {
+        q: "Do you offer 24-hour service calls for a broken window?",
+        a: "Yes. We offer 24-hour service calls by phone. Describe the damage when you call. We can't guarantee a specific arrival time, and planned window replacements are scheduled during regular business hours.",
+      },
     ],
     related: ["siding", "drywallTrim", "roofing"],
     relatedNotes: {
@@ -458,12 +470,13 @@ export const SERVICE_SEO: Record<ServiceKey, ServiceSeo> = {
     h1: "Siding Installation & Repair in Port Huron, MI",
     seoTitle: "Siding Installation & Repair in Port Huron, MI | Blue Water",
     metaDescription:
-      "Siding installation, replacement and repair for homes and commercial buildings in Port Huron and St. Clair County, MI.",
+      "Siding installation, replacement and repair for homes and commercial buildings in Port Huron and St. Clair County, MI. Free estimates.",
     shortDescription:
       "Repair damaged siding or replace it for homes and commercial buildings, with the trim and carpentry around it handled together.",
     introBody:
       "Siding does more than set the look of a building. It keeps moisture out of the walls, and damaged or loose siding is worth addressing before water gets behind it. Blue Water Handyman LLC installs, replaces and repairs siding on homes and commercial buildings in Port Huron and across St. Clair County. Leonard's background building houses, stores and schools means he pays attention to what is under the siding as well as the surface. The photos below show vinyl siding and house wrap installation.",
-    ctaLabel: "Request a Siding Estimate",
+    ctaLabel: "Get a Free Siding Estimate",
+    onCall: true,
     problems: [
       "Cracked, warped, loose or missing siding",
       "Water getting behind siding or into the wall",
@@ -495,6 +508,10 @@ export const SERVICE_SEO: Record<ServiceKey, ServiceSeo> = {
         q: "What affects the cost of siding work?",
         a: `The size of the area, the type of siding and any repairs needed to the wall or trim underneath. ${START}`,
       },
+      {
+        q: "Can I call after hours about storm-damaged siding?",
+        a: "Yes. We offer 24-hour service calls by phone. Describe the damage and we will talk through next steps. We can't guarantee a specific arrival time, and larger siding projects are scheduled during regular business hours.",
+      },
     ],
     related: ["windows", "roofing", "additions", "decksFences"],
     relatedNotes: {
@@ -508,12 +525,13 @@ export const SERVICE_SEO: Record<ServiceKey, ServiceSeo> = {
     h1: "Drywall Repair & Trim in Port Huron, MI",
     seoTitle: "Drywall Repair & Trim in Port Huron, MI | Blue Water",
     metaDescription:
-      "Drywall repair and installation, baseboards, molding and finish carpentry for homes and businesses in Port Huron, MI.",
+      "Drywall repair and installation, baseboards, molding and finish carpentry for homes and businesses in Port Huron, MI. Free estimates.",
     shortDescription:
       "Repair damaged walls or finish renovated spaces with drywall installation, patching, baseboards, molding and finish carpentry.",
     introBody:
       "Drywall and trim are the finishing layer of almost every interior project, and they are also the fix for everyday damage: holes, stained sections, cracked seams. Blue Water Handyman LLC handles drywall installation and repair along with baseboards, door and window casing, crown molding and other finish carpentry for homeowners and businesses in Port Huron and across St. Clair County, whether it is a single patch or a full room.",
-    ctaLabel: "Request a Drywall & Trim Estimate",
+    ctaLabel: "Get a Free Drywall & Trim Estimate",
+    onCall: true,
     problems: [
       "Holes, dents, cracks or stained sections in walls and ceilings",
       "Damaged, missing or outdated baseboards, casing or molding",
@@ -545,6 +563,10 @@ export const SERVICE_SEO: Record<ServiceKey, ServiceSeo> = {
         q: "Can you paint after the repair?",
         a: "Yes. Painting is part of what we do, so patched walls and new trim can be finished to match the rest of the room.",
       },
+      {
+        q: "Do you offer 24-hour service calls for urgent drywall damage?",
+        a: "Yes. We offer 24-hour service calls by phone. Call and describe the damage. We can't guarantee a specific arrival time, and planned drywall and trim projects are scheduled during regular business hours.",
+      },
     ],
     related: ["painting", "handyman", "kitchen", "bathroom"],
     relatedNotes: {
@@ -558,12 +580,13 @@ export const SERVICE_SEO: Record<ServiceKey, ServiceSeo> = {
     h1: "Roof Repair & Replacement in Port Huron, MI",
     seoTitle: "Roof Repair & Replacement in Port Huron, MI | Blue Water",
     metaDescription:
-      "Roof repair, roof leak repair and roof replacement for homes and commercial buildings in Port Huron and St. Clair County, MI.",
+      "Roof repair, roof leak repair and replacement for homes and commercial buildings in Port Huron, MI. Free estimates, 24-hour service calls.",
     shortDescription:
       "Roof repair, roof leak repair and roof replacement for homes and commercial buildings.",
     introBody:
       "A roof problem rarely stays small. A slow leak can damage insulation, drywall and framing long before a stain shows up. Blue Water Handyman LLC handles roof repairs, roof leak repairs and full roof replacement on homes and commercial buildings in Port Huron and across St. Clair County. With 35 years around construction, including framing and building, Leonard understands how a roof fits into the structure beneath it. The photo below shows shingle replacement in progress.",
-    ctaLabel: "Request a Roofing Estimate",
+    ctaLabel: "Get a Free Roofing Estimate",
+    onCall: true,
     problems: [
       "A leak or water stain on a ceiling or wall",
       "Missing, curled or damaged shingles",
@@ -595,6 +618,10 @@ export const SERVICE_SEO: Record<ServiceKey, ServiceSeo> = {
         q: "Do you work on commercial roofs?",
         a: "Roof repair and replacement are available for homes and commercial buildings. Describe the building and what you are seeing when you call.",
       },
+      {
+        q: "Can I call about an urgent roof leak outside business hours?",
+        a: "Yes. Blue Water Handyman LLC offers 24-hour service calls by phone, so you can call about an urgent leak at any hour. We can't guarantee a specific arrival time. Describe what you are seeing and we will talk through next steps.",
+      },
     ],
     related: ["siding", "windows", "drywallTrim"],
     relatedNotes: {
@@ -607,12 +634,13 @@ export const SERVICE_SEO: Record<ServiceKey, ServiceSeo> = {
     h1: "Commercial Property Maintenance in Port Huron, MI",
     seoTitle: "Commercial Property Maintenance in Port Huron, MI | Blue Water",
     metaDescription:
-      "Commercial and rental property maintenance for landlords, property managers and business owners in Port Huron, MI: repairs, upkeep and winterization.",
+      "Commercial and rental property maintenance for landlords and business owners in Port Huron, MI. Free estimates, 24-hour service calls.",
     shortDescription:
       "Repairs, upkeep and winterization for landlords, property managers, motel and commercial property owners and rental investors.",
     introBody:
       "Landlords, property managers and business owners need a contractor who treats upkeep as ongoing work, not a one-time job. Blue Water Handyman LLC provides property maintenance for commercial and residential properties in Port Huron and across St. Clair County, including maintenance inspections, winterization and routine building repairs. Leonard currently maintains five motels, so he is familiar with the day-to-day demands of keeping a commercial property in working order. Homeowners with maintenance needs are welcome too.",
-    ctaLabel: "Request Commercial Property Maintenance",
+    ctaLabel: "Request a Free Maintenance Quote",
+    onCall: true,
     problems: [
       "Repairs piling up across a rental, motel or commercial building",
       "Units that need to be repaired, painted and made ready between tenants",
@@ -649,6 +677,10 @@ export const SERVICE_SEO: Record<ServiceKey, ServiceSeo> = {
         q: "What experience do you have with commercial properties?",
         a: "Leonard has worked on homes, stores and schools over a 35-year career and currently maintains five motels.",
       },
+      {
+        q: "Are you available outside business hours for property issues?",
+        a: "Yes. Blue Water Handyman LLC offers 24-hour service calls and wants to be on call around the clock for urgent property issues. Call either number and describe the situation. We can't guarantee a specific arrival time, and routine maintenance and projects are scheduled during regular business hours.",
+      },
     ],
     related: ["evictionCleanouts", "painting", "flooring", "drywallTrim", "handyman"],
     relatedNotes: {
@@ -664,12 +696,12 @@ export const SERVICE_SEO: Record<ServiceKey, ServiceSeo> = {
     h1: "Concrete & Masonry in Port Huron, MI",
     seoTitle: "Concrete & Masonry in Port Huron, MI | Blue Water",
     metaDescription:
-      "Concrete flatwork, brickwork and block work for residential and commercial properties in Port Huron and St. Clair County, MI.",
+      "Concrete flatwork, brickwork and block work for residential and commercial properties in Port Huron and St. Clair County, MI. Free estimates.",
     shortDescription:
       "Concrete flatwork, brickwork and block work for residential and commercial properties.",
     introBody:
       "Concrete and masonry work sets the base for a lot of projects. Blue Water Handyman LLC handles concrete flatwork, brickwork and block work for residential and commercial properties in Port Huron and across St. Clair County. It also fits into larger projects such as garages, pole barns and additions. The photo on this page shows a patio with a curved seating wall.",
-    ctaLabel: "Request a Concrete or Masonry Estimate",
+    ctaLabel: "Get a Free Concrete Estimate",
     problems: [
       "A walkway, patio or pad that is cracked, uneven or worn out",
       "Wanting new flatwork for a garage, shed or outdoor space",
@@ -707,12 +739,12 @@ export const SERVICE_SEO: Record<ServiceKey, ServiceSeo> = {
     h1: "Eviction & Rental Property Cleanouts in Port Huron, MI",
     seoTitle: "Eviction & Rental Cleanouts in Port Huron, MI | Blue Water",
     metaDescription:
-      "Eviction and rental property cleanouts for landlords and property managers in Port Huron, MI: furniture, belongings and debris removal to prepare a unit for turnover.",
+      "Eviction and rental cleanouts for landlords and property managers in Port Huron, MI: furniture, belongings and debris removal. Free quotes.",
     shortDescription:
       "Cleanouts for landlords, property managers and owners, including removal of unwanted furniture, belongings and debris after a property has been legally vacated.",
     introBody:
       "A unit left full of furniture and belongings cannot be repaired, painted or rented until it has been cleared. Blue Water Handyman LLC provides rental property and eviction cleanouts for landlords, property managers and owners in Port Huron and across St. Clair and Macomb counties, including removal of unwanted furniture, belongings and general debris. Cleanouts are physical work done after a property has been legally vacated or the work has been authorized by the owner. Once the property is clear, repairs, painting, flooring and general upkeep can follow with the same contractor.",
-    ctaLabel: "Discuss Your Rental Property Cleanout",
+    ctaLabel: "Request a Free Cleanout Quote",
     problems: [
       "A rental unit left full of furniture, belongings and debris",
       "A property that must be cleared before repairs can begin",

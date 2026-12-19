@@ -10,6 +10,11 @@ import {
   BUSINESS_PHONE_TEL,
   COPY,
   LOGO,
+  CTA_PRIMARY,
+  ON_CALL_24H,
+  ON_CALL_BADGE,
+  ON_CALL_PROMPT,
+  FREE_ESTIMATES,
 } from "@/lib/site-config";
 import { SERVICE_LIST } from "@/lib/services-data";
 import { Logo } from "./logo";
@@ -34,14 +39,8 @@ const SOCIAL_LABELS: Record<string, string> = {
 // Optional details — each line renders only if the client provided it.
 function ContactDetails() {
   const { address, hours, serviceAreas, social } = siteConfig.business;
-  const addressLine = [
-    address.street,
-    [address.city, address.state].filter(Boolean).join(", "),
-    address.zip,
-  ]
-    .filter(Boolean)
-    .join(address.street ? ", " : " ")
-    .trim();
+  // Service-area business: only the city/state is public. Street and ZIP are never rendered.
+  const addressLine = [address.city, address.state].filter(Boolean).join(", ").trim();
   const socials = Object.entries(social).filter(([, url]) => url);
   if (!BUSINESS_EMAIL && !addressLine && !hours.length && !serviceAreas.length && !socials.length)
     return null;
@@ -77,6 +76,13 @@ function ContactDetails() {
           ))}
         </ul>
       )}
+      {ON_CALL_24H && (
+        <p>
+          <span className="font-semibold text-white/85">24/7 on-call:</span> {ON_CALL_BADGE}.{" "}
+          {ON_CALL_PROMPT}
+        </p>
+      )}
+      {FREE_ESTIMATES && <p className="font-semibold text-white/85">Free estimates</p>}
       {socials.length > 0 && (
         <p className="flex flex-wrap gap-x-4 gap-y-1">
           {socials.map(([key, url]) => (
@@ -172,7 +178,7 @@ export function Footer() {
                   href="/#estimate"
                   className="text-sm text-white/75 transition-colors hover:text-accent"
                 >
-                  Request an Estimate
+                  {CTA_PRIMARY}
                 </a>
               </li>
             </ul>

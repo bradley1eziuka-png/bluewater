@@ -5,6 +5,9 @@ import {
   BUSINESS_ALT_PHONE_TEL,
   BUSINESS_PHONE,
   BUSINESS_PHONE_TEL,
+  CTA_PRIMARY,
+  ON_CALL_24H,
+  ON_CALL_PROMPT,
 } from "@/lib/site-config";
 import { SectionHeading } from "./section-heading";
 import { ctaButton } from "./buttons";
@@ -45,14 +48,23 @@ export function ContactSection() {
             </p>
           )}
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-            Call Monday–Saturday, 8:00 AM–5:30 PM and we'll talk through your project and answer
-            your questions.
+            Business hours: Monday–Saturday, 8:00 AM–5:30 PM. Estimates are free, and we'll talk
+            through your project and answer your questions.
           </p>
+          {ON_CALL_24H && (
+            <div className="mx-auto mt-5 max-w-md rounded-xl border border-accent/40 bg-accent/10 px-5 py-4 text-sm leading-relaxed text-primary">
+              <p className="font-display font-semibold">24/7 On-Call Availability</p>
+              <p className="mt-1 text-muted-foreground">
+                {ON_CALL_PROMPT} We offer 24-hour service calls by phone, separate from our regular
+                business hours.
+              </p>
+            </div>
+          )}
         </div>
 
         <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <a href="/#estimate" className={ctaButton({ variant: "gold", size: "lg" })}>
-            Request an Estimate
+            {CTA_PRIMARY}
             <ArrowRight className="size-4" />
           </a>
           <a href={BUSINESS_PHONE_TEL} className={ctaButton({ variant: "solid", size: "lg" })}>

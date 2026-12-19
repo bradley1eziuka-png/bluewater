@@ -40,7 +40,7 @@ export const AREA_CITIES: AreaCity[] = [
     h1: "Handyman & Remodeling Services in Marysville, MI",
     seoTitle: "Handyman & Remodeling in Marysville, MI | Blue Water Handyman",
     metaDescription:
-      "Handyman repairs, remodeling and property maintenance for Marysville, MI homeowners, landlords and businesses from Port Huron-based Blue Water Handyman LLC.",
+      "Handyman repairs, remodeling and property maintenance for Marysville, MI homes, landlords and businesses. Port Huron-based Blue Water Handyman. Free estimates.",
     geography:
       "Marysville is a city on the St. Clair River in southern St. Clair County, south of our Port Huron base.",
     intro:
@@ -82,6 +82,14 @@ export const AREA_CITIES: AreaCity[] = [
         q: "Do you work on rental properties in Marysville?",
         a: "Yes. Landlords and property managers can call about repairs, painting, flooring, cleanouts between tenants and ongoing maintenance.",
       },
+      {
+        q: "Do you offer 24-hour service calls in Marysville?",
+        a: "Yes. Blue Water Handyman LLC offers 24-hour service calls by phone, including in Marysville. Call either number and describe the problem. We can't guarantee a specific arrival time, and remodeling and larger projects are scheduled during regular business hours.",
+      },
+      {
+        q: "Are estimates free in Marysville?",
+        a: "Yes. Estimates are free. Other services, such as repairs and projects, are quoted separately.",
+      },
     ],
     nearby: ["fort-gratiot-mi", "st-clair-mi"],
   },
@@ -93,7 +101,7 @@ export const AREA_CITIES: AreaCity[] = [
     h1: "Remodeling & Handyman Services in Fort Gratiot, MI",
     seoTitle: "Remodeling & Handyman in Fort Gratiot, MI | Blue Water Handyman",
     metaDescription:
-      "Kitchen and bathroom remodeling, flooring, decks, fences and repairs in Fort Gratiot, MI, from Port Huron-based Blue Water Handyman LLC. Call or request an estimate.",
+      "Kitchen and bathroom remodeling, flooring, decks, fences and repairs in Fort Gratiot, MI, from Port Huron-based Blue Water Handyman LLC. Free estimates.",
     geography:
       "Fort Gratiot Township borders Port Huron on the north, near where Lake Huron meets the St. Clair River.",
     intro:
@@ -135,6 +143,14 @@ export const AREA_CITIES: AreaCity[] = [
         q: "Do you build or repair decks and fences in Fort Gratiot?",
         a: "Yes. We build new decks and fences and repair existing ones. Size, materials and the condition of the existing structure all affect the plan and estimate.",
       },
+      {
+        q: "Do you offer 24-hour service calls in Fort Gratiot?",
+        a: "Yes. Blue Water Handyman LLC offers 24-hour service calls by phone, including in Fort Gratiot. Call either number and describe the problem. We can't guarantee a specific arrival time, and remodeling and larger projects are scheduled during regular business hours.",
+      },
+      {
+        q: "Are estimates free in Fort Gratiot?",
+        a: "Yes. Estimates are free. Other services, such as repairs and projects, are quoted separately.",
+      },
     ],
     nearby: ["marysville-mi", "st-clair-mi"],
   },
@@ -146,7 +162,7 @@ export const AREA_CITIES: AreaCity[] = [
     h1: "Home Repair & Remodeling in St. Clair, MI",
     seoTitle: "Home Repair & Remodeling in St. Clair, MI | Blue Water Handyman",
     metaDescription:
-      "Siding, windows, roofing, flooring, remodeling and repairs in St. Clair, MI from Port Huron-based Blue Water Handyman LLC. Call or request an estimate.",
+      "Siding, windows, roofing, flooring, remodeling and repairs in St. Clair, MI from Port Huron-based Blue Water Handyman LLC. Free estimates.",
     geography:
       "St. Clair is a city on the St. Clair River in St. Clair County, south of Marysville and Port Huron.",
     intro:
@@ -187,6 +203,14 @@ export const AREA_CITIES: AreaCity[] = [
       {
         q: "Do you work on commercial buildings in St. Clair?",
         a: "Yes. We work on both residential and commercial properties, including repairs, painting and ongoing maintenance.",
+      },
+      {
+        q: "Do you offer 24-hour service calls in St. Clair?",
+        a: "Yes. Blue Water Handyman LLC offers 24-hour service calls by phone, including in St. Clair. Call either number and describe the problem. We can't guarantee a specific arrival time, and remodeling and larger projects are scheduled during regular business hours.",
+      },
+      {
+        q: "Are estimates free in St. Clair?",
+        a: "Yes. Estimates are free. Other services, such as repairs and projects, are quoted separately.",
       },
     ],
     nearby: ["marysville-mi", "fort-gratiot-mi"],

@@ -2,7 +2,7 @@ import { ArrowRight, MapPin, Phone } from "lucide-react";
 
 import { siteConfig } from "@/config";
 import { areaPathFor } from "@/lib/service-areas-data";
-import { BUSINESS_PHONE, BUSINESS_PHONE_TEL } from "@/lib/site-config";
+import { BUSINESS_PHONE, BUSINESS_PHONE_TEL, CTA_PRIMARY } from "@/lib/site-config";
 import { ctaButton } from "./buttons";
 import { SectionHeading } from "./section-heading";
 
@@ -53,7 +53,7 @@ export function ServiceArea() {
           </p>
           <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a href="/#estimate" className={ctaButton({ variant: "gold", size: "md" })}>
-              Request an Estimate
+              {CTA_PRIMARY}
               <ArrowRight className="size-4" />
             </a>
             <a href={BUSINESS_PHONE_TEL} className={ctaButton({ variant: "solid", size: "md" })}>

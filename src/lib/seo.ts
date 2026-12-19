@@ -109,7 +109,8 @@ function openingHours() {
 // profiles. URL/logo/image are omitted until the production domain is set.
 export function localBusinessJsonLd() {
   const a = business.address;
-  const hasAddress = Boolean(a.street || a.city || a.state || a.zip);
+  // Service-area business: only city/region are published (never street or ZIP).
+  const hasAddress = Boolean(a.city || a.state);
   const sameAs = Object.values(business.social).filter(Boolean);
   const hours = openingHours();
   const digits = business.phone.replace(/\D/g, "");
@@ -141,10 +142,8 @@ export function localBusinessJsonLd() {
     ...(hasAddress && {
       address: {
         "@type": "PostalAddress",
-        ...(a.street && { streetAddress: a.street }),
         ...(a.city && { addressLocality: a.city }),
         ...(a.state && { addressRegion: a.state }),
-        ...(a.zip && { postalCode: a.zip }),
         addressCountry: "US",
       },
     }),

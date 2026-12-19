@@ -10,6 +10,7 @@ import {
   BUSINESS_PHONE,
   BUSINESS_PHONE_TEL,
   LOGO,
+  CTA_PRIMARY,
 } from "@/lib/site-config";
 import { SERVICE_LIST } from "@/lib/services-data";
 import { ctaButton } from "./buttons";
@@ -157,7 +158,7 @@ export function Header() {
             )}
           </div>
           <a href="/#estimate" className={ctaButton({ variant: "gold", size: "sm" })}>
-            Request an Estimate
+            {CTA_PRIMARY}
           </a>
         </div>
 
@@ -284,7 +285,7 @@ export function Header() {
                 onClick={() => setOpen(false)}
                 className={cn(ctaButton({ variant: "gold", size: "md" }), "mt-3 w-full")}
               >
-                Request an Estimate
+                {CTA_PRIMARY}
               </a>
             </div>
           </div>

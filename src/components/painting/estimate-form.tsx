@@ -9,6 +9,7 @@ import {
   BUSINESS_EMAIL,
   BUSINESS_PHONE,
   BUSINESS_PHONE_TEL,
+  CTA_FORM,
 } from "@/lib/site-config";
 import { SERVICE_LIST } from "@/lib/services-data";
 import { ctaButton } from "./buttons";
@@ -99,14 +100,14 @@ export function EstimateFormCard({ id, className }: { id?: string; className?: s
     >
       <div className="mb-5">
         <span className="inline-flex items-center gap-2 rounded-full bg-accent/15 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-link">
-          Estimate Request
+          Free Estimate Request
         </span>
         <h2 className="mt-4 font-display text-3xl font-semibold tracking-tight text-primary">
           Tell Us About Your Project
         </h2>
         <p className="mt-2 text-[0.95rem] leading-relaxed text-muted-foreground">
-          Tell us what you need done and where the property is. We'll follow up to talk through the
-          project.
+          Tell us what you need done and where the property is. Estimates are free, and we'll follow
+          up to talk through the project.
         </p>
       </div>
 
@@ -345,7 +346,7 @@ export function EstimateFormCard({ id, className }: { id?: string; className?: s
             disabled={status === "submitting"}
             className={ctaButton({ variant: "solid", size: "lg" }) + " w-full"}
           >
-            {status === "submitting" ? "Sending…" : "Request My Estimate"}
+            {status === "submitting" ? "Sending…" : CTA_FORM}
           </button>
 
           {status === "error" && (

@@ -6,7 +6,7 @@ import { ProjectGallery } from "@/components/painting/project-gallery";
 import { SiteLayout } from "@/components/painting/site-layout";
 import { SectionHeading } from "@/components/painting/section-heading";
 import { PROJECTS } from "@/lib/projects-data";
-import { BUSINESS_PHONE, BUSINESS_PHONE_TEL } from "@/lib/site-config";
+import { BUSINESS_PHONE, BUSINESS_PHONE_TEL, CTA_PRIMARY } from "@/lib/site-config";
 import { SERVICE_LIST } from "@/lib/services-data";
 import { breadcrumbJsonLd, pageHead } from "@/lib/seo";
 import { ProjectIndex } from "@/components/painting/project-index";
@@ -91,7 +91,7 @@ function OurWorkPage() {
           />
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a href="/#estimate" className={ctaButton({ variant: "gold", size: "lg" })}>
-              Request an Estimate
+              {CTA_PRIMARY}
               <ArrowRight className="size-4" />
             </a>
             <a href={BUSINESS_PHONE_TEL} className={ctaButton({ variant: "solid", size: "lg" })}>

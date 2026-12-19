@@ -1,4 +1,13 @@
-import { ArrowRight, Award, BadgeCheck, Phone, ShieldCheck, Users } from "lucide-react";
+import {
+  ArrowRight,
+  Award,
+  BadgeCheck,
+  Clock,
+  Phone,
+  Receipt,
+  ShieldCheck,
+  Users,
+} from "lucide-react";
 
 import {
   BUSINESS_ALT_PHONE,
@@ -6,6 +15,11 @@ import {
   BUSINESS_PHONE,
   BUSINESS_PHONE_TEL,
   COPY,
+  CTA_PRIMARY,
+  ON_CALL_BADGE,
+  ON_CALL_PROMPT,
+  ON_CALL_24H,
+  FREE_ESTIMATES,
 } from "@/lib/site-config";
 import { ctaButton } from "./buttons";
 import { EstimateFormCard } from "./estimate-form";
@@ -15,6 +29,8 @@ const TRUST_POINTS = [
   { icon: ShieldCheck, label: "Licensed & Insured" },
   { icon: Users, label: "Family-Owned & Operated" },
   { icon: Award, label: "Workmanship Guaranteed" },
+  { icon: Receipt, label: "Free Estimates" },
+  { icon: Clock, label: ON_CALL_BADGE },
 ];
 
 // Homepage hero photo: AI-generated illustrative kitchen (labelled "Illustrative image" in the hero).
@@ -76,7 +92,7 @@ export function Hero() {
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
               <a href="#estimate" className={ctaButton({ variant: "gold", size: "lg" })}>
-                Request an Estimate
+                {CTA_PRIMARY}
                 <ArrowRight className="size-4" />
               </a>
               <a
@@ -89,7 +105,13 @@ export function Hero() {
             </div>
 
             <ul className="mt-8 grid max-w-lg grid-cols-1 gap-x-6 gap-y-2.5 text-sm font-semibold text-white sm:grid-cols-2">
-              {TRUST_POINTS.map(({ icon: Icon, label }) => (
+              {TRUST_POINTS.filter((t) =>
+                t.label === "Free Estimates"
+                  ? FREE_ESTIMATES
+                  : t.label === ON_CALL_BADGE
+                    ? ON_CALL_24H
+                    : true,
+              ).map(({ icon: Icon, label }) => (
                 <li key={label} className="flex items-center gap-2.5">
                   <Icon className="size-4.5 shrink-0 text-accent" />
                   {label}
@@ -97,7 +119,10 @@ export function Hero() {
               ))}
             </ul>
 
-            <p className="mt-7 flex items-center gap-2.5 text-sm font-medium text-white/70">
+            {ON_CALL_24H && (
+              <p className="mt-6 text-sm font-semibold text-white/90">{ON_CALL_PROMPT}</p>
+            )}
+            <p className="mt-2 flex items-center gap-2.5 text-sm font-medium text-white/70">
               <Phone className="size-4 text-accent" />
               <span>Or call us at</span>
               <a

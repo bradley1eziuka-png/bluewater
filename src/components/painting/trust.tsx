@@ -1,6 +1,6 @@
 import { ArrowRight } from "lucide-react";
 
-import { BUSINESS_NAME, COPY, LOGO } from "@/lib/site-config";
+import { BUSINESS_NAME, COPY, LOGO, CTA_PRIMARY } from "@/lib/site-config";
 import { SectionHeading } from "./section-heading";
 import { ctaButton } from "./buttons";
 
@@ -37,7 +37,7 @@ export function Trust() {
           </div>
           <div className="mt-8">
             <a href="/#estimate" className={ctaButton({ variant: "solid", size: "md" })}>
-              Request an Estimate
+              {CTA_PRIMARY}
               <ArrowRight className="size-4" />
             </a>
           </div>

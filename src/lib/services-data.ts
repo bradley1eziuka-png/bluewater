@@ -70,6 +70,7 @@ export interface ServiceConfig {
   related: ServiceKey[];
   relatedNotes: Partial<Record<ServiceKey, string>>;
   ctaLabel: string;
+  onCall?: boolean;
   problems: string[];
   factors: string[];
   guide?: { title: string; paragraphs: string[] };
@@ -91,7 +92,7 @@ export interface ServiceConfig {
 const SHARED_PROCESS: ServiceStep[] = [
   {
     number: "01",
-    title: "Request an Estimate",
+    title: "Get a Free Estimate",
     description: `${BUSINESS_CALL_TEXT}, or send the estimate form with what you need done and where the property is.`,
   },
   {
@@ -772,6 +773,7 @@ export const SERVICES = Object.fromEntries(
         related: seo.related,
         relatedNotes: seo.relatedNotes,
         ctaLabel: seo.ctaLabel,
+        ...(seo.onCall ? { onCall: true } : {}),
         problems: seo.problems,
         factors: seo.factors,
         ...(seo.guide ? { guide: seo.guide } : {}),

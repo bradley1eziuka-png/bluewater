@@ -42,9 +42,13 @@ export const siteConfigSchema = z.object({
     phone: z.string().min(7),
     // Optional second number, shown as "Alternate Phone".
     alternatePhone: optionalText,
+    // Owner-confirmed: free estimates, and 24-hour on-call service calls (kept separate from `hours`).
+    freeEstimates: z.boolean().default(false),
+    onCall24h: z.boolean().default(false),
     email: optionalText,
     address: z
       .object({
+        // Service-area business: never published. Rendering and structured data ignore this field.
         street: optionalText,
         city: optionalText,
         state: optionalText,
