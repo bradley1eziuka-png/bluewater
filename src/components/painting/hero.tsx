@@ -43,7 +43,10 @@ const HERO_IMAGE_MOBILE = "/images/illustrative/hero-kitchen-illustrative-mobile
 // the order: headline/description → CTAs → form.
 export function Hero() {
   return (
-    <section id="top" className="relative isolate flex min-h-[92vh] items-center overflow-hidden">
+    <section
+      id="top"
+      className="relative isolate flex min-h-[92vh] items-center overflow-hidden lg:min-h-svh"
+    >
       <div className="absolute inset-0 -z-10 bg-primary">
         {/* Below lg the photo fills the first screen only; the rest of the stacked hero is solid navy. */}
         <div className="absolute inset-x-0 top-0 h-[min(100%,52rem)] lg:h-full">
@@ -69,28 +72,28 @@ export function Hero() {
         </span>
       </div>
 
-      <div className="mx-auto w-full max-w-7xl px-6 py-28 sm:py-32 lg:py-36">
-        <div className="grid items-center gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
+      <div className="mx-auto w-full max-w-7xl px-6 py-28 sm:py-32 lg:pb-5 lg:pt-[5.25rem]">
+        <div className="grid items-center gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-12">
           {/* Left column ~55% */}
-          <div className="max-w-2xl">
-            <p className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-white backdrop-blur-sm">
+          <div className="max-w-2xl lg:max-w-none">
+            <p className="mb-6 inline-flex items-center gap-2.5 lg:mb-4 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-white backdrop-blur-sm">
               <span className="h-1.5 w-1.5 rounded-full bg-accent" />
               {COPY.hero.eyebrow}
             </p>
 
-            <h1 className="font-display text-balance text-4xl font-extrabold leading-[1.08] tracking-tight text-white [word-break:break-word] sm:text-5xl lg:text-[3.35rem]">
+            <h1 className="font-display text-balance text-4xl font-extrabold leading-[1.08] tracking-tight text-white [word-break:break-word] sm:text-5xl lg:text-[clamp(2.4rem,5.6vh,3.35rem)]">
               {COPY.hero.headline}
             </h1>
 
-            <p className="mt-4 font-display text-xl font-medium tracking-tight text-accent sm:text-2xl">
+            <p className="mt-4 font-display text-xl font-medium tracking-tight text-accent sm:text-2xl lg:mt-3 lg:text-[1.35rem]">
               {COPY.hero.tagline}
             </p>
 
-            <p className="mt-6 max-w-lg text-lg leading-relaxed text-white/85 sm:text-xl">
+            <p className="mt-6 max-w-lg text-lg leading-relaxed text-white/85 sm:text-xl lg:mt-4 lg:max-w-xl lg:text-[1.05rem] lg:leading-relaxed">
               {COPY.hero.subheadline}
             </p>
 
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center lg:mt-6">
               <a href="#estimate" className={ctaButton({ variant: "gold", size: "lg" })}>
                 {CTA_PRIMARY}
                 <ArrowRight className="size-4" />
@@ -104,7 +107,7 @@ export function Hero() {
               </a>
             </div>
 
-            <ul className="mt-8 grid max-w-lg grid-cols-1 gap-x-6 gap-y-2.5 text-sm font-semibold text-white sm:grid-cols-2">
+            <ul className="mt-8 grid max-w-lg grid-cols-1 gap-x-6 gap-y-2.5 text-sm font-semibold text-white sm:grid-cols-2 lg:mt-5 lg:max-w-xl lg:flex lg:flex-wrap lg:gap-x-5 lg:gap-y-2">
               {TRUST_POINTS.filter((t) =>
                 t.label === "Free Estimates"
                   ? FREE_ESTIMATES
@@ -120,7 +123,7 @@ export function Hero() {
             </ul>
 
             {ON_CALL_24H && (
-              <p className="mt-6 text-sm font-semibold text-white/90">{ON_CALL_PROMPT}</p>
+              <p className="mt-6 text-sm font-semibold text-white/90 lg:mt-4">{ON_CALL_PROMPT}</p>
             )}
             <p className="mt-2 flex items-center gap-2.5 text-sm font-medium text-white/70">
               <Phone className="size-4 text-accent" />
