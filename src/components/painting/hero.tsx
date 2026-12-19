@@ -20,7 +20,10 @@ import {
   ON_CALL_PROMPT,
   ON_CALL_24H,
   FREE_ESTIMATES,
+  APPROVED_REVIEWS,
+  GOOGLE_RATING,
 } from "@/lib/site-config";
+import { GoogleLogo, Stars } from "./google-ui";
 import { ctaButton } from "./buttons";
 import { EstimateFormCard } from "./estimate-form";
 
@@ -76,10 +79,35 @@ export function Hero() {
         <div className="grid items-center gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-12">
           {/* Left column ~55% */}
           <div className="max-w-2xl lg:max-w-none">
-            <p className="mb-6 inline-flex items-center gap-2.5 lg:mb-4 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-white backdrop-blur-sm">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-              {COPY.hero.eyebrow}
-            </p>
+            <div className="mb-6 flex flex-wrap items-center gap-x-3 gap-y-2.5 lg:mb-4">
+              <p className="inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-white backdrop-blur-sm">
+                <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+                {COPY.hero.eyebrow}
+              </p>
+              {APPROVED_REVIEWS.length > 0 && (
+                <a
+                  href="#reviews"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/20"
+                >
+                  <GoogleLogo className="size-4 shrink-0" />
+                  {GOOGLE_RATING ? (
+                    <>
+                      <Stars
+                        rating={GOOGLE_RATING.rating}
+                        size="size-4"
+                        empty="rgba(255,255,255,0.35)"
+                      />
+                      <span>
+                        {GOOGLE_RATING.rating.toFixed(1)} on Google · {GOOGLE_RATING.count}{" "}
+                        {GOOGLE_RATING.count === 1 ? "Review" : "Reviews"}
+                      </span>
+                    </>
+                  ) : (
+                    <span>Read Our Google Reviews</span>
+                  )}
+                </a>
+              )}
+            </div>
 
             <h1 className="font-display text-balance text-4xl font-extrabold leading-[1.08] tracking-tight text-white [word-break:break-word] sm:text-5xl lg:text-[clamp(2.4rem,5.6vh,3.35rem)]">
               {COPY.hero.headline}

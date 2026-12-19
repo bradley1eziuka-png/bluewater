@@ -158,9 +158,15 @@
           "approved": true
         },
         {
+          "author": "Robert Menkel",
+          "rating": 5,
+          "text": "I had blue water handyman come remodel my bathroom they do great work they handled everything them self’s from plumbing in new tub to hanging to drywall they do great work I would recommend them for any of your home projects thank you Lenny you and your crew are very professional",
+          "approved": true
+        },
+        {
           "author": "Blue Water",
           "rating": 5,
-          "text": "fast friendly service,reasonable prices, senior discounts 35 years experience in remolding great guys call them and get your projects done",
+          "text": "fast friendly service,reasonable prices, senior discounts 35 years experience in remodeling great guys call them and get your projects done",
           "approved": false
         }
       ]

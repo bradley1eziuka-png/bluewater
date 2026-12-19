@@ -74,3 +74,22 @@ export const COPY = {
   testimonials: content.testimonials,
   reviews: content.reviews,
 };
+
+// ── Google reviews (all driven by site.config.json → content.reviews) ─────────
+// Add a review: append { author, rating, text, approved } to `items`. Only
+// `approved: true` entries render. Keep `approved: false` until the review is
+// confirmed to be from an independent customer. Text is shown verbatim.
+export const APPROVED_REVIEWS = COPY.reviews.items.filter((r) => r.approved);
+
+// Numeric claims (hero pill + reviews summary) appear only when the owner has
+// verified the Google Business Profile figures and set snapshot.display = true.
+// Never derive this from the featured reviews.
+export const GOOGLE_RATING =
+  COPY.reviews.snapshot.display && COPY.reviews.snapshot.rating && COPY.reviews.snapshot.count
+    ? { rating: COPY.reviews.snapshot.rating, count: COPY.reviews.snapshot.count }
+    : null;
+
+// Verified Google Business Profile reviews link; empty until confirmed (never guessed).
+export const GOOGLE_REVIEWS_URL = /^https:\/\//i.test(COPY.reviews.googleReviewsUrl ?? "")
+  ? (COPY.reviews.googleReviewsUrl as string)
+  : "";

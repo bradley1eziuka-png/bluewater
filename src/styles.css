@@ -219,3 +219,10 @@ html[data-reveal] [data-reveal-group] > [data-rv="in"] {
     transition: none !important;
   }
 }
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

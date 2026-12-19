@@ -128,8 +128,9 @@ export const siteConfigSchema = z.object({
           // Optional Google Business Profile reviews URL. Leave empty until confirmed;
           // the "View All Google Reviews" link only renders when this is set.
           googleReviewsUrl: optionalText,
-          // Aggregate rating snapshot from a Google Business Profile screenshot.
-          // Shown (labelled as a snapshot, not live) only when display is true.
+          // Overall Google Business Profile rating + total review count. Set display: true
+          // ONLY after the owner has verified both numbers on the live profile; never
+          // compute them from the featured reviews. Drives the hero pill and summary.
           snapshot: z
             .object({
               display: z.boolean().default(false),
