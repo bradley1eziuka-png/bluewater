@@ -103,7 +103,10 @@ export function Hero() {
                       </span>
                     </>
                   ) : (
-                    <span>Read Our Google Reviews</span>
+                    <>
+                      <Stars rating={5} size="size-4" color="#FACC15" />
+                      <span>Read Our Google Reviews</span>
+                    </>
                   )}
                 </a>
               )}
